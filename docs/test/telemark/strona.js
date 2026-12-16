@@ -353,7 +353,7 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
     } catch (e) {
       const msg =
         j && j.haslo
-          ? "Wyniki: strona testowa wymaga hasła testerów (wpisz je w grze albo w Lotniku)."
+          ? "Wyniki: strona testowa wymaga hasła testerów (wpisz je w grze: ZAGRAJ)."
           : "Wyniki Telemarka chwilowo niedostępne.";
       document.getElementById("tm-body").innerHTML = `<p class="empty tm-err">${esc(msg)}</p>`;
       return;
