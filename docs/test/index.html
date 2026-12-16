@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Telemark · d2jsp 23.8-test</title>
+<title>Telemark · d2jsp 23.9-test</title>
 <style>
 /* CSS strony licznika postów (d2jsp-licznik docs/index.html, wersja 15.8), skopiowany raz 16.12.2026 */
 :root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a66;--line:#e4e2dc;--acc:#b4441f;--bar:#d9825f;
@@ -332,7 +332,7 @@ aside{position:sticky;top:16px}
 </svg>
 <div class="wrap">
 <main>
-<h1>Telemark — d2jsp Polska <span class="ver">23.8-test</span></h1>
+<h1>Telemark — d2jsp Polska <span class="ver">23.9-test</span></h1>
 <p class="sub">Skoki narciarskie forum · codziennie o północy 3 nowe skocznie, 10 skoków na każdej</p>
 <div id="cta"></div>
 <div id="telemark"></div>
@@ -415,13 +415,13 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
           `<td><div class="shelf">${rep("y", e.y)}${rep("m", e.m)}${rep("w", e.w)}</div></td><td class="n">${e.y + e.m + e.w}</td></tr>`; }).join("") + "</tbody>";
   }
 
-  // --- historia: tylko zamknięte okresy (trwający miesiąc nie jest historią, Mateusz 16.12) ---
-  function drawHist(titles, cur) {
+  // --- historia: przyznane puchary (zamknięte okresy). Trwający miesiąc ma swój wiersz z zakończonymi tygodniami i kreską
+  // zamiast mistrza miesiąca, żeby historia zgadzała się z tabelą pucharów (Mateusz 16.12: 4 złote narty w tabeli, 2 w historii).
+  function drawHist(titles) {
     const months = new Map();
     for (const t of titles) {
       if (t.key[0] === "y") continue;
       const mk = t.key[0] === "m" ? t.key : weekMonth(t.key);
-      if (mk >= cur) continue;
       const e = months.get(mk) || months.set(mk, { m: [], w: [] }).get(mk);
       e[t.key[0]].push(t);
     }
@@ -434,7 +434,7 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
     const h = keys.map((mk) => { const e = months.get(mk);
       return `<div class="hm"><span class="ml"><b>${mname(mk)}</b>${e.m.length ? e.m.map(mchip).join("") : '<span class="e">–</span>'}</span>` +
         `<span class="chips">${e.w.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)).map(chip).join("")}</span></div>`; }).join("");
-    $("hist").innerHTML = yrs + (keys.length ? h : '<p class="note">Jeszcze nie ma zamkniętych miesięcy.</p>');
+    $("hist").innerHTML = yrs + (keys.length ? h : '<p class="note">Jeszcze nikt nie zdobył pucharu.</p>');
   }
 
   // --- rekordy 23 skoczni: najdłuższy ustany skok ze wszystkich dni; ▶ ogląda go w grze ---
@@ -470,16 +470,15 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
   window.tmStrona = function (T) {
     const titles = [];
     for (const s of T.slawa || []) for (const k of s.puchary) titles.push({ key: k, p: { nick: s.nick, uid: s.uid } });
-    const m = (T.okresy || []).find((o) => o.k === "m");
     drawCta(T);
     drawCups(titles);
-    drawHist(titles, m ? m.key : "m9999-99");
+    drawHist(titles);
     drawRec(T);
   };
   drawRec({}); // lista skoczni z kreskami, zanim przyjdą dane
 })();
 
 </script>
-<script src="telemark/strona.js?v=3e3e1c4"></script>
+<script src="telemark/strona.js?v=471913c"></script>
 </body>
 </html>
