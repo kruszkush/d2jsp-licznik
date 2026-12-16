@@ -318,7 +318,10 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
     body.querySelectorAll(".tmr").forEach((b) => (b.querySelector("ul").scrollTop = scrolled[b.dataset.k] || 0));
     window.tmFame = j.slawa || [];
     if (typeof window.drawFame === "function") window.drawFame();
+    // Strona Telemarka (d2jsp/strona-glowna/rysuj.js): baner, puchary, historia i rekordy z tego samego odczytu.
+    if (typeof window.tmStrona === "function") window.tmStrona(j);
   }
+  window.tmOgladaj = (gid) => open("?ogladaj=" + encodeURIComponent(gid)); // ▶ przy rekordach skoczni na stronie
 
   // Okienko wyścigu na 5 wierszy (wysokość z prawdziwych wierszy, bo szara linijka i pasek zależą od czcionki).
   // Wszystkie trzy wyścigi tej samej wysokości jak przed przewijaniem; liczone po każdym rysowaniu i zmianie okna.

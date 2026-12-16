@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Licznik postów d2jsp 23.6-test</title>
+<title>Telemark · d2jsp 23.7-test</title>
 <style>
+/* CSS strony licznika postów (d2jsp-licznik docs/index.html, wersja 15.8), skopiowany raz 16.12.2026 */
 :root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a66;--line:#e4e2dc;--acc:#b4441f;--bar:#d9825f;
  --gold:#c9961a;--gold2:#f3d46b;--goldbg:#fff8e3;--goldline:#efd89a;--silver:#9aa0a6;--bronze:#b3713f}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9892;--line:#33322f;--acc:#e0764f;--bar:#a9573a;
@@ -178,7 +179,7 @@ aside{position:sticky;top:16px}
 .hmore{display:block;margin:8px auto 0}.hmore[hidden]{display:none}
 #raceM .track i{background:#9b5de5}#raceY .track i{background:#3fb0d8} /* wyścig w trwającym miesiącu i roku */
 .lavadrop{position:fixed;left:0;top:0;width:2.5px;height:2.5px;border-radius:50%;pointer-events:none;z-index:39}.lavadrop.fm{background:#a86bf0;box-shadow:0 0 3px 1px rgba(155,93,229,.7)}.lavadrop.fw{background:#e0ad2a;box-shadow:0 0 3px 1px rgba(201,150,26,.7)}
-#snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:38;--sf:#8fb6d9} /* śnieg na /test/: drobne płatki nad treścią, pod grą i oknami (z-index 40+) */
+#snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:38;--sf:#8fb6d9} /* śnieg: drobne płatki nad treścią, pod grą i oknami (z-index 40+) */
 @media (prefers-color-scheme:dark){#snowfall{--sf:#eef6ff}}
 #snowfall i{position:absolute;top:0;left:0;border-radius:50%;background:var(--sf);will-change:transform;contain:layout}
 #snowfall i.f{background:none;border-radius:0;font-style:normal;line-height:1;color:var(--sf)} /* śnieżynka ❄ */
@@ -191,6 +192,90 @@ aside{position:sticky;top:16px}
 .lg p{margin:0;display:flex;flex-direction:column;gap:1px;line-height:1.3}
 .lg b{font-size:14px}.lg p span{color:var(--mute);font-size:12.5px}
 .ver{font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:middle}
+
+/* --- Strona Telemarka (16.12.2026, makieta proto/strona-telemark wersja 5; ustalenia docs/zasady_strona_telemark.md) --- */
+.wrap,.legend{max-width:1320px}
+@media (min-width:901px){.wrap{grid-template-columns:minmax(0,1fr) 340px}} /* prawa kolumna +20 px na ▶ przy rekordach */
+/* tabela pucharów: tabela dawnego rankingu postów */
+#cupCard td.n{font-weight:600}
+#cupTab .pos{width:22px;height:22px;font-size:12px} /* miejsca 1–3 w kółkach jak w wyścigach */
+#cupTab tr.lead td{background:linear-gradient(90deg,var(--goldbg),transparent 70%)}
+.shelf{display:flex;flex-wrap:wrap;gap:1px 2px;align-items:center}.shelf .cup{font-size:17px}
+/* baner „Skocznie dnia”; mały przycisk karty Telemarka jest przy nim zbędny */
+#telemark .tm-head{display:none!important}
+.cta1{position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;min-height:190px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;
+ background:linear-gradient(90deg,rgba(10,12,40,.92) 0%,rgba(10,12,40,.7) 45%,rgba(10,12,40,.15) 100%),url(telemark/baner.png) right center/cover;color:#fff;box-shadow:0 8px 24px rgba(20,20,60,.25)}
+.cta1 .t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f5e050;font-weight:700}
+.cta1 .hs{font-size:22px;font-weight:700;margin:4px 0 2px;min-height:1.2em}.cta1 .hs small{font-size:14px;opacity:.7;font-weight:500;margin-left:3px}
+.cta1 .hs .h1n{white-space:nowrap}
+.cta1 .s{font-size:13.5px;opacity:.8}
+.playbtn{font-size:22px;font-weight:800;letter-spacing:.06em;padding:16px 40px;border-radius:12px;border:0;background:#f5e050;color:#1b1840;box-shadow:0 4px 0 #b59f1c,0 10px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+.playbtn:hover{filter:brightness(1.06)}.playbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #b59f1c}
+.playbtn small{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;opacity:.75;margin-top:2px}
+/* historia: rok i miesiąc w plakietkach (niebieska, fioletowa), tygodnie złote plakietki obok, zawsze jedna linia */
+#histCard .head h2{font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.hm{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hm .ml{display:flex;align-items:center;gap:8px;width:300px;flex:none;font-size:14px;overflow:hidden;white-space:nowrap}
+.hm .ml b{width:104px;flex:none}.hm .ml .chm{max-width:190px;min-width:0}.hm .e{color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.hm .chips{flex-wrap:nowrap;min-width:0;flex:1}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;padding:3px 9px 3px 5px;border-radius:999px;background:var(--goldbg);border:1px solid var(--goldline);white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.hm .chip{flex:0 1 auto;min-width:0;max-width:190px}
+.chip .rav{width:18px;height:18px;font-size:10px;margin:0 2px 0 0;flex:none}
+.chip .cup{font-size:18px;flex:none} /* narty w plakietkach tej samej wielkości co narty roku (Mateusz 16.12) */
+.chip .n{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chip.chm{background:rgba(155,93,229,.1);border-color:rgba(155,93,229,.45);font-weight:600;font-size:13px}
+.chip.chy{background:rgba(63,176,216,.12);border-color:rgba(63,176,216,.5);font-weight:600;font-size:13.5px}
+.hy{display:flex;align-items:center;gap:8px;background:rgba(63,176,216,.1);border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:14px;border-bottom:1px solid var(--line)}
+.hy b{width:104px;flex:none;font-size:14px}
+.who1{display:inline-flex;align-items:center;min-width:0;white-space:nowrap}
+/* rekordy skoczni w prawej kolumnie: jedna linia; metry w szarej ramce równej szerokości, data w dymku */
+.side .gh{font-size:11px;color:var(--mute);margin:6px 0 0;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.rec{margin:0 0 6px;padding:0}
+.rec li{list-style:none;display:grid;grid-template-columns:96px minmax(0,1fr) auto 14px;align-items:center;column-gap:6px;padding:3px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:default}
+.rec li:last-child{border:0}
+.rec li:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.rec .hn{color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rec .hn small{font-size:11px;opacity:.8;margin-left:2px;color:var(--mute)}
+.rec .by{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .by .who1{display:block;overflow:hidden;text-overflow:ellipsis}
+.rec .by .rav{width:18px;height:18px;font-size:10px;margin-right:5px}
+.rec .mm{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1;min-width:62px;box-sizing:border-box;
+ background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:6px;padding:2px 7px;font-weight:600;font-size:13px}
+.rec .mm.none{background:none;color:var(--mute);font-weight:400}
+.rec li.dz{background:var(--goldbg);margin:0 -8px;padding:3px 8px;border-radius:8px;border-bottom-color:transparent}
+.rec li.dz .hn{color:var(--gold);font-weight:700}
+.rpl{background:none;border:0;padding:0;color:var(--mute);font-size:10px;line-height:1;cursor:pointer;width:14px;text-align:right}
+.rpl:hover{color:var(--acc)}
+/* --- telefon i wąskie okno: jedna kolumna; komputer powyżej 900 px bez zmian --- */
+@media (max-width:900px){
+ aside{order:0} /* stara strona dawała prawą kolumnę na górę; tu rekordy idą pod historię */
+}
+@media (max-width:640px){
+ .wrap{padding:14px 10px 32px;gap:0}
+ h1{font-size:21px}.sub{font-size:13.5px;margin-bottom:12px}
+ .card{padding:12px}
+ .cta1{flex-direction:column;align-items:stretch;gap:16px;padding:18px 16px 16px;min-height:0;border-radius:14px;
+  background:linear-gradient(180deg,rgba(10,12,40,.9) 0%,rgba(10,12,40,.72) 55%,rgba(10,12,40,.45) 100%),url(telemark/baner.png) 70% center/cover}
+ .cta1 .hs{font-size:19px;line-height:1.3;margin:6px 0 4px}.cta1 .hs small{font-size:12.5px}
+ .cta1 .s{font-size:13px}.cta1 .left{white-space:nowrap}
+ .playbtn{width:100%;padding:13px 16px;font-size:21px}
+ #cupTab th,#cupTab td{padding-left:4px;padding-right:4px}
+ #cupTab th:nth-child(4),#cupTab td:nth-child(4){display:none} /* „Razem” widać po liczbie nart */
+ #cupTab .who1{display:block;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+ .shelf .cup{font-size:16px}
+ .hm{flex-direction:column;align-items:stretch;gap:6px;padding:9px 0}
+ .hm .ml{width:auto;justify-content:space-between}
+ .hm .ml b{width:auto}
+ .hm .chips{flex-wrap:wrap;gap:5px}
+ .hm .chip{max-width:100%}
+ .hy{justify-content:space-between}.hy b{width:auto}
+ .rec li{grid-template-columns:104px minmax(0,1fr) auto 14px;padding:5px 0}
+ .rec li.dz{padding:5px 8px}
+}
+@media (max-width:400px){
+ .rec li{grid-template-columns:98px minmax(0,1fr) auto 14px}
+ .rec .by .rav{display:none} /* najwęższy telefon: nick w całości ważniejszy niż awatar */
+}
 </style>
 </head>
 <body>
@@ -245,496 +330,156 @@ aside{position:sticky;top:16px}
     </symbol>
   </defs>
 </svg>
-<div class="vtop" id="vtop"></div>
 <div class="wrap">
 <main>
-<h1>Licznik postów — d2jsp Polska <span class="ver">23.6-test</span></h1>
-<p class="sub" id="sub">Ładowanie danych…</p>
-
-<div class="ranges" id="ranges">
-  <button data-d="1" class="on">24 h</button><button data-d="7">7 dni</button><button data-d="30">30 dni</button>
-  <button data-d="365">1 rok</button><button data-d="0">Całość</button>
-  <span style="margin-left:6px;color:var(--mute);font-size:13px">lub od</span><input type="date" id="from">
-  <span style="color:var(--mute);font-size:13px">do</span><input type="date" id="to">
-</div>
-
-<div class="tiles">
-  <div class="tile"><b id="tPosts">–</b><span>postów</span></div>
-  <div class="tile"><b id="tUsers">–</b><span>piszących</span></div>
-  <div class="tile"><b id="tTopics">–</b><span>tematów</span></div>
-  <div class="tile"><b id="tAvg">–</b><span>postów dziennie</span></div>
-</div>
-
+<h1>Telemark — d2jsp Polska <span class="ver">23.7-test</span></h1>
+<p class="sub">Skoki narciarskie forum · codziennie o północy 3 nowe skocznie, 10 skoków na każdej</p>
+<div id="cta"></div>
 <div id="telemark"></div>
-
-<div class="card" id="chartCard"><h2 id="chartH">Posty dziennie</h2><p class="note" id="chartN" style="margin:-6px 0 10px">Ile postów napisano na forum każdego dnia w wybranym zakresie.</p><div id="chart" class="bars"></div></div>
-
-<div class="card" id="rankCard">
-  <div id="lsnow"></div>
-  <div class="head"><h2>Ranking</h2><input id="q" placeholder="Szukaj nicku…"></div>
-  <table><thead><tr><th>#</th><th>Użytkownik</th><th class="n">Posty</th><th class="n">Tematy</th><th class="w">Udział</th></tr></thead><tbody id="rows"></tbody></table>
-</div>
+<div class="card" id="cupCard"><div class="head"><h2>Tabela pucharów</h2></div><table id="cupTab"></table></div>
+<div class="card side" id="histCard"><div class="head"><h2>Historia mistrzów</h2></div><div id="hist"><p class="note">Ładowanie…</p></div></div>
 </main>
-
 <aside class="side">
-  <div class="champ cy" id="champY"></div>
-  <div class="card" id="raceY" hidden><h3></h3><ul class="race"></ul></div>
-  <div class="champ cm" id="champM"></div>
-  <div class="card" id="raceM" hidden><h3></h3><ul class="race"></ul></div>
-  <div class="champ" id="champ"><div class="empty">Ładowanie pucharów…</div></div>
-  <div class="card"><h3 id="raceH">Wyścig o puchar</h3><ul class="race" id="race"></ul><p class="note" id="raceNote"></p></div>
-  <div class="card"><div class="hhead"><h3>Historia</h3><div class="htabs" id="hTabs"></div></div><ul class="hist" id="hist"></ul><button class="hmore" id="hOld" hidden></button></div>
-  <div class="card"><h3>Galeria sław</h3><ul class="fame" id="fame"></ul></div>
+  <div class="card"><h3>Rekordy skoczni</h3><div id="rec"></div></div>
 </aside>
-<div id="pie" class="pie" hidden></div>
 </div>
 <div id="legendSlot"></div>
 <script>
-const $ = (id) => document.getElementById(id);
-let D, from, to, reign = new Set(), wchamp = new Set(), cups = new Map(); // uid -> [{t: 'w'|'m'|'y', label}]
-const day = 864e5;
-const fmt = (n) => n.toLocaleString('pl-PL');
-const ymd = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const nick = (u) => D.users[u] || u;
-const link = (u) => /^\d+$/.test(u) ? `<a href="https://forums.d2jsp.org/user.php?i=${u}" target="_blank" rel="noopener">${esc(nick(u))}</a>` : esc(nick(u));
-
-// --- Tygodnie: niedziela 21:00 – niedziela 21:00 czasu polskiego (tydzień 21–27.09 jeszcze pn 00:00 – nd 23:59) ---
-const PL = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', timeZoneName: 'longOffset' });
-function plInfo(ms) { const p = Object.fromEntries(PL.formatToParts(ms).map((x) => [x.type, x.value])); return { date: `${p.year}-${p.month}-${p.day}`, wd: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday), off: p.timeZoneName.replace('GMT', '') || '+00:00' }; }
-function plMidnight(dateStr) { // chwila 00:00 czasu polskiego danego dnia
-  const guess = new Date(dateStr + 'T12:00:00Z').getTime();
-  return new Date(`${dateStr}T00:00:00${plInfo(guess).off}`).getTime();
-}
-const addDays = (dateStr, n) => { const d = new Date(dateStr + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-// Od tygodnia 28.09 okresy kończą się o 21:00 (godzina codziennej aktualizacji): granica = północ danego dnia − 3 h.
-// Między 21:00 a północą nie ma zmiany czasu, więc to zawsze dokładnie 21:00 czasu polskiego. Wcześniejsze okresy bez zmian.
-const CUT_DAY = '2026-09-28', H3 = 3 * 3600e3;
-const edge = (dateStr) => plMidnight(dateStr) - (dateStr > CUT_DAY ? H3 : 0);
-const shift = (ms) => ms >= plMidnight(CUT_DAY) ? ms + H3 : ms;
-function weekOf(ms) { const i = plInfo(shift(ms)); const mon = addDays(i.date, -i.wd); return { mon, start: edge(mon), end: edge(addDays(mon, 7)) }; }
-const dm = (s) => { const [, m, d] = s.split('-'); return `${+d}.${m}`; };
-const weekLabel = (w) => `${dm(w.mon)}–${dm(addDays(w.mon, 6))}`;
-const MIES = ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
-// "Wrzesień · tydzień 4": tydzień należy do miesiąca, w którym wypada jego czwartek; tydzień 1 = ten z 1. dniem miesiąca
-function weekNice(w) {
-  const thu = addDays(w.mon, 3), first = thu.slice(0, 8) + '01', firstMon = weekOf(plMidnight(first) + 3600e3).mon;
-  const n = Math.round((new Date(w.mon + 'T12:00Z') - new Date(firstMon + 'T12:00Z')) / (7 * day)) + 1;
-  return `${MIES[+thu.slice(5, 7) - 1]} · tydzień ${n}`;
-}
-
-// --- Puchary: tydzień (pn–nd), miesiąc, rok; wszystko w czasie polskim ---
-const START = '2026-09-21';      // od tego dnia liczymy puchary (pierwszy tydzień)
-const FIRST_MONTH = '2026-10';   // pierwszy pełny miesiąc po starcie
-const MONTHS = ['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
-const nextMonth = (ym) => { let [y, m] = ym.split('-').map(Number); m++; if (m > 12) { m = 1; y++; } return `${y}-${String(m).padStart(2, '0')}`; };
-const P = {
-  w: { of(ms) { const w = weekOf(ms); return { key: w.mon, start: w.start, end: w.end, label: weekLabel(w), nice: weekNice(w) }; }, ok: (p) => p.key >= START },
-  m: { of(ms) { const k = plInfo(shift(ms)).date.slice(0, 7), [y, m] = k.split('-'); return { key: k, start: edge(k + '-01'), end: edge(nextMonth(k) + '-01'), label: `${MONTHS[m - 1]} ${y}` }; }, ok: (p) => p.key >= FIRST_MONTH },
-  y: { of(ms) { const y = plInfo(shift(ms)).date.slice(0, 4); const s = y === START.slice(0, 4) ? START : y + '-01-01';
-         return { key: y, start: edge(s), end: edge(`${+y + 1}-01-01`), label: s === START ? `${y} (od ${dm(START)})` : y }; }, ok: (p) => p.key >= START.slice(0, 4) },
-};
-// bufor okresów po pełnej godzinie — granice tygodni/miesięcy i strefa PL zmieniają się tylko na pełnych godzinach; wynik jest tylko do odczytu
-for (const t of Object.keys(P)) { const of = P[t].of, memo = new Map(); P[t].of = (ms) => { const h = Math.floor(ms / 3600e3); let v = memo.get(h); if (!v) memo.set(h, v = of(ms)); return v; }; }
-const TYPE = { w: { name: 'tygodnia', sym: 'cup' }, m: { name: 'miesiąca', sym: 'cupM' }, y: { name: 'roku', sym: 'cupY' } };
-const cupSvg = (t = 'w', cls = 'cup') => `<svg class="${cls}"><use href="#${TYPE[t].sym}"/></svg>`;
-const fireCup = (cls, sym, a, b, c) => `<svg class="cup fire ${cls}" viewBox="0 -14 64 78"><g class="fl"><path d="M32 -12c5 8 13 12 13 23a13 13 0 0 1-26 0c0-7 4-10 5-16 2 5 4 6 5 8 1-5 1-9 3-15z" fill="${a}"/><path d="M32 0c3 5 8 8 8 14a8 8 0 0 1-16 0c0-4 2-7 4-10 1 2 2 3 3 4z" fill="${b}"/><path d="M32 8c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-4 2-5z" fill="${c}"/></g><use href="#${sym}"/></svg>`;
-const FIRE_M = fireCup('fm', 'cupM', '#7b3fd1', '#b98cff', '#f0e2ff'), FIRE_W = fireCup('fw', 'cup', '#c9961a', '#f3c93a', '#fff3b8');
-// Narty Telemarka: te same kolory, ogień i iskry co puchary za posty, inny kształt (Mateusz 14.11)
-const SKI_SYM = { w: 'nartyW', m: 'nartyM', y: 'nartyY' };
-const skiSvg = (t = 'w', cls = 'cup') => `<svg class="${cls}"><use href="#${SKI_SYM[t]}"/></svg>`;
-const FIRE_SM = fireCup('fm', 'nartyM', '#7b3fd1', '#b98cff', '#f0e2ff'), FIRE_SW = fireCup('fw', 'nartyW', '#c9961a', '#f3c93a', '#fff3b8');
-// klucz tytułu z serwera Telemarka: 'w2026-46', 'm2026-11', 'y2026'
-const tmLabel = (k) => k[0] === 'y' ? k.slice(1) : k[0] === 'm' ? `${MONTHS[+k.slice(6, 8) - 1]} ${k.slice(1, 5)}` : `tydzień ${+k.slice(6)}. ${k.slice(1, 5)}`;
-// Narty przy nicku w rankingu postów (nickBadges, za pucharami): układ jak nickBadges — płonące fioletowe za miesiąc, rok, płonące złote (jedne za każdy miesiąc), reszta złote
-function tmBadges(keys) {
-  if (!keys || !keys.length) return '';
-  const n = (t) => keys.filter((k) => k[0] === t).length, y = n('y'), m = n('m'), w = n('w');
-  const title = 'Telemark: ' + keys.map((k) => 'Mistrz ' + TYPE[k[0]].name + ': ' + tmLabel(k)).join(', ');
-  return `<span class="mini" title="${esc(title)}">${FIRE_SM.repeat(m) + skiSvg('y').repeat(y) + FIRE_SW.repeat(Math.min(m, w)) + skiSvg('w').repeat(Math.max(0, w - m))}</span>`;
-}
-
-// Odznaki przy nicku w rankingu: puchary (płonące fioletowe za miesiąc jako pierwsze, rok, złote za tydzień — każdy tytuł miesiąca przekształca jeden w płonący) i gwiazdka roku za nickiem
-function nickBadges(u) {
-  const c = cups.get(u) || [], n = (t) => c.filter((k) => k.t === t).length, y = n('y'), m = n('m'), w = n('w');
-  const title = c.map((k) => 'Mistrz ' + TYPE[k.t].name + ': ' + k.label).join(', ');
-  const icons = FIRE_M.repeat(m) + cupSvg('y').repeat(y) + FIRE_W.repeat(Math.min(m, w)) + cupSvg('w').repeat(Math.max(0, w - m));
-  // narty Telemarka za pucharami za posty (Mateusz 14.11); podgląd ?tmdemo ma uid „demo-<nick>”, więc tam po nicku
-  const tm = (window.tmFame || []).find((f) => String(f.uid) === String(u) || (String(f.uid).startsWith('demo-') && f.nick === nick(u)));
-  return `<span class="${reign.has(u) ? 'reign' : ''}"${reign.has(u) ? ' title="Panujący mistrz miesiąca"' : ''}>${link(u)}</span>${y ? '<span class="ystar" title="Mistrz roku">★</span>' : ''}${icons ? `<span class="mini" title="${esc(title)}">${icons}</span>` : ''}${tm ? tmBadges(tm.puchary) : ''}`;
-}
-function computeAll() {
-  const covered = D.from || D.posts[0][3] * 1000, doneUpTo = D.complete || new Date(D.updated).getTime(), now = Date.now();
-  const res = {};
-  for (const t of ['w', 'm', 'y']) {
-    const by = new Map();
-    for (const [, , u, ts] of D.posts) {
-      const p = P[t].of(ts * 1000);
-      if (ts * 1000 < p.start) continue; // rok startowy liczony od START
-      const x = by.get(p.key) || by.set(p.key, { p, users: new Map(), total: 0 }).get(p.key);
-      x.users.set(u, (x.users.get(u) || 0) + 1); x.total++;
-    }
-    const past = []; let current = null, counting = null;
-    for (const x of [...by.values()].sort((a, b) => b.p.start - a.p.start)) {
-      x.rank = [...x.users].sort((a, b) => b[1] - a[1]);
-      if (!P[t].ok(x.p)) continue;
-      if (x.p.start <= now && now < x.p.end) current = x;
-      else if (x.p.start >= covered && x.p.end <= doneUpTo) {
-        const top = x.rank[0][1]; x.winners = x.rank.filter((r) => r[1] === top).map((r) => r[0]);
-        past.push(x);
-        for (const u of x.winners) (cups.get(u) || cups.set(u, []).get(u)).push({ t, label: x.p.label });
-      }
-      else if (x.p.end <= now && x.p.end > doneUpTo && !counting) counting = x; // okres już minął, ale nie ma jeszcze pełnego pobrania po jego końcu
-    }
-    const cp = P[t].of(now);
-    if (!current) current = { p: cp, rank: [], total: 0, notYet: !P[t].ok(cp) };
-    res[t] = { past, current, counting };
-  }
-  return res;
-}
-const until = (ms) => { const l = ms - Date.now(), d = Math.floor(l / day), h = Math.floor(l % day / 3600e3); return `${d ? d + ' d ' : ''}${h} h`; };
-
-function updateNote() {
-  const up = new Date(D.updated), now = Date.now(), today = ymd(now) === ymd(up), yest = ymd(now - day) === ymd(up);
-  const when = `${today ? 'dziś' : yest ? 'wczoraj' : up.toLocaleDateString('pl-PL')} ${up.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}`;
-  const notes = [];
-  if (now - up.getTime() > 3 * 3600e3) notes.push('aktualizacja opóźniona');
-  const c = P.w.of(now);
-  $('raceNote').innerHTML = `Koniec: niedziela 21:00 (za ${until(c.end)})<br><b>Ostatnia aktualizacja:</b> ${when}<br>${notes.join(' · ')}`;
-}
-setInterval(() => { if (D) updateNote(); }, 60000);
-
-// Karta mistrza świeci, gdy zwycięzca (albo lider trwającego okresu) ma nad 2. miejscem co najmniej tyle postów; ?domdemo = podgląd bez progu
-const CUPDOM = { w: 200, m: 100, y: 1000 }, DOMDEMO = new URLSearchParams(location.search).has('domdemo');
-function cupDom(id, t, x, leader) {
-  const el = $(id), gap = x?.rank?.length ? x.rank[0][1] - (x.rank[1]?.[1] || 0) : 0;
-  if (!x?.rank?.length || !(DOMDEMO || gap >= CUPDOM[t])) return;
-  if (t === 'w') { el.classList.add('dom'); el.querySelector('.meta')?.insertAdjacentHTML('afterend', `<div><span class="dt" title="Przewaga nad 2. miejscem">+${fmt(gap)} przewagi</span></div>`); return; }
-  const row = el.querySelector(leader ? '.ld .ldn' : '.who'); if (!row) return; // trwający okres: 1. wiersz „na czele”; przyznany: nick zwycięzcy
-  (leader ? row.parentNode : row).classList.add('domrow');
-  row.insertAdjacentHTML('beforeend', `<span class="dt" title="Przewaga nad 2. miejscem">+${fmt(gap)} przewagi</span>`);
-}
-// Historia: lista zakończonych okresów; kliknięty rozwija swoją tabelę końcową
-const HT = { w: 'Tygodnie', m: 'Miesiące', y: 'Lata' }, HTOP = 15, HLIST = 6;
-let HR, hT = 'w', hK = null, hAll = false, hOldAll = false;
-function hTable(x) {
-  const tp = new Map();
-  for (const [, t, u, ts] of D.posts) if (ts * 1000 >= x.p.start && ts * 1000 < x.p.end) (tp.get(u) || tp.set(u, new Set()).get(u)).add(t);
-  const rows = x.rank.slice(0, hAll ? undefined : HTOP).map(([u, n], i) => { const av = D.avatars?.[u], win = x.winners.includes(u);
-    return `<tr${win ? ` class="hw h${hT}"` : ''}><td>${i + 1}</td><td><span class="rav"${av ? ` style="background-image:url('${esc(av)}')"` : ''}>${av ? '' : esc(nick(u)[0].toUpperCase())}</span>${link(u)}${win ? cupSvg(hT) : ''}</td><td class="n" title="${(n / x.total * 100).toFixed(1)}%">${fmt(n)}</td><td class="n">${fmt(tp.get(u)?.size || 0)}</td></tr>`; }).join('');
-  return `<li class="hopen"><p class="hsum">Tabela końcowa · ${fmt(x.total)} postów · ${fmt(x.rank.length)} osób</p><table><thead><tr><th>#</th><th>Użytkownik</th><th class="n">Posty</th><th class="n">Tematy</th></tr></thead><tbody>${rows}</tbody></table>${x.rank.length > HTOP ? `<button class="hmore" data-all>${hAll ? 'Pokaż mniej' : `Pokaż wszystkich (${fmt(x.rank.length)})`}</button>` : ''}</li>`;
-}
-function drawHist() {
-  const types = Object.keys(HT).filter((t) => HR[t].past.length);
-  if (types.length && !types.includes(hT)) hT = types[0];
-  $('hTabs').innerHTML = types.map((t) => `<button data-t="${t}"${t === hT ? ' class="on"' : ''}>${HT[t]}</button>`).join('');
-  const list = HR[hT].past, shown = hOldAll ? list : list.slice(0, HLIST);
-  $('hist').innerHTML = shown.map((x) => { const on = x.p.key === hK;
-    return `<li data-k="${x.p.key}" role="button" tabindex="0" aria-expanded="${on}"${on ? ' class="on"' : ''} title="Pokaż tabelę końcową"><span class="dt" title="${x.p.label}">${hT === 'w' ? x.p.nice.replace(' · ', '<br>') : x.p.label[0].toUpperCase() + x.p.label.slice(1)}</span>${cupSvg(hT)}<div class="grow"><div class="nm">${x.winners.map(link).join(' & ')}</div></div><span class="num">${fmt(x.rank[0][1])}</span><span class="hch">›</span></li>${on ? hTable(x) : ''}`; }).join('')
-    || '<li class="empty">Brak przyznanych pucharów.</li>';
-  $('hOld').hidden = list.length <= HLIST;
-  $('hOld').textContent = hOldAll ? 'Pokaż mniej' : `Pokaż starsze (${list.length - HLIST})`;
-}
-$('hTabs').addEventListener('click', (e) => { const t = e.target.dataset.t; if (t) { hT = t; hK = null; hAll = hOldAll = false; drawHist(); } });
-$('hOld').addEventListener('click', () => { hOldAll = !hOldAll; drawHist(); });
-const hToggle = (li) => { hK = li.dataset.k === hK ? null : li.dataset.k; hAll = false; drawHist(); };
-$('hist').addEventListener('click', (e) => {
-  if (e.target.closest('[data-all]')) { hAll = !hAll; drawHist(); return; }
-  const li = e.target.closest('li[data-k]'); if (li && !e.target.closest('a')) hToggle(li);
-});
-$('hist').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('li[data-k]')) { e.preventDefault(); hToggle(e.target); } });
-const raceRows = (rank) => { const lead = rank[0]?.[1] || 1; return rank.slice(0, 5).map(([u, n], i) => `<li><span class="pos ${i < 3 ? 'p' + (i + 1) : ''}" ${i >= 3 ? 'style="background:var(--line);color:var(--mute)"' : ''}>${i + 1}</span>
-    <div class="grow"><div class="nm">${link(u)}</div><div class="track"><i style="width:${n / lead * 100}%"></i></div></div><span class="num">${fmt(n)}</span></li>`).join(''); };
-const champWho = (l) => l.map((u) => { const av = D.avatars?.[u]; return `<span class="rav champav"${av ? ` style="background-image:url('${esc(av)}')"` : ''}>${av ? '' : esc(nick(u)[0].toUpperCase())}</span>${link(u)}`; }).join(' & ');
-// Końcowa czołówka przyznanego okresu na karcie mistrza
-const finalTop = (x) => `<div class="lead"><span>Wyniki końcowe</span>${x.rank.slice(0, 5).map(([u, n], i) => `<div class="ld"><span class="ldn">${i + 1}. ${link(u)}</span><span class="ldv">${fmt(n)}</span></div>`).join('')}</div>`;
-function renderCups(R) {
-  reign = new Set(R.m.past[0]?.winners || []); // fioletowy nick do czasu kolejnego mistrza miesiąca
-  wchamp = new Set(R.w.past[0]?.winners || []); // złoty nick + plakietka w rankingu do kolejnego mistrza tygodnia
-  const last = R.w.past[0], cnt = R.w.counting;
-  $('champ').innerHTML = cnt // po niedzieli 21:00, do pierwszego pełnego pobrania po końcu tygodnia
-    ? `${cupSvg('w', 'big')}<div class="lab">Mistrz tygodnia</div><div class="wk" title="${cnt.p.label}">${cnt.p.nice}</div>
-       <div class="who tbd">podliczanie wyników…</div><div class="meta">wynik pojawi się kilka minut po 21:00</div>`
-    : last
-    ? `${cupSvg('w', 'big')}<div class="lab">Mistrz tygodnia</div><div class="wk" title="${last.p.label}">${last.p.nice}</div>
-       <div class="who">${champWho(last.winners)}</div>
-       <div class="meta">${fmt(last.rank[0][1])} postów · ${Math.round(last.rank[0][1] / last.total * 100)}% całego tygodnia</div>${finalTop(last)}`
-    : `${cupSvg('w', 'big')}<div class="lab">Pierwszy puchar</div><div class="meta">zostanie przyznany po niedzieli</div>`;
-
-  if (!cnt) cupDom('champ', 'w', last, false);
-
-  // Mistrz miesiąca i roku: duże karty jak tygodnia; zwycięzca ostatniego okresu albo kto prowadzi w bieżącym
-  const cap = (x) => x[0].toUpperCase() + x.slice(1);
-  for (const t of ['m', 'y']) {
-    const { past, current: c, counting: cnt } = R[t], won = past[0];
-    const upcoming = c.notYet ? P[t].of(plMidnight((t === 'm' ? FIRST_MONTH + '-01' : START)) + 3600e3) : c.p;
-    const standings = !won && !cnt && !c.notYet && c.rank.length
-      ? `<div class="lead"><span>na czele</span>${c.rank.slice(0, 5).map(([u, n], i) => `<div class="ld"><span class="ldn">${i + 1}. ${link(u)}</span><span class="ldv">${fmt(n)}</span></div>`).join('')}</div>` : '';
-    const head = `${cupSvg(t, 'big')}<div class="lab">Mistrz ${TYPE[t].name}${t === 'y' ? ' ' + (cnt || won ? (cnt || won).p : upcoming).key : ''}</div>`;
-    const body = cnt // po 21:00 ostatniego dnia okresu, do pierwszego pełnego pobrania po jego końcu
-      ? `${t === 'y' ? '' : `<div class="wk">${cap(cnt.p.label)}</div>`}<div class="who tbd">podliczanie wyników…</div><div class="meta">wynik pojawi się kilka minut po 21:00</div>`
-      : won
-      ? `${t === 'y' ? '' : `<div class="wk">${cap(won.p.label)}</div>`}<div class="who">${champWho(won.winners)}</div><div class="meta">${fmt(won.rank[0][1])} postów · ${Math.round(won.rank[0][1] / won.total * 100)}% całego okresu</div>${finalTop(won)}`
-      : `${t === 'y' ? (upcoming.label.includes('od') ? `<div class="wk">liczony od ${dm(START)}</div>` : '') : `<div class="wk">${cap(upcoming.label)}</div>`}<div class="who tbd">jeszcze nieznany</div><div class="meta">${c.notYet ? 'liczenie od ' + (t === 'm' ? '1.10' : dm(START)) : 'przyznanie za ' + until(c.p.end)}</div>`;
-    $('champ' + t.toUpperCase()).innerHTML = head + body + standings;
-    const race = $('race' + t.toUpperCase()); // trwający okres osobno, gdy na karcie są już wyniki poprzedniego
-    race.hidden = !(won || cnt) || c.notYet || !c.rank.length;
-    if (!race.hidden) { race.querySelector('h3').textContent = `Wyścig · ${cap(c.p.label)}`; race.querySelector('ul').innerHTML = raceRows(c.rank); }
-    if (!cnt) cupDom('champ' + t.toUpperCase(), t, won || (c.notYet ? null : c), !won);
-  }
-
-  const c = R.w.current;
-  $('raceH').textContent = `Wyścig · ${c.p.nice}`;
-  $('race').innerHTML = raceRows(c.rank)
-    || '<li class="empty">Jeszcze nikt nie pisał w tym tygodniu.</li>';
-  updateNote();
-
-  HR = R; drawHist();
-
-  drawFame();
-}
-// Galeria sław: puchary za posty i tytuły Telemarka (narty; window.tmFame z telemark/strona.js: [{nick, uid, puchary: ['w2026-46', 'm2026-11', 'y2026']}]).
-function drawFame() {
-  if (!D) return;
-  const tm = new Map();
-  for (const f of window.tmFame || []) if (f.uid) tm.set(String(f.uid), f);
-  const tmOf = (u) => (tm.get(u)?.puchary || []).map((k) => ({ t: k[0], label: tmLabel(k) }));
-  const score = (l) => l.reduce((s, c) => s + { y: 10000, m: 100, w: 1 }[c.t], 0);
-  const who = new Set([...cups.keys(), ...tm.keys()]);
-  const fame = [...who].map((u) => [u, cups.get(u) || [], tmOf(u)]).sort((a, b) => score([...b[1], ...b[2]]) - score([...a[1], ...a[2]]));
-  const badges = (l, icon, what) => ['y', 'm', 'w'].map((t) => { const k = l.filter((c) => c.t === t); return k.length ? `<span class="mini" title="${what}Mistrz ${TYPE[t].name}: ${k.map((c) => c.label).join(', ')}">${icon(t)} ×${k.length}</span>` : ''; }).join('');
-  $('fame').innerHTML = fame.map(([u, l, t]) => `<li><div class="grow"><div class="nm">${D.users[u] ? link(u) : esc(tm.get(u)?.nick || u)}</div></div>${badges(l, cupSvg, '')}${badges(t, skiSvg, 'Telemark: ')}</li>`).join('')
-    || '<li class="empty">Nikt jeszcze nie ma pucharu.</li>';
-}
-// telemark/strona.js woła to po każdym odczycie tytułów: galeria i ranking (narty przy nicku)
-const drawFameOnly = drawFame; // funkcja z góry pliku to też window.drawFame, więc najpierw odkładam ją pod inną nazwą
-window.drawFame = () => { drawFameOnly(); if (D && to) render(); };
-
-// --- Kołowy wykres dnia: top 3 + reszta, z awatarami ---
-let dayUsers = new Map();
-const PIE = ['#e0a526', '#5b8def', '#d9667a', 'var(--mute)'];
-function pieHtml(k) {
-  const m = dayUsers.get(k); if (!m) return '';
-  const all = [...m].sort((a, b) => b[1] - a[1]), total = all.reduce((s, x) => s + x[1], 0);
-  const parts = all.slice(0, 3).map(([u, n]) => ({ u, n })); const rest = total - parts.reduce((s, p) => s + p.n, 0);
-  if (rest > 0) parts.push({ u: null, n: rest });
-  const R = 136, r = 76, C = 140; let a0 = -Math.PI / 2, svg = '', avs = '';
-  parts.forEach((p, i) => {
-    const frac = p.n / total, a1 = a0 + frac * 2 * Math.PI, col = p.u ? PIE[i] : PIE[3];
-    const pt = (a, rad) => `${C + rad * Math.cos(a)} ${C + rad * Math.sin(a)}`, big = frac > .5 ? 1 : 0;
-    svg += frac >= .999 ? `<circle cx="${C}" cy="${C}" r="${(R + r) / 2}" fill="none" stroke="${col}" stroke-width="${R - r}"/>`
-      : `<path d="M${pt(a0, R)} A${R} ${R} 0 ${big} 1 ${pt(a1, R)} L${pt(a1, r)} A${r} ${r} 0 ${big} 0 ${pt(a0, r)}Z" fill="${col}" stroke="var(--card)" stroke-width="2"/>`;
-    if (p.u && frac >= .06) {
-      const am = (a0 + a1) / 2, x = (C + (R + r) / 2 * Math.cos(am)) / 280 * 100, y = (C + (R + r) / 2 * Math.sin(am)) / 280 * 100;
-      const av = D.avatars?.[p.u];
-      avs += `<div class="av" style="left:${x}%;top:${y}%;border-color:${col};${av ? `background-image:url('${esc(av)}')` : ''}">${av ? '' : esc(nick(p.u)[0].toUpperCase())}</div>`;
-    }
-    a0 = a1;
-  });
-  const dt = new Date(k + 'T12:00').toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
-  return `<h4>${dt}</h4><div class="ring"><svg viewBox="0 0 280 280">${svg}</svg><div class="mid"><div><b>${fmt(total)}</b>postów</div></div>${avs}</div>
-    <ul>${parts.map((p, i) => `<li><i style="background:${p.u ? PIE[i] : PIE[3]}"></i><span>${p.u ? esc(nick(p.u)) : `reszta (${all.length - 3} os.)`}</span><em>${p.n} · ${Math.round(p.n / total * 100)}%</em></li>`).join('')}</ul>`;
-}
-function showPie(col, ev) {
-  const el = $('pie'), html = pieHtml(col.dataset.k);
-  if (!html) { el.hidden = true; return; }
-  el.innerHTML = html; el.style.left = '0px'; el.style.top = '0px'; el.hidden = false;
-  const b = col.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
-  // obok słupka (po prawej, a gdy brak miejsca po lewej), w pionie zawsze w oknie
-  let x = b.right + 12; if (x + w > innerWidth - 8) x = b.left - w - 12; x = Math.max(8, Math.min(x, innerWidth - w - 8));
-  const y = Math.max(8, Math.min(b.top + b.height / 2 - h / 2, innerHeight - h - 8));
-  el.style.left = x + 'px'; el.style.top = y + 'px';
-}
-$('chart').addEventListener('mouseover', (e) => { const c = e.target.closest('.col'); if (c) showPie(c); });
-$('chart').addEventListener('mouseleave', () => { $('pie').hidden = true; });
-$('chart').addEventListener('click', (e) => { const c = e.target.closest('.col'); if (c) showPie(c); });
-document.addEventListener('scroll', () => { $('pie').hidden = true; }, { passive: true });
-// Z płonących pucharów po trochu sypią się iskry w ich kolorze (jedna pętla animacji na wszystkie)
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const parts = [];
-  setInterval(() => {
-    if (document.hidden || parts.length > 24) return;
-    let n = 0; // do 4 płonących widocznych na ekranie (narty Telemarka nad rankingiem nie zabierają iskier pucharom niżej)
-    for (const c of document.querySelectorAll('.cup.fire')) {
-      const r = c.getBoundingClientRect();
-      if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
-      if (++n > 4) break;
-      const d = document.createElement('div'); d.className = 'lavadrop ' + (c.classList.contains('fw') ? 'fw' : 'fm'); document.body.appendChild(d);
-      parts.push({ d, x0: r.left + r.width * (.25 + Math.random() * .5), y0: r.top + r.height * (.45 + Math.random() * .4), fall: 25 + Math.random() * 45, dur: 1600 + Math.random() * 1400, sway: (Math.random() - .5) * 14, t0: performance.now() });
-    }
-  }, 380);
-  (function loop(t) {
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const p = parts[i], k = Math.min(1, (t - p.t0) / p.dur);
-      p.d.style.transform = `translate(${p.x0 + Math.sin(k * 6) * p.sway * k}px,${p.y0 + p.fall * k}px)`; p.d.style.opacity = 1 - k;
-      if (k >= 1) { p.d.remove(); parts.splice(i, 1); }
-    }
-    requestAnimationFrame(loop);
-  })(performance.now());
-})();
-
-// Śnieg na /test/: drobne płatki padają z góry i kołyszą się na boki (dekoracja strony, niezależna od gry — gra jest wyłączona).
-// Jedna pętla na wszystkie płatki, tylko transform (bez cieni, filtrów i pełnoekranowej przezroczystej warstwy) — tanio; bez ruchu przy reduced-motion.
-(() => {
-  const mq = matchMedia('(prefers-reduced-motion: reduce)');
-  if (mq.matches) return;
-  const box = document.createElement('div'); box.id = 'snowfall'; document.body.appendChild(box);
-  const ps = [];
-  let W = innerWidth, H = innerHeight, last = performance.now(), dead = false;
-  const want = () => innerWidth < 600 ? 26 : 44; // telefon: mniej płatków (szersze tło zasłonięte kartami)
-  function addFlake() {
-    const dot = Math.random() < .7, s = dot ? 2 + Math.random() * 3 : 9 + Math.random() * 5;
-    const el = document.createElement('i');
-    el.style.opacity = (.25 + Math.random() * .4).toFixed(2);
-    if (dot) el.style.width = el.style.height = s.toFixed(1) + 'px';
-    else { el.className = 'f'; el.textContent = '❄'; el.style.fontSize = s.toFixed(1) + 'px'; }
-    box.appendChild(el);
-    ps.push({ el, x: Math.random() * W, y: Math.random() * H, vy: 16 + Math.random() * 30, amp: 8 + Math.random() * 24, ph: Math.random() * 6.283, fr: .4 + Math.random() * 1.2, rot: Math.random() * 360, vr: (Math.random() - .5) * 60 });
-  }
-  const fill = () => { while (ps.length < want()) addFlake(); };
-  addEventListener('resize', () => {
-    W = innerWidth; H = innerHeight;
-    for (const p of ps) if (p.x > W) p.x = Math.random() * W;
-    fill();
-  });
-  mq.addEventListener?.('change', (e) => { if (e.matches) { dead = true; box.remove(); ps.length = 0; } });
-  fill();
-  (function tick(t) {
-    if (dead) return;
-    if (document.hidden) { last = t; requestAnimationFrame(tick); return; } // ukryta karta: bez pracy
-    const dt = Math.min(.05, (t - last) / 1000); last = t;
-    for (const p of ps) {
-      p.y += p.vy * dt; p.ph += p.fr * dt; p.rot += p.vr * dt;
-      if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; } // płatek poza dołem wraca na górę (bez tworzenia elementów)
-      p.el.style.transform = `translate3d(${(p.x + Math.sin(p.ph) * p.amp).toFixed(1)}px,${p.y.toFixed(1)}px,0) rotate(${p.rot.toFixed(0)}deg)`;
-    }
-    requestAnimationFrame(tick);
-  })(last);
-})();
-
-// Legenda na dole strony (ikony te same co w rankingu)
-document.getElementById('legendSlot').outerHTML = `<footer class="legend">
-  <h2>Legenda</h2>
-  <div class="lg">
-    <div><span class="ic">@Y@</span><p><b>Puchar roku</b><span>najwięcej postów w całym roku</span></p></div>
-    <div><span class="ic"><span class="ystar" style="margin:0">★</span></span><p><b>Błękitna gwiazdka</b><span>przy nicku na zawsze, za każdy tytuł mistrza roku</span></p></div>
-    <div><span class="ic">@M@</span><p><b>Puchar miesiąca</b><span>najwięcej postów w miesiącu; zostaje na stałe i stoi przy nicku jako pierwszy</span></p></div>
-    <div><span class="ic">@D@</span><p><b>Płonący złoty puchar</b><span>każdy tytuł mistrza miesiąca przekształca jeden złoty puchar w płonący</span></p></div>
-    <div><span class="ic"><span class="reign">Nick</span></span><p><b>Fioletowy nick</b><span>panujący mistrz miesiąca, do czasu kolejnego mistrza</span></p></div>
-    <div><span class="ic">@W@</span><p><b>Puchar tygodnia</b><span>najwięcej postów od niedzieli 21:00 do niedzieli 21:00</span></p></div>
-  </div>
-  <h2 style="margin-top:18px">Telemark</h2>
-  <div class="lg">
-    <div><span class="ic">@TY@</span><p><b>Narty roku</b><span>najwięcej punktów w Telemarku z 200 najlepszych dni roku</span></p></div>
-    <div><span class="ic">@TM@</span><p><b>Narty miesiąca</b><span>najwięcej punktów z 20 najlepszych dni miesiąca; stoją przy nicku jako pierwsze</span></p></div>
-    <div><span class="ic">@TD@</span><p><b>Płonące złote narty</b><span>każdy tytuł mistrza miesiąca Telemarka przekształca jedne złote narty w płonące</span></p></div>
-    <div><span class="ic">@TW@</span><p><b>Narty tygodnia</b><span>najwięcej punktów z 5 najlepszych dni tygodnia (poniedziałek–niedziela)</span></p></div>
-  </div>
-</footer>`.replace('@Y@', cupSvg('y')).replace('@M@', FIRE_M).replace('@D@', FIRE_W).replace('@W@', cupSvg('w'))
-  .replace('@TY@', skiSvg('y')).replace('@TM@', FIRE_SM).replace('@TD@', FIRE_SW).replace('@TW@', skiSvg('w'));
-
-fetch('../data.json?' + Date.now()).then((r) => r.json()).then((d) => {
-  D = d;
-  // Wszystko liczymy od startu pucharów (21.09, poniedziałek 00:00); starsze posty zostają w pliku, ale ich nie pokazujemy.
-  const s0 = plMidnight(START); D.posts = D.posts.filter((p) => p[3] * 1000 >= s0); D.from = Math.max(D.from || 0, s0);
-  $('sub').textContent = `Sekcja f=${d.forum} · dane od ${new Date(d.from || d.posts[0][3]*1000).toLocaleDateString('pl-PL')} · aktualizacja ${new Date(d.updated).toLocaleString('pl-PL')}`;
-  renderCups(computeAll());
-  // ?demo — podgląd: druga osoba rankingu udaje mistrza miesiąca (nic się nie zapisuje)
-  if (new URLSearchParams(location.search).has('demo')) {
-    const [u] = [...D.posts.reduce((m, p) => m.set(p[2], (m.get(p[2]) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1])[1] || [];
-    if (u) { cups.set(u, [...(cups.get(u) || []), { t: 'm', label: 'przykład' }, { t: 'w', label: 'przykład' }]); reign.add(u); }
-  }
-  setDays(1);
-}).catch((e) => { console.error(e); $('sub').textContent = 'Brak danych — pierwsza aktualizacja jeszcze się nie zakończyła.'; });
-
-const DOM = { 1: 50, 7: 200, 30: 550, 365: 1000, 0: 2000 }; // próg przewagi lidera nad 2. miejscem per przycisk zakresu
-let domMin = 0;
-// Lider z przewagą (tr.lead): jego małe awatary opadają z nicku w dół karty rankingu; stoi w trakcie gry, na ukrytej karcie i przy ograniczeniu animacji
-setInterval(() => {
-  const av = document.querySelector('#rankCard.dom tr.lead .rav'), box = $('lsnow');
-  if (!av || document.hidden || document.body.classList.contains('playing') || matchMedia('(prefers-reduced-motion:reduce)').matches || box.childElementCount > 14) return;
-  const b = box.getBoundingClientRect(), a = av.getBoundingClientRect(), f = document.createElement('i'), t = 5 + Math.random() * 3;
-  f.style.cssText = `left:${a.left - b.left + (Math.random() - .5) * 60}px;top:${a.top - b.top}px;--t:${t}s;--dx:${(Math.random() - .5) * 80}px;--dy:${b.bottom - a.top}px;--r:${(Math.random() - .5) * 360}deg;${av.style.backgroundImage ? 'background-image:' + av.style.backgroundImage : ''}`;
-  f.addEventListener('animationend', () => f.remove()); box.appendChild(f);
-}, 650);
-function setDays(n) {
-  domMin = DOM[n] || 0;
-  const now = Date.now();
-  to = now; from = n ? Math.max(now - n * day, D.from) : D.from;
-  document.querySelectorAll('#ranges button').forEach((b) => b.classList.toggle('on', +b.dataset.d === n));
-  $('from').value = ymd(from); $('to').value = ymd(to);
-  render();
-}
-$('ranges').addEventListener('click', (e) => { if (e.target.dataset.d) setDays(+e.target.dataset.d); });
-for (const id of ['from', 'to']) $(id).addEventListener('change', () => {
-  if (!$('from').value || !$('to').value) return;
-  from = new Date($('from').value + 'T00:00').getTime(); to = new Date($('to').value + 'T23:59:59').getTime();
-  document.querySelectorAll('#ranges button').forEach((b) => b.classList.remove('on'));
-  domMin = 0; render();
-});
-$('q').addEventListener('input', render);
-
-// Hełm Weterana (gra): premia do piłeczki wg miejsca w rankingu ostatnich 24 h — 1.: +0.6x, 2.: +0.4x, 3.: +0.3x, 4–10: +0.1x (dla wszystkich; Hełm Weterana podwaja)
-function crownTable() {
-  const f = Date.now() / 1000 - 86400, m = new Map();
-  for (const p of D.posts) if (p[3] >= f) m.set(p[2], (m.get(p[2]) || 0) + 1);
-  const r = new Map();
-  [...m].sort((a, b) => b[1] - a[1]).slice(0, 10).forEach(([u], i) => r.set(u, i === 0 ? .6 : i === 1 ? .4 : i === 2 ? .3 : .1));
-  return r;
-}
-// pula piłeczek w grze: top 15 z 24 h, waga 4 (1. miejsce) → 1 (15.), cache 60 s
-window.rankPool = (() => { let at = 0, v = []; return () => { if (!at || Date.now() - at > 6e4) {
-  const f = Date.now() / 1000 - 86400, m = new Map();
-  for (const p of D?.posts || []) if (p[3] >= f) m.set(p[2], (m.get(p[2]) || 0) + 1);
-  v = [...m].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([u], i) => [u, 1 + 3 * (14 - i) / 14]); at = Date.now(); } return v; }; })();
-window.crownOf = (u) => crownTable().get(String(u)) || 0;
-// lider ostatnich 24 h: w grze jego piłeczka wypada w 15% przypadków i ma złotą ramkę z koroną
-// lider 24 h z przewagą >= DOM[1] postów nad 2. miejscem (świeci w rankingu i w grze)
-window.dayDom = () => { const t = Date.now() / 1000 - 86400, m = new Map(); for (const p of D?.posts || []) if (p[3] >= t) m.set(p[2], (m.get(p[2]) || 0) + 1); const v = [...m.values()].sort((a, b) => b - a); return (v[0] || 0) - (v[1] || 0) >= DOM[1]; };
-window.dayLeader = (() => { let at = 0, v = null; return () => { if (!at || Date.now() - at > 6e4) { v = [...crownTable()][0]?.[0] || null; at = Date.now(); } return v; }; })();
-
-function render() {
-  const crown = to - from <= day * 1.05 ? crownTable() : new Map(); // premie liczone z 24 h — pokazujemy je tylko w widoku 24 h
-  const f = from / 1000, t = to / 1000;
-  const posts = D.posts.filter((p) => p[3] >= f && p[3] <= t);
-  const users = new Map(), topics = new Set(), days = new Map(); dayUsers = new Map();
-  for (const [, tp, u, ts] of posts) {
-    const x = users.get(u) || users.set(u, { u, n: 0, t: new Set() }).get(u);
-    x.n++; x.t.add(tp); topics.add(tp);
-    const k = ymd(ts * 1000); days.set(k, (days.get(k) || 0) + 1);
-    const du = dayUsers.get(k) || dayUsers.set(k, new Map()).get(k); du.set(u, (du.get(u) || 0) + 1);
-    const hk = 'h' + Math.floor(ts / 3600) * 36e5, hu = dayUsers.get(hk) || dayUsers.set(hk, new Map()).get(hk); hu.set(u, (hu.get(u) || 0) + 1); // wykres godzinowy
-  }
-  const nDays = Math.max(1, Math.round((to - from) / day));
-  $('tPosts').textContent = fmt(posts.length); $('tUsers').textContent = fmt(users.size);
-  $('tTopics').textContent = fmt(topics.size); $('tAvg').textContent = fmt(Math.round(posts.length / nDays));
-
-  const rank = [...users.values()].sort((a, b) => b.n - a.n);
-  const lead = rank[0] ? rank[0].n - (rank[1]?.n || 0) : 0, dom = domMin && lead >= domMin;
-  $('rankCard').classList.toggle('dom', !!dom);
-  const top = rank[0]?.n || 1, q = $('q').value.trim().toLowerCase();
-  $('rows').innerHTML = rank.map((x, i) => ({ x, i }))
-    .filter(({ x, i }) => q ? nick(x.u).toLowerCase().includes(q) : i < 15) // bez szukania tylko top 15; szukanie obejmuje wszystkich
-    .map(({ x, i }) => { const c = cups.get(x.u);
-      return `<tr${dom && !i ? ' class="lead"' : ''}><td>${i+1}</td><td>${(() => { const av = D.avatars?.[x.u]; return `<span class="rav"${av ? ` style="background-image:url('${esc(av)}')"` : ''}>${av ? '' : esc(nick(x.u)[0].toUpperCase())}</span>`; })()}${wchamp.has(x.u) ? `<span class="wch">${nickBadges(x.u)}</span>` : nickBadges(x.u)}${reign.has(x.u) ? `<span class="mtag">${cupSvg('m')} Mistrz miesiąca</span>` : ''}${wchamp.has(x.u) ? `<span class="wtag">${cupSvg('w')} Mistrz tygodnia</span>` : ''}${dom && !i ? `<span class="domtag" title="Przewaga nad 2. miejscem">+${fmt(lead)} przewagi</span>` : ''}</td><td class="n">${fmt(x.n)}</td><td class="n">${x.t.size}</td><td class="w"><div class="share" style="width:${x.n/top*100}%" title="${(x.n/posts.length*100).toFixed(1)}%"></div></td></tr>`; }).join('')
-    || '<tr><td colspan="5" style="color:var(--mute)">Brak postów w tym zakresie.</td></tr>';
-
-  // Zakres do 2 dni: bez wykresu (wykres „Posty co godzinę” usunięty, Mateusz 14.11, makieta C Telemarka); dłuższe: posty dziennie.
-  const hourly = to - from <= 2 * day;
-  $('chartCard').hidden = hourly;
-  if (hourly) return;
-  const keys = []; for (let d = new Date(ymd(from) + 'T12:00').getTime(); d <= to; d += day) keys.push(ymd(d));
-  const vals = keys.map((k) => days.get(k) || 0), max = Math.max(1, ...vals), many = keys.length > 21, step = Math.ceil(keys.length / 12);
-  const WD = ['nd', 'pn', 'wt', 'śr', 'cz', 'pt', 'sb'], td = ymd(Date.now());
-  $('chart').innerHTML = keys.map((k, i) => { const dt = new Date(k + 'T12:00'), v = vals[i], show = !many || i % step === 0;
-    return `<div class="col${k === td ? ' today' : ''}" data-k="${k}" data-t="${dt.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })}: ${v} postów${k === td ? ' (dzień trwa)' : ''}">
-      ${many ? '' : `<span class="v">${v}</span>`}<div class="b" style="height:${Math.round(v / max * 120)}px"></div>
-      <span class="d">${show ? `${dt.getDate()}.${String(dt.getMonth() + 1).padStart(2, '0')}${many ? '' : `<i>${WD[dt.getDay()]}</i>`}` : '&nbsp;'}</span></div>`; }).join('');
-}
+const HILLS = [{"id": "own-14", "name": "Zajęcza", "k": 50, "g": "mała"}, {"id": "own-15", "name": "Polana", "k": 60, "g": "mała"}, {"id": "own-16", "name": "Wrzosowa", "k": 70, "g": "mała"}, {"id": "own-17", "name": "Mroźna", "k": 75, "g": "mała"}, {"id": "own-18", "name": "Słoneczna", "k": 85, "g": "mała"}, {"id": "own-3", "name": "Ćwiczebna", "k": 90, "g": "mała"}, {"id": "own-19", "name": "Wieczorna", "k": 95, "g": "mała"}, {"id": "own-20", "name": "Lodowa", "k": 100, "g": "średnia"}, {"id": "own-21", "name": "Halna", "k": 105, "g": "średnia"}, {"id": "own-22", "name": "Sokola", "k": 115, "g": "średnia"}, {"id": "own-23", "name": "Orla", "k": 120, "g": "średnia"}, {"id": "own-24", "name": "Jodłowa", "k": 135, "g": "średnia"}, {"id": "own-25", "name": "Grań", "k": 140, "g": "średnia"}, {"id": "own-26", "name": "Turnia", "k": 160, "g": "średnia"}, {"id": "own-27", "name": "Kozica", "k": 170, "g": "średnia"}, {"id": "own-28", "name": "Przełęcz", "k": 185, "g": "mamucia"}, {"id": "own-29", "name": "Smrekowa", "k": 200, "g": "mamucia"}, {"id": "own-30", "name": "Szczyt", "k": 215, "g": "mamucia"}, {"id": "own-31", "name": "Lawina", "k": 230, "g": "mamucia"}, {"id": "own-32", "name": "Wichura", "k": 245, "g": "mamucia"}, {"id": "own-33", "name": "Lodowiec", "k": 265, "g": "mamucia"}, {"id": "own-34", "name": "Grzmot", "k": 285, "g": "mamucia"}, {"id": "own-35", "name": "Olbrzym", "k": 300, "g": "mamucia"}];
+const AVATARS = {"177019": "https://i.imgur.com/wySAjlf.gif", "183205": "https://forum.tibia.pl/customavatars/avatar53036_1.gif", "203350": "https://i.ibb.co/vGcjstq/Experience-Shrine-29.webp", "205276": "https://i.ibb.co/dpCnJbn/av50-min.png", "214442": "https://i.imgur.com/75dtNP9.jpeg", "231988": "https://static.wikia.nocookie.net/diablo_gamepedia/images/3/3c/Frenzy_Barb.gif/", "254328": "https://chelseazone.files.wordpress.com/2009/03/10barca_logo.jpg", "275797": "https://i.ibb.co/FbWWsY89/ab6761610000e5ebc6ad85a8a7db1a9082a85968.jpg", "281934": "https://i.ibb.co/p60VTkXd/godofgamblers.jpg", "284576": "https://i.imgur.com/xV0FjWm.jpg", "285584": "https://i.imgur.com/NbJLjka.png", "326998": "https://i.imgur.com/ZZGkePH.jpeg", "381004": "https://i.imgur.com/qxAyen6.gif", "382893": "https://i.imgur.com/5SQp3ph.gif", "393096": "https://i.imgur.com/8BQA6gZ.jpg", "393431": "https://zapodaj.net/images/65c95fc5aaeff.jpg", "402198": "https://i.imgur.com/usvoDbY.png", "410209": "https://i.imgur.com/1rvS9Uf.png", "453176": "https://i.imgur.com/fl5WbmO.gif", "517723": "https://i.imgur.com/j392dwE.png", "529157": "https://images-na.ssl-images-amazon.com/images/I/814KYBnmP%2BL._SX355_.jpg", "550796": "https://i.postimg.cc/dhjzNRjF/d2jsp-avatar-magikowaty-64.png", "559825": "https://media.tenor.com/GlW8mQWlO7gAAAAj/pixel-knuckles.gif", "563183": "https://imgur.com/DMlg2GP.jpeg", "578514": "https://i.ibb.co/pXgHQNv/ket.png", "616972": "https://i.ibb.co/xJrtPQT/rsz-kot.jpg", "658355": "https://i.imgur.com/ATXL1Xa.jpg", "670077": "https://flagcdn.com/w2560/pl.png", "719335": "https://i.ibb.co/DKSvkhZ/69884.jpg", "779837": "https://i.ibb.co/MxKmLCR8/untitled.jpg", "834312": "https://i.imgur.com/IuR5Hm0_d.webp", "839598": "https://i.postimg.cc/8zTQTT3r/Vex.jpg", "851576": "https://i.imgur.com/L7ApoKR.png", "852133": "https://i.ibb.co/r564k8r/xd2.jpg", "942860": "https://38.media.tumblr.com/dcb75989fbd69fe9e7c8cce01751e2d9/tumblr_nprcviYxd71syjt2wo1_1280.gif", "1053121": "https://i.imgur.com/sGGc4dy.gif", "1064325": "https://i.imgur.com/aD3EhOL.jpeg", "1075409": "https://i.imgur.com/wwcrNMt.png", "1086290": "https://i.imgur.com/2wVWSvA.png", "1107669": "https://i.imgur.com/turDslt.jpg", "1135636": "https://cdn.7tv.app/emote/01FKKW7C1G0008TM5NY9QEFEDW/2x.gif", "1155363": "https://i.imgur.com/GJ3KyNt.jpeg", "1170547": "https://static.tvtropes.org/pmwiki/pub/images/5bb8bb9a33d81_a1d28d6151118b6dd78566b6d91b8829.png", "1170872": "https://imgur.com/CH85Fjy.gif", "1176551": "https://i.imgur.com/AC6qClH.png", "1178553": "https://i.imgur.com/lSXhePz.png", "1193163": "https://us.v-cdn.net/6030983/uploads/userpics/LEODNTDMJF6M/n5AE22Q46ES34.png", "1201854": "https://i.imgur.com/HbWg8oy.png", "1202225": "https://i.imgur.com/PFkNhVR.png", "1231386": "https://i.imgur.com/N2zyph0.gif", "1371042": "https://imgup.uk/i/4yPhzRaI.jpg", "1387153": "https://i.imgur.com/lSXhePz.png", "1432661": "https://i.ibb.co/Z6nLW61G/IMG-20261019-115944.jpg", "1436394": "https://i.ibb.co/rR6s6yFy/ezgif-541f54c0bea05411.gif", "1442423": "https://sig.grumpybumpers.com/host/havoc2222.gif", "1454659": "https://parrotgif.gitlab.io/parrot.gif", "1456296": "https://cdn.7tv.app/emote/01HW87JM3800088VR62N1DAWTW/3x.png", "1475980": "https://i.imgur.com/IGdszaj.gif", "1483967": "https://i.ibb.co/LdVWGxVn/Pngegg-20.webp", "1484977": "https://avatars.steamstatic.com/b4f3c0a60995ab19d4a42d49f0ed28586d65ebc2_full.jpg"};
+var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avatars)
 </script>
-<script src="telemark/strona.js?v=57030b1"></script>
-<script type="module" src="lotnik/nakladka.js?v=70"></script>
-<script>document.getElementById('vtop').textContent = 'wersja ' + document.querySelector('.ver').textContent;</script>
+<script>
+// Strona Telemarka (16.12.2026): baner „Skocznie dnia”, tabela pucharów, historia mistrzów, rekordy 23 skoczni, legenda.
+// Wygląd: makieta proto/strona-telemark (wersja 5), ustalenia docs/zasady_strona_telemark.md.
+// Dane: odczyt /tm/tabele, który robi telemark/strona.js i oddaje tu przez window.tmStrona(j) po każdym odświeżeniu.
+// HILLS (23 skocznie z kodu gry) i AVATARS wpisuje skrypt publikacji (scripts/d2jsp-strona.py).
+(function () {
+  const E = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const MIES = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"];
+  const MIES_D = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+  const plus = (day, n) => new Date(Date.parse(day + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+  const dow = (day) => new Date(day + "T12:00:00Z").getUTCDay() || 7;
+  const mondayOf = (day) => plus(day, 1 - dow(day));
+  const isoMonday = (key) => { const [, y, w] = /^w(\d{4})-(\d{2})$/.exec(key); return plus(mondayOf(y + "-01-04"), 7 * (+w - 1)); };
+  // tydzień należy do miesiąca swojego czwartku (jak karty mistrzów)
+  const weekMonth = (key) => "m" + plus(isoMonday(key), 3).slice(0, 7);
+  const dayWords = (day) => `${+day.slice(8, 10)} ${MIES_D[+day.slice(5, 7) - 1]}`;
+  const dm2 = (day) => `${+day.slice(8, 10)}.${day.slice(5, 7)}`;
+  const mm1 = (m) => (+m).toFixed(1).replace(".", ","); // zawsze jedno miejsce po przecinku: „53,0” (Mateusz 16.12)
+  const ski = (t) => `<svg class="cup"><use href="#${{ w: "nartyW", m: "nartyM", y: "nartyY" }[t]}"/></svg>`;
+  const avatars = () => (typeof D !== "undefined" && D && D.avatars) || {};
+  const av = (p) => {
+    const url = p.uid ? avatars()[p.uid] : "";
+    return url ? `<span class="rav" style="background-image:url('${E(url)}')"></span>` : `<span class="rav">${E((p.nick || "?")[0].toUpperCase())}</span>`;
+  };
+  const who = (p) => `<span class="who1">${av(p)}${E(p.nick)}</span>`;
+  const mname = (mk) => `${MIES[+mk.slice(6, 8) - 1]} ${mk.slice(1, 5)}`;
+  const $ = (id) => document.getElementById(id);
+
+  // Czas do północy w Polsce liczony na miejscu: baner działa też, gdy serwer nie odpowiada.
+  const WAW = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  function left() {
+    const [h, m] = WAW.format(new Date()).split(":").map(Number);
+    const s = 24 * 60 - (h * 60 + m);
+    return `${Math.floor(s / 60)} h ${s % 60} min`;
+  }
+
+  // --- baner: od razu, bez danych; nazwy skoczni dochodzą z odczytem ---
+  $("cta").innerHTML = `<div class="cta1"><div><div class="t">Skocznie dnia</div><div class="hs"></div>` +
+    `<div class="s">10 skoków na każdej skoczni · nowe skocznie za <span class="left">${left()}</span></div></div>` +
+    `<button type="button" class="playbtn">ZAGRAJ<small>skacz w przeglądarce</small></button></div>`;
+  $("cta").querySelector(".playbtn").addEventListener("click", () => { const b = document.querySelector(".tm-play"); if (b) b.click(); });
+  setInterval(() => document.querySelectorAll("#cta .left").forEach((x) => (x.textContent = left())), 30000);
+  const hillOf = (id) => HILLS.find((h) => h.id === id);
+  function drawCta(T) {
+    // dzisSkocznie: 3 dzisiejsze skocznie od serwera; starszy serwer: z rekordów dzisiejszych skoczni
+    const R = T.rekordy || {};
+    const ids = R.dzisSkocznie || (R.skocznia || []).map((r, g) => (r ? r.hill : ((R.dzis || [])[g] || {}).hill));
+    const hills = ids.map(hillOf).filter(Boolean);
+    if (hills.length) $("cta").querySelector(".hs").innerHTML = hills.map((h) => `<span class="h1n">${E(h.name)}<small>K${h.k}</small></span>`).join("&nbsp;· ");
+  }
+
+  // --- tabela pucharów: rok, miesiąc, tydzień; narty obok siebie ---
+  function drawCups(titles) {
+    const by = new Map();
+    for (const t of titles) (by.get(t.p.uid) || by.set(t.p.uid, { p: t.p, y: 0, m: 0, w: 0 }).get(t.p.uid))[t.key[0]]++;
+    const list = [...by.values()].sort((a, b) => b.y - a.y || b.m - a.m || b.w - a.w || a.p.nick.localeCompare(b.p.nick));
+    let place = 0, prev = "";
+    const pl = (e, i) => { const sig = `${e.y}/${e.m}/${e.w}`; if (sig !== prev) place = i + 1; prev = sig; return place; };
+    const rep = (t, v) => Array.from({ length: v }, () => ski(t)).join("");
+    $("cupTab").innerHTML = !list.length ? '<tbody><tr><td class="note">Jeszcze nikt nie zdobył pucharu.</td></tr></tbody>' :
+      `<thead><tr><th>#</th><th>Użytkownik</th><th>Puchary</th><th class="n">Razem</th></tr></thead><tbody>` +
+      list.map((e, i) => { const n = pl(e, i);
+        return `<tr class="${n === 1 ? "lead" : ""}"><td>${n <= 3 ? `<span class="pos p${n}">${n}</span>` : n}</td><td style="white-space:nowrap">${who(e.p)}</td>` +
+          `<td><div class="shelf">${rep("y", e.y)}${rep("m", e.m)}${rep("w", e.w)}</div></td><td class="n">${e.y + e.m + e.w}</td></tr>`; }).join("") + "</tbody>";
+  }
+
+  // --- historia: tylko zamknięte okresy (trwający miesiąc nie jest historią, Mateusz 16.12) ---
+  function drawHist(titles, cur) {
+    const months = new Map();
+    for (const t of titles) {
+      if (t.key[0] === "y") continue;
+      const mk = t.key[0] === "m" ? t.key : weekMonth(t.key);
+      if (mk >= cur) continue;
+      const e = months.get(mk) || months.set(mk, { m: [], w: [] }).get(mk);
+      e[t.key[0]].push(t);
+    }
+    const keys = [...months.keys()].sort().reverse();
+    const yrs = titles.filter((t) => t.key[0] === "y").sort((a, b) => (a.key < b.key ? 1 : -1))
+      .map((t) => `<div class="hy"><b>Rok ${t.key.slice(1)}</b><span class="chip chy">${ski("y")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span></div>`).join("");
+    const chip = (t) => { const mon = isoMonday(t.key);
+      return `<span class="chip" title="${E(`tydzień ${dm2(mon)}–${dm2(plus(mon, 6))}: ${t.p.nick}`)}">${ski("w")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span>`; };
+    const mchip = (t) => `<span class="chip chm">${ski("m")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span>`;
+    const h = keys.map((mk) => { const e = months.get(mk);
+      return `<div class="hm"><span class="ml"><b>${mname(mk)}</b>${e.m.length ? e.m.map(mchip).join("") : '<span class="e">–</span>'}</span>` +
+        `<span class="chips">${e.w.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)).map(chip).join("")}</span></div>`; }).join("");
+    $("hist").innerHTML = yrs + (keys.length ? h : '<p class="note">Jeszcze nie ma zamkniętych miesięcy.</p>');
+  }
+
+  // --- rekordy 23 skoczni: najdłuższy ustany skok ze wszystkich dni; ▶ ogląda go w grze ---
+  function drawRec(T) {
+    const R = T.rekordy || {};
+    const list = R.wszystkie || R.skocznia || []; // „wszystkie” od serwera z 23 skoczniami; wcześniej tylko 3 dzisiejsze
+    const rec = new Map(list.filter(Boolean).map((r) => [r.hill, r]));
+    const today = new Set((R.dzisSkocznie || (R.skocznia || []).filter(Boolean).map((r) => r.hill)));
+    $("rec").innerHTML = [["mała", "Małe"], ["średnia", "Średnie"], ["mamucia", "Mamucie"]].map(([g, name]) =>
+      `<p class="gh">${name}</p><ul class="rec">` + HILLS.filter((h) => h.g === g).map((h) => {
+        const r = rec.get(h.id), dz = today.has(h.id) ? ' class="dz"' : "";
+        if (!r) return `<li${dz}><span class="hn">${E(h.name)}<small>K${h.k}</small></span><span class="by"></span><span class="mm none">–</span><span></span></li>`;
+        return `<li${dz} title="${E(`${h.name} K${h.k}: ${mm1(r.m)} m, ${r.nick}, ${dayWords(r.day)}`)}">` +
+          `<span class="hn">${E(h.name)}<small>K${h.k}</small></span><span class="by">${who(r)}</span><span class="mm">${mm1(r.m)} m</span>` +
+          (r.gid ? `<button type="button" class="rpl" data-gid="${E(r.gid)}" title="Obejrzyj skok: ${E(r.nick)}, ${mm1(r.m)} m" aria-label="Obejrzyj rekordowy skok">▶</button>` : "<span></span>") + "</li>";
+      }).join("") + "</ul>").join("");
+  }
+  // ▶ rekordu: ten sam podgląd co ▶ w wyścigach (telemark/strona.js otwiera grę z ?ogladaj=gid)
+  $("rec").addEventListener("click", (e) => {
+    const b = e.target.closest(".rpl[data-gid]");
+    if (b && typeof window.tmOgladaj === "function") window.tmOgladaj(b.dataset.gid);
+  });
+
+  // --- legenda ---
+  const fire = (cls, sym, a, b, c) => `<svg class="cup fire ${cls}" viewBox="0 -14 64 78"><g class="fl"><path d="M32 -12c5 8 13 12 13 23a13 13 0 0 1-26 0c0-7 4-10 5-16 2 5 4 6 5 8 1-5 1-9 3-15z" fill="${a}"/><path d="M32 0c3 5 8 8 8 14a8 8 0 0 1-16 0c0-4 2-7 4-10 1 2 2 3 3 4z" fill="${b}"/><path d="M32 8c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-4 2-5z" fill="${c}"/></g><use href="#${sym}"/></svg>`;
+  $("legendSlot").outerHTML = `<footer class="legend"><h2>Legenda</h2><div class="lg">
+    <div><span class="ic">${ski("y")}</span><p><b>Narty roku</b><span>najwięcej punktów z 200 najlepszych dni roku</span></p></div>
+    <div><span class="ic">${fire("fm", "nartyM", "#7b3fd1", "#b98cff", "#f0e2ff")}</span><p><b>Narty miesiąca</b><span>najwięcej punktów z 20 najlepszych dni miesiąca</span></p></div>
+    <div><span class="ic">${fire("fw", "nartyW", "#c9961a", "#f3c93a", "#fff3b8")}</span><p><b>Płonące złote narty</b><span>każdy tytuł mistrza miesiąca przekształca jedne złote narty w płonące</span></p></div>
+    <div><span class="ic">${ski("w")}</span><p><b>Narty tygodnia</b><span>najwięcej punktów z 5 najlepszych dni tygodnia (poniedziałek–niedziela)</span></p></div></div></footer>`;
+
+  // --- wejście: telemark/strona.js po każdym odczycie ---
+  window.tmStrona = function (T) {
+    const titles = [];
+    for (const s of T.slawa || []) for (const k of s.puchary) titles.push({ key: k, p: { nick: s.nick, uid: s.uid } });
+    const m = (T.okresy || []).find((o) => o.k === "m");
+    drawCta(T);
+    drawCups(titles);
+    drawHist(titles, m ? m.key : "m9999-99");
+    drawRec(T);
+  };
+  drawRec({}); // lista skoczni z kreskami, zanim przyjdą dane
+})();
+
+</script>
+<script src="telemark/strona.js?v=6a64cb6"></script>
 </body>
 </html>
