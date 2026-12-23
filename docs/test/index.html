@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Telemark · d2jsp 24.3-test</title>
+<meta name="color-scheme" content="dark">
+<title>Telemark · d2jsp 24.4-test</title>
 <style>
 /* CSS strony licznika postów (d2jsp-licznik docs/index.html, wersja 15.8), skopiowany raz 16.12.2026 */
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a66;--line:#e4e2dc;--acc:#b4441f;--bar:#d9825f;
- --gold:#c9961a;--gold2:#f3d46b;--goldbg:#fff8e3;--goldline:#efd89a;--silver:#9aa0a6;--bronze:#b3713f}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9892;--line:#33322f;--acc:#e0764f;--bar:#a9573a;
- --gold:#e6b93a;--gold2:#ffe38a;--goldbg:#2a2415;--goldline:#5a4a1f;--silver:#b8bdc2;--bronze:#cf8a55}}
+/* Strona zawsze ciemna, niezależnie od ustawień przeglądarki (Mateusz 23.12.2026) */
+:root{color-scheme:dark;--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9892;--line:#33322f;--acc:#e0764f;--bar:#a9573a;
+ --gold:#e6b93a;--gold2:#ffe38a;--goldbg:#2a2415;--goldline:#5a4a1f;--silver:#b8bdc2;--bronze:#cf8a55}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:1200px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
@@ -179,8 +179,7 @@ aside{position:sticky;top:16px}
 .hmore{display:block;margin:8px auto 0}.hmore[hidden]{display:none}
 #raceM .track i{background:#9b5de5}#raceY .track i{background:#3fb0d8} /* wyścig w trwającym miesiącu i roku */
 .lavadrop{position:fixed;left:0;top:0;width:2.5px;height:2.5px;border-radius:50%;pointer-events:none;z-index:39}.lavadrop.fm{background:#a86bf0;box-shadow:0 0 3px 1px rgba(155,93,229,.7)}.lavadrop.fw{background:#e0ad2a;box-shadow:0 0 3px 1px rgba(201,150,26,.7)}
-#snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:38;--sf:#8fb6d9} /* śnieg: drobne płatki nad treścią, pod grą i oknami (z-index 40+) */
-@media (prefers-color-scheme:dark){#snowfall{--sf:#eef6ff}}
+#snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:38;--sf:#eef6ff} /* śnieg: drobne płatki nad treścią, pod grą i oknami (z-index 40+) */
 #snowfall i{position:absolute;top:0;left:0;border-radius:50%;background:var(--sf);will-change:transform;contain:layout}
 #snowfall i.f{background:none;border-radius:0;font-style:normal;line-height:1;color:var(--sf)} /* śnieżynka ❄ */
 .legend{max-width:1200px;margin:0 auto;padding:8px 16px 48px}
@@ -425,10 +424,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 #szczyt .tz .n{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #szczyt .tz small{display:block;color:var(--mute);font-size:12px;font-weight:400}
 #szczyt .tz .pk{text-align:right;font-weight:700;font-size:14.5px}
-#szczyt .tz .pk small{color:#2c8a4b}
-@media (prefers-color-scheme:dark){
- #szczyt .tz .pk small{color:#5fc983}
-}
+#szczyt .tz .pk small{color:#5fc983}
 #szczyt .tz li.plus{animation:sz-pl 4s}
 #szczyt .tz li.minus{animation:sz-mi 4s}
 @keyframes sz-pl{0%,50%{background:rgba(63,191,111,.28)}}
@@ -562,7 +558,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="szczyt-znak" viewBox="0 0 64 64"><path d="M4 56 27 20l9 13 5-6 19 29z" fill="#2f9e6e"/><path d="m27 20 9 13-5 4-4-4-5 5-3-5z" fill="#eafff5"/><path d="M27 21V3" stroke="#1d5f43" stroke-width="3"/><path d="M28 3h17l-5 5.500 5 5.500H28z" fill="#f5c542"/></symbol></svg>
 <div class="wrap">
 <header class="top">
-<h1>Telemark — d2jsp Polska <span class="ver">24.3-test</span></h1>
+<h1>Telemark — d2jsp Polska <span class="ver">24.4-test</span></h1>
 <p class="sub">Skoki narciarskie forum</p>
 </header>
 <section id="cta" class="sd" aria-label="Skocznie dnia"></section>
@@ -1252,6 +1248,6 @@ const MAPA = (() => {
 })();
 
 </script>
-<script src="telemark/strona.js?v=92795f3"></script>
+<script src="telemark/strona.js?v=099bbf5"></script>
 </body>
 </html>
