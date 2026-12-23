@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Telemark · d2jsp 24.5-test</title>
+<title>Telemark · d2jsp 24.6-test</title>
 <style>
 /* CSS strony licznika postów (d2jsp-licznik docs/index.html, wersja 15.8), skopiowany raz 16.12.2026 */
 /* Strona zawsze ciemna, niezależnie od ustawień przeglądarki (Mateusz 23.12.2026) */
@@ -412,6 +412,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 #szczyt .dz30 b{position:absolute;border-radius:50%;background:var(--gold)}
 #szczyt .nagr{display:flex;align-items:center;gap:6px;margin:0 0 7px;font-size:12.5px;color:var(--mute)}
 #szczyt .nagr .cup{font-size:20px;flex:none}
+#szczyt .od12{margin:0 0 9px;padding:7px 10px;border:1px solid var(--goldline);border-radius:8px;background:var(--goldbg);font-size:13px;line-height:1.4}#szczyt .od12 b{color:var(--gold2)}
 #szczyt .nagr b{color:var(--ink);font-weight:600}
 #szczyt .tz .pk span.hop{animation:sz-hop .7s ease-out}
 @keyframes sz-hop{0%{color:#2fae5f;transform:translateY(-3px)}}
@@ -558,7 +559,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="szczyt-znak" viewBox="0 0 64 64"><path d="M4 56 27 20l9 13 5-6 19 29z" fill="#2f9e6e"/><path d="m27 20 9 13-5 4-4-4-5 5-3-5z" fill="#eafff5"/><path d="M27 21V3" stroke="#1d5f43" stroke-width="3"/><path d="M28 3h17l-5 5.500 5 5.500H28z" fill="#f5c542"/></symbol></svg>
 <div class="wrap">
 <header class="top">
-<h1>Telemark — d2jsp Polska <span class="ver">24.5-test</span></h1>
+<h1>Telemark — d2jsp Polska <span class="ver">24.6-test</span></h1>
 <p class="sub">Skoki narciarskie forum</p>
 </header>
 <section id="cta" class="sd" aria-label="Skocznie dnia"></section>
@@ -888,7 +889,7 @@ const MAPA = (() => {
 <div class="gram"><div class="ram"><div class="tyt px"><b>Szczytowanie miesiąca</b><span id="szKoniec"></span></div>
 <div class="map flagi lad-ob" id="szMap"><canvas id="szC1"></canvas><canvas id="szC2"></canvas><canvas id="szC3"></canvas><div class="snop" id="szSnop" hidden></div></div>
 <div class="kar" id="szKar" hidden></div></div>
-<div class="obok"><div class="obwn"><div class="card tz"><h2 class="mies"><span id="szTyt">Kto wygrywa</span><span id="szMies" hidden><button type="button" id="szPop" aria-label="Poprzedni miesiąc" title="Poprzedni miesiąc">‹</button><button type="button" id="szNas" aria-label="Następny miesiąc" title="Następny miesiąc">›</button></span></h2><p class="nagr" id="szNagr"></p><ol id="szTz"></ol></div><div class="card tw" id="szTw"></div></div></div></div>
+<div class="obok"><div class="obwn"><div class="card tz"><h2 class="mies"><span id="szTyt">Kto wygrywa</span><span id="szMies" hidden><button type="button" id="szPop" aria-label="Poprzedni miesiąc" title="Poprzedni miesiąc">‹</button><button type="button" id="szNas" aria-label="Następny miesiąc" title="Następny miesiąc">›</button></span></h2><p class="nagr" id="szNagr"></p><p class="od12" id="szOd" hidden></p><ol id="szTz"></ol></div><div class="card tw" id="szTw"></div></div></div></div>
 <details class="card lista"><summary>Lista wszystkich skoczni</summary><ul id="szLista"></ul></details>
 <ul class="zas" id="szZas"></ul>`;
   const $ = (i) => document.getElementById(i);
@@ -905,6 +906,9 @@ const MAPA = (() => {
   const naSek = () => ST.sezon.naGodzine / 3600;
   // sekundy zarabiania od chwili odczytu: nie przed początkiem zarabiania i nie po końcu sezonu
   const uplyw = () => Math.max(0, Math.min(teraz(), ST.sezon.do) - Math.max(ST.czas, ST.sezon.zarabiaOd));
+  // przed 12:00 pierwszego dnia skocznie można zajmować, ale jeszcze nie zarabiają
+  const przed12 = () => !ST.zamkniety && teraz() < ST.sezon.zarabiaOd, odGodz = () => "od " + waw(ST.sezon.zarabiaOd)[1];
+  const zarabia = () => !ST.zamkniety && !przed12();
   const pktG = (g) => g.pkt + g.ile * naSek() * uplyw(), zarS = (h) => h.wl.zar + naSek() * uplyw();
   const gracz = (uid) => ST.gracze.find((g) => g.uid === uid);
   const kol = (uid) => KOLORY[(gracz(uid) || {}).kolor % KOLORY.length] || "#8a90b4";
@@ -943,7 +947,7 @@ const MAPA = (() => {
       b.style.cssText = `left:${p.x - p.w / 2}%;top:${p.gora}%;width:${p.w}%;height:${p.dol - p.gora}%;--fy:${((p.stok - p.gora) / (p.dol - p.gora)) * 100}%`;
       $("szMap").append(b); znak(h);
     }
-    if (ST) { koloryMapy(); $("szMap").classList.toggle("lad-ob", !ST.zamkniety); }
+    if (ST) { koloryMapy(); $("szMap").classList.toggle("lad-ob", zarabia()); }
   }
   function znak(h) {
     const b = guzik(h.id), w = h.wl;
@@ -953,7 +957,7 @@ const MAPA = (() => {
     if (!w) { b.innerHTML = naz; return; }
     // obwódka awatara dopełnia się, gdy skocznia zarabia kolejny punkt (co 36 s); zaczyna od prawdziwego miejsca
     b.style.setProperty("--k", kol(w.uid)); b.style.setProperty("--od", `-${((zarS(h) % 1) / naSek()).toFixed(1)}s`);
-    b.innerHTML = `<span class="flaga"><span class="kol"><canvas class="pix"></canvas></span></span>${!ST.zamkniety && teraz() >= ST.sezon.zarabiaOd ? '<span class="plus1 px">+1</span>' : ""}${naz}`;
+    b.innerHTML = `<span class="flaga"><span class="kol"><canvas class="pix"></canvas></span></span>${zarabia() ? '<span class="plus1 px">+1</span>' : ""}${naz}`;
     pikseluj(b.querySelector(".pix"), w);
   }
   // wskazana skocznia: reszta mapy ciemnieje, flaga pulsuje
@@ -997,7 +1001,7 @@ const MAPA = (() => {
     if (w) k.style.setProperty("--k", kol(w.uid));
     const reszta = h.tab.filter((t) => !w || t.uid !== w.uid);
     k.innerHTML = `<button type="button" class="x" aria-label="Zamknij">✕</button><div class="gk"><h3 class="px">${h.name} <small>K${h.k}</small></h3><div class="wia" title="Wiatr ${h.pod ? "pod narty" : "w plecy"}, przez cały sezon taki sam"><canvas id="szRek"></canvas><span><b><span class="px">${p1(h.wiatr)}</span> m/s</b>${h.pod ? "pod narty" : "w plecy"}</span></div></div>
-    ${w ? `<div class="wl"><canvas class="pix2"></canvas><span><b>${E(w.nick)}</b>${ST.zamkniety ? "na koniec miesiąca" : odKiedy(w.od)}<br><span id="szZar">${cal(zarS(h))}</span> pkt zarobku</span></div>
+    ${w ? `<div class="wl"><canvas class="pix2"></canvas><span><b>${E(w.nick)}</b>${ST.zamkniety ? "na koniec miesiąca" : odKiedy(w.od)}<br>${przed12() ? `punkty naliczają się ${odGodz()}` : `<span id="szZar">${cal(zarS(h))}</span> pkt zarobku`}</span></div>
     <div class="li2"><div><i>Odległość</i><b><span class="px">${p1(w.m)}</span> m</b></div><div><i>Punkty ${stary(w)}</i><b><span class="px">${p1(w.p)}</span> pkt</b></div></div>`
       : `<div class="wl"><span class="pix2 nicz"></span><span><b>Niczyja</b>${reszta.length ? "nikt jej jeszcze nie zdobył" : "nikt tu jeszcze nie skakał"}</span></div>`}
     <ol class="nast${ST.zamkniety ? " og" : ""}" aria-label="Kolejne miejsca na tej skoczni">${reszta.map((t, q) => `<li class="${me && t.uid === me ? "ja" : ""}"><span>${q + (w ? 2 : 1)}.</span>${av(t)}<b>${E(t.nick)}</b><span class="n">${t.m == null ? "–" : p1(t.m) + " m"}</span><span class="n">${t.m == null ? "–" : p1(t.p) + " pkt"}</span>${ST.zamkniety ? (t.gid ? `<button type="button" class="ogl" data-gid="${E(t.gid)}" aria-label="Obejrzyj skok ${E(t.nick)}" title="Obejrzyj skok">▶</button>` : "<span></span>") : ""}</li>`).join("")}</ol>
@@ -1030,7 +1034,7 @@ const MAPA = (() => {
     kolejnosc = L.map((g) => g.uid).join();
     ol.classList.toggle("kon", !!ST.zamkniety);
     const m = `${MIES_D[+ST.key.slice(6, 8) - 1]}`;
-    ol.innerHTML = ST.zamkniety ? L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""}"><span class="m">${i + 1}</span>${av(g)}<span class="n">${E(g.nick)}<small>${i ? `${cal(pktG(L[0]) - pktG(g))} straty` : g.pkt > 0 ? `zdobywa szczyt ${m}` : ""}</small></span><span class="pk"><span>${cal(pktG(g))}</span></span></li>`).join("") : L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""} ${zm[g.uid] > 0 ? "plus" : zm[g.uid] < 0 ? "minus" : ""}"><span class="m">${i + 1}</span>${av(g)}${i ? "" : CZAPKA}<span class="n">${E(g.nick)}<small>${odmiana(g.ile, "skocznia", "skocznie", "skoczni")}</small></span><span class="pk"><span>${cal(pktG(g))}</span><small>+${g.ile * ST.sezon.naGodzine} na godz.</small></span>${kwad(g.dzis, szer)}<i class="pas3"></i></li>`).join("") || '<li style="display:block;cursor:default" class="pusto">Jeszcze nikt nie skakał.</li>';
+    ol.innerHTML = ST.zamkniety ? L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""}"><span class="m">${i + 1}</span>${av(g)}<span class="n">${E(g.nick)}<small>${i ? `${cal(pktG(L[0]) - pktG(g))} straty` : g.pkt > 0 ? `zdobywa szczyt ${m}` : ""}</small></span><span class="pk"><span>${cal(pktG(g))}</span></span></li>`).join("") : L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""} ${zm[g.uid] > 0 ? "plus" : zm[g.uid] < 0 ? "minus" : ""}"><span class="m">${i + 1}</span>${av(g)}${i ? "" : CZAPKA}<span class="n">${E(g.nick)}<small>${odmiana(g.ile, "skocznia", "skocznie", "skoczni")}</small></span><span class="pk"><span>${cal(pktG(g))}</span><small>+${g.ile * ST.sezon.naGodzine}${przed12() ? "/h " + odGodz() : " na godz."}</small></span>${kwad(g.dzis, szer)}<i class="pas3"></i></li>`).join("") || '<li style="display:block;cursor:default" class="pusto">Jeszcze nikt nie skakał.</li>';
     ol.scrollTop = przew;
     const L30 = ST.sezon.limit, n = dzis(), tw = $("szTw");
     const sl = !przeszly() && S.filter((h) => h.wl && me && h.wl.uid === me && slabsza(h.wl) > 0).sort((a, b) => slabsza(b.wl) - slabsza(a.wl))[0];
@@ -1090,6 +1094,7 @@ const MAPA = (() => {
     const st = ST.zamkniety, mi = +ST.key.slice(6, 8) - 1, L = st ? kolej() : [];
     $("szTyt").textContent = st ? `${MIES[mi]}, koniec` : "Kto wygrywa";
     $("szMies").hidden = !przeszly() && !ST.poprzedni; $("szPop").disabled = !ST.poprzedni; $("szNas").disabled = !przeszly();
+    $("szOd").hidden = true;
     if (st) {
       $("szKoniec").textContent = `${MIES[mi]}, koniec`;
       $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span>Szczyt ${MIES_D[mi]}: <b>${L[0] && L[0].pkt > 0 ? E(L[0].nick) : "nikt"}</b></span>`;
@@ -1097,11 +1102,16 @@ const MAPA = (() => {
     }
     const z = ST.sezon, d = waw(z.do - 1)[0], koniec = `${+d.slice(8)} ${MIES_D[+d.slice(5, 7) - 1]}`, szczyt = `szczyt ${MIES_D[+d.slice(5, 7) - 1]}`;
     const zost = z.do - teraz(), dni = Math.floor(zost / 86400), godz = Math.max(0, Math.floor(zost / 3600));
-    $("szKoniec").textContent = z.proba ? "Miesiąc próbny, widzisz go tylko Ty" : dni >= 1 ? `Koniec za ${dni} ${dni === 1 ? "dzień" : "dni"}` : `Koniec za ${godz} h`;
+    const przed = przed12();
+    $("szKoniec").textContent = przed ? `Punkty ${odGodz()}` : z.proba ? "Miesiąc próbny, widzisz go tylko Ty" : dni >= 1 ? `Koniec za ${dni} ${dni === 1 ? "dzień" : "dni"}` : `Koniec za ${godz} h`;
     $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span><b>${szczyt[0].toUpperCase() + szczyt.slice(1)}</b>, gramy do ${koniec}</span>`;
-    const przed = teraz() < z.zarabiaOd;
+    if (przed) {
+      const min = Math.max(1, Math.ceil((z.zarabiaOd - teraz()) / 60)), g = Math.floor(min / 60);
+      $("szOd").innerHTML = `<b>Naliczanie punktów zaczyna się o ${waw(z.zarabiaOd)[1]}</b>, za ${g ? g + "&nbsp;h&nbsp;" : ""}${min % 60}&nbsp;min. Skocznie można zajmować już teraz.`;
+    }
+    $("szOd").hidden = !przed;
     $("szZas").innerHTML = [
-      przed ? `<b>Punkty lecą od ${waw(z.zarabiaOd)[1]}.</b> Skocznie można zajmować już teraz.` : `<b>Każda skocznia daje ${z.naGodzine} punktów na godzinę</b> temu, kto ma na niej najlepszy skok.`,
+      `<b>Każda skocznia daje ${z.naGodzine} punktów na godzinę</b> temu, kto ma na niej najlepszy skok${przed ? `, ${odGodz()}` : ""}.`,
       "<b>O północy wyniki słabną</b> o 2 punkty, na mamucich o 4, więc każdą skocznię da się odebrać.",
       `<b>Masz ${z.limit} skoków dziennie</b> na dowolne skocznie, osobno od Skoczni dnia.`,
       `<b>Gramy do ${koniec}.</b> Kto ma wtedy najwięcej punktów, zdobywa ${szczyt}.`,
@@ -1173,7 +1183,7 @@ const MAPA = (() => {
 
   function rysuj() {
     if (!ST) return;
-    if (M) $("szMap").classList.toggle("lad-ob", !ST.zamkniety);
+    if (M) $("szMap").classList.toggle("lad-ob", zarabia());
     if (!M) mapa(); else { S.forEach(znak); koloryMapy(); if (wyb) { wskaz(wyb); trescKarty(); } }
     const zm = {};
     for (const [id, byl] of zmienione) { // przejęte skocznie błyskają, gracze w tabeli na zielono i czerwono
@@ -1232,6 +1242,9 @@ const MAPA = (() => {
     });
   }, 200);
   setInterval(() => { if (ST && !document.hidden && !graOtwarta()) napisy(); }, 60000);
+  // W południe mapa i tabela same przechodzą na liczenie punktów.
+  let czekal = false;
+  setInterval(() => { if (!ST || document.hidden || graOtwarta()) return; const p = przed12(); if (czekal && !p) rysuj(); czekal = p; }, 1000);
   const spokojnie = matchMedia("(prefers-reduced-motion:reduce)");
   let klatka = 0;
   requestAnimationFrame(function k(t) {
@@ -1248,6 +1261,6 @@ const MAPA = (() => {
 })();
 
 </script>
-<script src="telemark/strona.js?v=f02877a"></script>
+<script src="telemark/strona.js?v=0c0c89d"></script>
 </body>
 </html>

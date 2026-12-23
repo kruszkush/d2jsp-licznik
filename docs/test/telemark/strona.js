@@ -4,7 +4,9 @@
 (function () {
   const PROD = location.hostname === "kruszkush.github.io" && !location.pathname.includes("/test/");
   const API = "https://us-east1-rich-chimera-344319.cloudfunctions.net/" + (PROD ? "lotnik" : "lotnik-test");
-  const GAME = new URL("telemark/index.html", document.baseURI).href;
+  // Wersja z adresu tego skryptu (?v=) idzie do adresu gry: bez niej przeglądarka trzyma starą grę 10 minut po wrzutce.
+  const WERSJA = new URL(document.currentScript.src).searchParams.get("v") || "0";
+  const GAME = new URL("telemark/index.html", document.baseURI).href + "?v=" + encodeURIComponent(WERSJA);
   const ODSWIEZ_MS = 60000;
   const store = (k) => {
     try {
@@ -49,7 +51,7 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
       document.body.appendChild(okno);
     }
     last = document.activeElement;
-    frame.src = GAME + (query || "");
+    frame.src = GAME + (query || "").replace("?", "&");
     okno.hidden = false;
     document.body.classList.add("tm-on");
     // Na telefonie gra od razu na cały ekran (bez paska adresu i zakładek): przeglądarka pozwala na to tylko
@@ -59,7 +61,7 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
     }
     frame.focus();
   }
-  // „X” w trakcie skoku, który się liczy: gra wstrzymuje skok i sama pyta (src/d2jsp/leave-question.tsx).
+  // „X” w trakcie skoku: gra wstrzymuje skok i sama pyta (src/d2jsp/leave-question.tsx).
   function pytajIZamknij() {
     try {
       const pytanie = frame.contentWindow.tmCzyWyjsc;
