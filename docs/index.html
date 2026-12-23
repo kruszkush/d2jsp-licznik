@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Telemark · d2jsp 16.2</title>
+<meta name="color-scheme" content="dark">
+<title>Telemark · d2jsp 16.3</title>
 <style>
 /* CSS strony licznika postów (d2jsp-licznik docs/index.html, wersja 15.8), skopiowany raz 16.12.2026 */
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a66;--line:#e4e2dc;--acc:#b4441f;--bar:#d9825f;
- --gold:#c9961a;--gold2:#f3d46b;--goldbg:#fff8e3;--goldline:#efd89a;--silver:#9aa0a6;--bronze:#b3713f}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9892;--line:#33322f;--acc:#e0764f;--bar:#a9573a;
- --gold:#e6b93a;--gold2:#ffe38a;--goldbg:#2a2415;--goldline:#5a4a1f;--silver:#b8bdc2;--bronze:#cf8a55}}
+/* Strona zawsze ciemna, niezależnie od ustawień przeglądarki (Mateusz 23.12.2026) */
+:root{color-scheme:dark;--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9892;--line:#33322f;--acc:#e0764f;--bar:#a9573a;
+ --gold:#e6b93a;--gold2:#ffe38a;--goldbg:#2a2415;--goldline:#5a4a1f;--silver:#b8bdc2;--bronze:#cf8a55}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:1200px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
@@ -179,8 +179,7 @@ aside{position:sticky;top:16px}
 .hmore{display:block;margin:8px auto 0}.hmore[hidden]{display:none}
 #raceM .track i{background:#9b5de5}#raceY .track i{background:#3fb0d8} /* wyścig w trwającym miesiącu i roku */
 .lavadrop{position:fixed;left:0;top:0;width:2.5px;height:2.5px;border-radius:50%;pointer-events:none;z-index:39}.lavadrop.fm{background:#a86bf0;box-shadow:0 0 3px 1px rgba(155,93,229,.7)}.lavadrop.fw{background:#e0ad2a;box-shadow:0 0 3px 1px rgba(201,150,26,.7)}
-#snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:38;--sf:#8fb6d9} /* śnieg: drobne płatki nad treścią, pod grą i oknami (z-index 40+) */
-@media (prefers-color-scheme:dark){#snowfall{--sf:#eef6ff}}
+#snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:38;--sf:#eef6ff} /* śnieg: drobne płatki nad treścią, pod grą i oknami (z-index 40+) */
 #snowfall i{position:absolute;top:0;left:0;border-radius:50%;background:var(--sf);will-change:transform;contain:layout}
 #snowfall i.f{background:none;border-radius:0;font-style:normal;line-height:1;color:var(--sf)} /* śnieżynka ❄ */
 .legend{max-width:1200px;margin:0 auto;padding:8px 16px 48px}
@@ -195,22 +194,13 @@ aside{position:sticky;top:16px}
 
 /* --- Strona Telemarka (16.12.2026, makieta proto/strona-telemark wersja 5; ustalenia docs/zasady_strona_telemark.md) --- */
 .wrap,.legend{max-width:1320px}
-@media (min-width:901px){.wrap{grid-template-columns:minmax(0,1fr) 340px}} /* prawa kolumna +20 px na ▶ przy rekordach */
-/* tytuł nad obiema kolumnami: rekordy zaczynają się równo z banerem, przy przewijaniu jadą ze stroną (Mateusz 16.12) */
-.wrap>.top{grid-column:1/-1}.wrap>.top .sub{margin-bottom:0} /* odstęp do baneru daje odstęp kolumn (20 px) */
+.wrap{display:block;padding:20px 16px 24px}
+.wrap>.top{margin-bottom:14px}.wrap>.top .sub{margin:0}
 /* tabela pucharów: tabela dawnego rankingu postów */
 #cupCard td.n{font-weight:600}
 #cupTab .pos{width:22px;height:22px;font-size:12px} /* miejsca 1–3 w kółkach jak w wyścigach */
 #cupTab tr.lead td{background:linear-gradient(90deg,var(--goldbg),transparent 70%)}
 .shelf{display:flex;flex-wrap:wrap;gap:1px 2px;align-items:center}.shelf .cup{font-size:17px}
-/* baner „Skocznie dnia”; mały przycisk karty Telemarka jest przy nim zbędny */
-#telemark .tm-head{display:none!important}
-.cta1{position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;min-height:190px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 28px;
- background:linear-gradient(90deg,rgba(10,12,40,.92) 0%,rgba(10,12,40,.7) 45%,rgba(10,12,40,.15) 100%),url(telemark/baner.png) right center/cover;color:#fff;box-shadow:0 8px 24px rgba(20,20,60,.25)}
-.cta1 .t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f5e050;font-weight:700}
-.cta1 .hs{font-size:22px;font-weight:700;margin:4px 0 2px;min-height:1.2em}.cta1 .hs small{font-size:14px;opacity:.7;font-weight:500;margin-left:3px}
-.cta1 .hs .h1n{white-space:nowrap}
-.cta1 .s{font-size:13.5px;opacity:.8}
 .playbtn{font-size:22px;font-weight:800;letter-spacing:.06em;padding:16px 40px;border-radius:12px;border:0;background:#f5e050;color:#1b1840;box-shadow:0 4px 0 #b59f1c,0 10px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
 .playbtn:hover{filter:brightness(1.06)}.playbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #b59f1c}
 .playbtn small{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;opacity:.75;margin-top:2px}
@@ -247,7 +237,7 @@ aside{position:sticky;top:16px}
 .rec li.dz{background:var(--goldbg);margin:0 -8px;padding:3px 8px;border-radius:8px;border-bottom-color:transparent}
 .rec li.dz .hn{color:var(--gold);font-weight:700}
 .rpl{background:none;border:0;padding:0;color:var(--mute);font-size:10px;line-height:1;cursor:pointer;width:14px;text-align:right}
-.rpl:hover{color:var(--acc)}
+.rpl:hover{color:var(--acc)}.rpl:disabled{color:var(--line);cursor:default}
 /* --- telefon i wąskie okno: jedna kolumna; komputer powyżej 900 px bez zmian --- */
 @media (max-width:900px){
  aside{order:0} /* stara strona dawała prawą kolumnę na górę; tu rekordy idą pod historię */
@@ -256,10 +246,6 @@ aside{position:sticky;top:16px}
  .wrap{padding:14px 10px 32px;gap:0}
  h1{font-size:21px}.sub,.wrap>.top .sub{font-size:13.5px;margin-bottom:12px}
  .card{padding:12px}
- .cta1{flex-direction:column;align-items:stretch;gap:16px;padding:18px 16px 16px;min-height:0;border-radius:14px;
-  background:linear-gradient(180deg,rgba(10,12,40,.9) 0%,rgba(10,12,40,.72) 55%,rgba(10,12,40,.45) 100%),url(telemark/baner.png) 70% center/cover}
- .cta1 .hs{font-size:19px;line-height:1.3;margin:6px 0 4px}.cta1 .hs small{font-size:12.5px}
- .cta1 .s{font-size:13px}.cta1 .left{white-space:nowrap}
  .playbtn{width:100%;padding:13px 16px;font-size:21px}
  #cupTab th,#cupTab td{padding-left:4px;padding-right:4px}
  #cupTab th:nth-child(4),#cupTab td:nth-child(4){display:none} /* „Razem” widać po liczbie nart */
@@ -278,6 +264,244 @@ aside{position:sticky;top:16px}
  .rec li{grid-template-columns:98px minmax(0,1fr) auto 14px}
  .rec .by .rav{display:none} /* najwęższy telefon: nick w całości ważniejszy niż awatar */
 }
+/* Układ strony z przyjętej makiety proto/walka-o-skocznie/szablon.html: baner z liderami, puchary, historia, rekordy. */
+.sd{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin-bottom:14px}
+.sd .pas{display:flex;align-items:center;gap:22px;padding:13px 18px;color:#fff;background:linear-gradient(90deg,rgba(10,12,40,.95) 0%,rgba(10,12,40,.8) 50%,rgba(10,12,40,.3) 100%),url(telemark/baner.png) right 40%/cover}
+.sd .t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f5e050;font-weight:700}
+.sd .hs{font-size:18px;font-weight:700;line-height:1.3;min-height:1.3em}.sd .hs small{font-size:12px;opacity:.7;font-weight:500;margin-left:3px}.sd .h1n{white-space:nowrap}
+.sd .kiedy{font-size:13px;opacity:.85;margin-left:auto}
+.sd .playbtn{font-size:17px;padding:10px 28px;border-radius:10px;box-shadow:0 3px 0 #b59f1c}
+.lid{display:grid;grid-template-columns:repeat(4,1fr);min-height:83px}
+.lid .note{grid-column:1/-1;margin:0;padding:14px 18px;font-size:13px}
+.lid button{border:0;border-radius:0;background:none;display:flex;align-items:center;gap:8px;padding:8px 14px;text-align:left;min-width:0;border-left:1px solid var(--line)}
+.lid button:first-child{border-left:0}.lid button:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.lid .ik{flex:none;width:34px}.lid .ik .cup{font-size:34px}.lid .sr{min-width:0;flex:1;line-height:1.35}
+.lid .g1l{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);white-space:nowrap}.lid .g1l strong{color:var(--ink);font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.lid .g2l{display:flex;align-items:center;gap:6px;margin:3px 0;min-height:24px}.lid .g3l{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lid .rav{width:24px;height:24px;margin:0;flex:none}
+.lid b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lid .p{margin-left:auto;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.lid .p0{font-size:13px;color:var(--mute)}
+/* dół strony */
+.dol{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:16px;align-items:stretch;margin-bottom:16px}.dol .card{margin:0}.dol h2{font-size:15px}
+.chip.chg{background:rgba(47,158,110,.12);border-color:rgba(47,158,110,.5);font-weight:600}
+.hm{gap:7px}.hm:last-child{border:0}.hm .ml{width:auto;gap:7px;font-size:13.5px}.hm .ml b{width:98px}.hm .ml .chip,.hm .ml .e{width:132px;flex:none;max-width:none}
+.hm .chip,.hy .chip{font-size:12px!important;padding:3px 7px 3px 4px;gap:2px}.hm .chip .cup,.hy .chip .cup{font-size:16px}.hm .chips{gap:4px}
+.hm .mg{width:132px;flex:none;display:flex;overflow:hidden}.hm .mg .chip{width:132px}.hm .e{color:var(--mute);padding-left:8px}
+.hy{padding:6px 0;background:none;border-radius:0;margin-bottom:0}.hy b{width:98px;font-size:13.5px}
+.hm.gl{padding:4px 0 2px;border:0;font-size:12px;color:var(--mute)}.hm.gl i{font-style:normal}.hm.gl .ml i{width:132px;font-size:12px}
+.hm .mg .rav,.hm .chip .rav,#cupTab .rav{box-shadow:0 0 0 1px var(--line)}
+#cupTab th:first-child,#cupTab td:first-child{width:44px}#cupTab td:nth-child(2){width:230px}#cupTab tr.lead td{background:var(--goldbg)}#cupTab .shelf .cup{font-size:22px}
+.leg{margin:0;padding:0;list-style:none}.leg li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.leg li:last-child{border:0}.leg b{color:var(--ink)}.leg .cup{font-size:20px}
+details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary small{font-weight:400;font-size:12.5px;color:var(--mute);margin-left:6px}
+.rk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:6px}.rk3 .rec li{grid-template-columns:120px minmax(0,1fr) auto 14px}
+@media (max-width:900px){.dol{grid-template-columns:minmax(0,1fr)}.lid{grid-template-columns:1fr 1fr}.lid button:nth-child(3){border-left:0}.lid button:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:640px){
+ .wrap{padding:14px 10px 24px}
+ .sd .pas{flex-wrap:wrap;gap:8px;padding:14px}.sd .kiedy{margin:0}.sd .playbtn{width:100%;font-size:19px}
+ .lid{grid-template-columns:1fr}.lid button{border-left:0}.lid button:nth-child(n+2){border-top:1px solid var(--line)}
+ .rk3{grid-template-columns:minmax(0,1fr)}
+ .hm .ml .chip,.hm .mg,.hm .mg .chip,.hm .ml .e{width:auto}.hm.gl{display:none}#cupTab td:nth-child(2){width:auto}
+ .hm .mg:has(.e),.hm .mg:empty{display:none}
+}
+
+@font-face{font-family:"Silkscreen";font-display:swap;src:url(data:font/woff2;base64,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) format("woff2");unicode-range:U+0000-00FF,U+2013-2014}
+@font-face{font-family:"Telemark Polish";font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAANoAAoAAAAAB+gAAAMeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAdAqEUINmATYCJAMiCxQABCAFhgAHZBu5BhFVlI0UXx3Yhkju2JtqKeuPqZRyF3oY1rgidTStXHKIozTp834XD//t9799ZuaKfhM0RBLJQoEmYulFtGRCYnWiREL+oaCJ9Kk8+MafFxh/2CY16AHiqEkXABataYCNWhlgGQdcAhucg6f9o5JQTUFI2n4Q2Yxn0b2v/latamsAcvNe3/u9pXasHSRAEU08FG3gAatAIQuBZoluETtwfUvCT5PTt6hSwCFI7Ty8a6LE21Iva/IfFhCH6SsnQULGpiywqbhHRq2kRBN7sYqb8Xa5jBK7MY8b8cqkwN8ojNZt2ncUISRJlhVFpVKrNRqtFnRgHUfxGQfNguCgMSSw0lig1LZJpszXpWy2erXN6rVwfxnyEIMh9dHLP9jfjoEYPI3e6fAoLQ9pEIYXLLnQG6pJFAR+KRBzAGt8wK+aCIvmofRRT3cpHDeDrjkEXMk9Y90dBKpNE7Hp0rGd6707BCOqhtzy6z3MaxKzVMiEYhokCzeqy6LiYI1uV8gP/9QsxPpi4XGuVG9/be049a4eohDL0+bi+umJ6JSXsLwbual93i5BIDh1sa0jZ/61Of8hfi1l8d2yTn+d/SwFzetr1ZcYB90iQLdNCych8IWCILLxN0Cgc1QBCeT03gv962SIhxXX40njWXxywfX47IgvsigdPjkIxcPx+I8nc3yMTz7Ed2an0/3QjVnkbZcwCvSmk3gkIM8/SntsXWjfh+0Wqb0Kl3+4CCPPoRu5Mix03pFgHkN54wN1p850JoyasaJVfuQBeeZy32i387a/PwGBUIo08yFdEq00GTK5jjCiQk1IVJjA/nMVlpz/Wi2Vp+l4PKF3BXrTSeyuFsjo2XKEq6d58Iqto7byPnez0Uhqr8JleOV0JJllAsGZdyNX7fnOO6JhpGeK6+YpnGinXiFDgkFTkI7yDTlTjW9GQd84H0igoWuV5h1u5nDIbquWfPv4+P6ennJk9BfvaYx9+qRA0wC5QJOhcHjb4Uwpt4PD6ugHDNnKEnheRyT/I/seJaqoo2nus+QMcR3K9lp2vgaPmouZ/+Zafzf2KmZOAAA=) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+/* „Szczytowanie miesiąca” (szczyt.js): styl z przyjętej makiety proto/walka-o-skocznie/szablon.html, wszystko pod #szczyt. */
+#szczyt .px{font-family:"Telemark Polish","Silkscreen",monospace;text-transform:uppercase;font-weight:400}
+#szczyt .zyb{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+#szczyt .zywo{display:flex;align-items:center;height:36px}
+#szczyt .zyb .l{width:118px;box-sizing:border-box}
+#szczyt .zyb .l{flex:none;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--acc);padding:0 12px 0 14px;display:flex;align-items:center;gap:7px}
+#szczyt .zywo .l i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:sz-puls 1.8s infinite}
+@keyframes sz-puls{50%{opacity:.25}}
+#szczyt .zywo .w{display:flex;flex:1;width:auto;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 92%,transparent)}
+#szczyt .zywo button{flex:none;border:0;border-radius:0;background:none;border-left:1px solid var(--line);font-size:13.5px;padding:7px 14px;white-space:nowrap}
+#szczyt .zywo button:hover{color:var(--acc)}
+#szczyt .zywo small{color:var(--mute);margin-right:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+#szczyt .zywo button.nowy{animation:sz-wjazd .6s ease-out,sz-tlo 5s}
+@keyframes sz-wjazd{from{margin-left:-340px;opacity:0}}
+@keyframes sz-tlo{0%,60%{background:var(--goldbg)}}
+#szczyt .gram{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch;margin-bottom:16px}
+#szczyt .ram{position:relative;border-radius:14px;overflow:hidden;background:#0a0c28}
+#szczyt .map{position:relative;aspect-ratio:464/336;width:100%}
+#szczyt .map canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+#szczyt .tyt{position:absolute;left:18px;top:12px;pointer-events:none;color:#fff;z-index:3;text-shadow:2px 2px 0 #000}
+#szczyt .tyt b{display:block;font-size:24px;line-height:1.15;color:#f5e050;font-weight:400}
+#szczyt .tyt span{font-size:14px}
+#szczyt .sk{position:absolute;border:0;background:none;border-radius:8px;padding:0;color:#fff;transition:opacity .2s;z-index:1}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
+#szczyt .sk .kol{position:absolute;left:74%;bottom:56%;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.5);transition:transform .15s}
+@keyframes sz-lad{to{--p:100%}}
+#szczyt .sk .kol .rav{position:absolute;inset:3px;width:46px;height:46px;margin:0;background-color:#e9e7e2;color:#333;font-size:18px}
+#szczyt .lad-ob .kol{background:conic-gradient(var(--k) var(--p),color-mix(in srgb,var(--k) 30%,#05071c) 0);animation:sz-lad 36s linear infinite;animation-delay:var(--od)}
+#szczyt .sk .pix{display:none}
+#szczyt .flagi .flaga{position:absolute;left:86%;top:var(--fy);width:0;height:0}
+#szczyt .flagi .flaga::before{content:"";position:absolute;left:-1px;bottom:-2px;width:3px;height:24px;background:#d9dbe8;box-shadow:1px 0 0 #6d7190}
+#szczyt .flagi .kol{left:-23px;bottom:21px;margin:0;width:46px;height:46px;border-radius:0;box-shadow:none;clip-path:polygon(2px 0,44px 0,44px 2px,46px 2px,46px 44px,44px 44px,44px 46px,2px 46px,2px 44px,0 44px,0 2px,2px 2px);transform-origin:50% 100%}
+#szczyt .flagi .kol .rav{display:none}
+#szczyt .flagi .kol .pix{display:block;position:absolute;left:3px;top:3px;width:40px;height:40px;image-rendering:pixelated}
+#szczyt .flagi .plus1{left:86%;bottom:calc(100% - var(--fy) + 60px)}
+#szczyt .kar .cel b small{font-size:12.5px;font-weight:500;color:var(--mute)}
+#szczyt .snop{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle 150px at var(--x) var(--y),transparent 55%,rgba(3,5,22,.62));animation:sz-snop .25s ease-out}
+#szczyt .snop[hidden]{display:none}
+@keyframes sz-snop{from{opacity:0}}
+#szczyt .sk .naz em{font-style:normal;margin-left:6px;color:#ffe9a0;font-variant-numeric:tabular-nums}
+#szczyt .sk.moja .naz em{color:#1b1840}
+#szczyt .sk.wyb .naz{background:#fff!important;color:#14163a}
+#szczyt .sk.wyb .naz em{color:#14163a}
+#szczyt .sk.wyb .flaga .kol{animation:sz-lad 36s linear infinite,sz-bicie 1s ease-in-out infinite;animation-delay:var(--od),0s}
+@keyframes sz-bicie{50%{transform:scale(1.22)}}
+#szczyt .sk .plus1{position:absolute;left:74%;bottom:calc(56% + 44px);margin-left:-13px;width:26px;text-align:center;font-size:17px;color:#ffe34d;text-shadow:0 0 3px #000,1px 2px 0 #000;opacity:0;animation:sz-wzlot 36s linear infinite;animation-delay:var(--od);pointer-events:none}
+@keyframes sz-wzlot{0%{opacity:0;transform:translateY(12px)}.6%{opacity:1}4%{opacity:1}6%,100%{opacity:0;transform:translateY(-26px)}}
+#szczyt .sk .naz{z-index:2;position:absolute;left:50%;top:100%;margin-top:1px;transform:translateX(-50%);font-size:12.5px;font-weight:600;line-height:1.25;white-space:nowrap;padding:0 5px;border-radius:5px;background:rgba(8,10,30,.62)}
+#szczyt .sk .naz small{font-size:10.5px;opacity:.75;font-weight:500;margin-left:3px}
+#szczyt .sk:hover .kol{transform:scale(1.12)}
+#szczyt .sk:hover,#szczyt .sk.wyb{z-index:2}
+#szczyt .sk:focus-visible{outline:2px solid #f5e050}
+#szczyt .sk.moja .naz{background:#f5e050;color:#1b1840}
+#szczyt .map.filtr .sk:not(.jego){opacity:.22}
+#szczyt .sk.zmiana .kol{animation:sz-zmiana 1.5s ease-out}
+@keyframes sz-zmiana{0%{transform:scale(.2) rotate(-200deg);box-shadow:0 0 0 0 var(--k)}45%{transform:scale(1.9)}100%{transform:scale(1);box-shadow:0 0 0 60px transparent}}
+#szczyt .kar{position:absolute;z-index:5;width:348px;background:#000;color:#fff;border:2px solid #2a3a6c;padding:0 16px;box-shadow:0 12px 34px rgba(0,0,0,.6);font-size:13px;line-height:1.4}
+#szczyt .kar[hidden]{display:none}
+#szczyt .kar .x{position:absolute;right:4px;top:4px;border:0;background:none;padding:6px 9px;color:#a0a8c0;font-size:13px}
+#szczyt .kar .x:hover{color:#fff}
+#szczyt .kar .gk{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:0 -16px;padding:12px 40px 10px 16px;background:#0c1430}
+#szczyt .kar h3{margin:0;font-size:22px;line-height:1.1;font-weight:400;text-transform:none;letter-spacing:0;color:#e8e8f0}
+#szczyt .kar h3 small{display:block;font-size:15px;color:#f8d038;font-weight:400;margin-top:3px}
+#szczyt .kar .wia{display:flex;align-items:flex-end;gap:7px;color:#a0a8c0;font-size:12px;line-height:1.25}
+#szczyt .kar .wia canvas{width:54px;height:51px;margin:-4px 0;image-rendering:pixelated;flex:none}
+#szczyt .kar .wia b{display:block;font-weight:400;font-size:12px;color:#fff;white-space:nowrap}
+#szczyt .kar .wia .px{font-size:16px}
+#szczyt .kar .wl{display:flex;align-items:center;gap:12px;margin:13px 0;color:#b4badb}
+#szczyt .kar .wl b{display:block;color:#fff;font-size:17px;line-height:1.25;font-weight:600}
+#szczyt .kar .pix2{width:60px;height:60px;image-rendering:pixelated;border:3px solid var(--k);flex:none}
+#szczyt .kar .li2{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #2a3a6c;border-bottom:2px solid #2a3a6c}
+#szczyt .kar .li2 div{padding:9px 0 10px}
+#szczyt .kar .li2 div+div{padding-left:14px;border-left:2px solid #2a3a6c}
+#szczyt .kar .li2 i{display:block;font-style:normal;font-size:12px;color:#a0a8c0;white-space:nowrap}
+#szczyt .kar .li2 b{display:block;font-weight:400;font-size:14px;line-height:30px;white-space:nowrap;color:#b4badb}
+#szczyt .kar .li2 .px{font-size:24px;color:#fff}
+#szczyt .kr{display:none}
+#szczyt .st{color:#ff8b7a;font-size:12px;margin-left:5px;white-space:nowrap}
+#szczyt .st s{color:#a0a8c0}
+#szczyt .kar .nast{list-style:none;margin:0;padding:6px 9px 6px 0;margin-right:-9px;max-height:226px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4a5682 transparent}
+#szczyt .kar .nast li{display:grid;grid-template-columns:20px 20px minmax(0,1fr) 58px 66px;gap:0 7px;align-items:center;height:25px;color:#a0a8c0;font-size:13px;font-variant-numeric:tabular-nums}
+#szczyt .kar .nast .rav{width:20px;height:20px;margin:0;background-color:#2a3768;color:#c8cce0;font-size:11px}
+#szczyt .kar .nast b{font-weight:500;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#szczyt .kar .nast .n{text-align:right;white-space:nowrap}
+#szczyt .kar .nast .n:last-child{color:#fff}
+#szczyt .kar .nast .ja b{color:#40e8ec}
+#szczyt .kar .playbtn{display:flex;align-items:center;justify-content:center;gap:.7em;min-height:50px;border:0 solid;border-width:3px 0 4px;border-radius:0;font-weight:400;font-size:20px;padding:4px 6px;box-shadow:none;color:#000;background:#f8d038;border-color:#fff3a0 transparent #a8860c}
+#szczyt .kar .playbtn small{font-size:12px;color:#3a3410}
+#szczyt .kar .playbtn:hover{background:#ffe066}
+#szczyt .kar .playbtn{width:calc(100% + 32px);margin:0 -16px}
+#szczyt .kar .playbtn:disabled{color:#fff;background:#121b3e;border-color:#2c3a74 transparent #070b1e}
+#szczyt .kar .playbtn:disabled small{color:#a0a8c0}
+#szczyt .obok{display:flex;flex-direction:column;gap:10px;min-width:0}
+#szczyt .obok .card{margin:0}
+#szczyt .tz{flex:1}
+#szczyt .tz h2,#szczyt .tw h2{font-size:15px;margin:0 0 4px}
+#szczyt .tz ol{list-style:none;margin:0;padding:0}
+#szczyt .tz li{position:relative;display:grid;grid-template-columns:16px 36px minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:4px 8px 8px;margin:0 -8px;cursor:pointer;font-variant-numeric:tabular-nums;line-height:1.25}
+#szczyt .tz li::before{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:2px;background:color-mix(in srgb,var(--k) 20%,var(--line))}
+#szczyt .tz .pas3{position:absolute;left:8px;bottom:0;height:3px;border-radius:2px;background:var(--k);width:0}
+#szczyt .dz30{grid-column:3/-1;display:block;position:relative;margin-top:4px}
+#szczyt .dz30 i{position:absolute;top:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mute) 60%,transparent)}
+#szczyt .dz30 i.z{background:color-mix(in srgb,var(--ink) 75%,transparent);box-shadow:none}
+#szczyt .dz30 b{position:absolute;border-radius:50%;background:var(--gold)}
+#szczyt .nagr{display:flex;align-items:center;gap:6px;margin:0 0 7px;font-size:12.5px;color:var(--mute)}
+#szczyt .nagr .cup{font-size:20px;flex:none}
+#szczyt .od12{margin:0 0 9px;padding:7px 10px;border:1px solid var(--goldline);border-radius:8px;background:var(--goldbg);font-size:13px;line-height:1.4}#szczyt .od12 b{color:var(--gold2)}
+#szczyt .nagr b{color:var(--ink);font-weight:600}
+#szczyt .tz .pk span.hop{animation:sz-hop .7s ease-out}
+@keyframes sz-hop{0%{color:#2fae5f;transform:translateY(-3px)}}
+#szczyt .tz .pk>span{display:inline-block}
+#szczyt .czapka{position:absolute;width:29px;height:23px;left:29px;top:-7px;z-index:1;transform:rotate(-18deg);pointer-events:none}
+#szczyt .tz li:hover,#szczyt .tz li.wyb{background:color-mix(in srgb,var(--line) 45%,transparent)}
+#szczyt .tz li.ja{background:var(--goldbg)}
+#szczyt .tz .m{color:var(--mute);font-size:13px;text-align:right;grid-row:1/3}
+#szczyt .tz .rav{width:36px;height:36px;margin:0;border:3px solid var(--k);grid-row:1/3}
+#szczyt .tz .n{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#szczyt .tz small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+#szczyt .tz .pk{text-align:right;font-weight:700;font-size:14.5px}
+#szczyt .tz .pk small{color:#5fc983}
+#szczyt .tz li.plus{animation:sz-pl 4s}
+#szczyt .tz li.minus{animation:sz-mi 4s}
+@keyframes sz-pl{0%,50%{background:rgba(63,191,111,.28)}}
+@keyframes sz-mi{0%,50%{background:rgba(229,72,77,.22)}}
+#szczyt .tw h2{display:flex;justify-content:space-between}
+#szczyt .tw h2 span{font-weight:500;font-size:13px;color:var(--mute)}
+#szczyt .tw .dz30{margin:7px 0 0}
+#szczyt .tw p{margin:0;font-size:13px;color:var(--mute)}
+#szczyt .tw p b{color:var(--ink)}
+#szczyt .tw .uw{margin-top:8px;border:0;background:none;padding:0;border-radius:0;color:var(--acc);font-size:13px;text-align:left}
+#szczyt .tz li.ja{--k:#8a90b4!important}
+@media (max-width:900px){
+ #szczyt .gram{grid-template-columns:minmax(0,1fr)}
+ #szczyt .kar{position:fixed;left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;z-index:20}
+}
+@media (max-width:640px){
+ #szczyt .tyt{position:static;padding:10px 14px}
+ #szczyt .tyt b{font-size:20px}
+ #szczyt .kr{display:inline}
+}
+@media (max-width:700px){
+ #szczyt .map{aspect-ratio:185/366}
+ #szczyt .tyt{position:static;padding:10px 14px}
+ #szczyt .tyt b{font-size:20px}
+ #szczyt .flagi .kol{left:-18px;bottom:11px;width:36px;height:36px}
+ #szczyt .flagi .kol{clip-path:polygon(2px 0,34px 0,34px 2px,36px 2px,36px 34px,34px 34px,34px 36px,2px 36px,2px 34px,0 34px,0 2px,2px 2px)}
+ #szczyt .flagi .kol .pix{width:30px;height:30px}
+ #szczyt .flagi .flaga::before{height:13px}
+ #szczyt .flagi .plus1{bottom:calc(100% - var(--fy) + 46px)}
+ #szczyt .sk .naz{font-size:11px;padding:0 4px}
+ #szczyt .sk .naz small{display:none}
+ #szczyt .sk .naz em{margin-left:4px}
+ #szczyt .snop{background:radial-gradient(circle 90px at var(--x) var(--y),transparent 55%,rgba(3,5,22,.62))}
+ #szczyt .kar .nast{max-height:118px}
+}
+/* --- poza makietą: miejsce sekcji na stronie, zasady pod mapą, skocznia niczyja, długa tabela --- */
+#szczyt{margin-bottom:16px}
+#szczyt[hidden]{display:none}
+#szczyt .gram{margin-bottom:0}
+/* tabela nie rozciąga sekcji: ma wysokość mapy, a dłuższa się przewija */
+@media (min-width:901px){
+ #szczyt .obok{position:relative}#szczyt .obwn{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px}
+ #szczyt .tz{min-height:0;display:flex;flex-direction:column}#szczyt .tz ol{overflow-y:auto;min-height:0;margin:0 -8px;padding:4px 8px 0;scrollbar-width:thin}
+}
+@media (max-width:900px){#szczyt .obwn{display:flex;flex-direction:column;gap:10px}}
+#szczyt .tz h2{font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}#szczyt .tw h2{text-transform:none;letter-spacing:0;color:var(--ink)}
+#szczyt .cup{width:1.25em;height:1.25em}
+#szczyt .pusto{color:var(--mute);font-size:13px;margin:4px 0 0}
+#szczyt .zywo .pusto{margin:0;padding:0 14px;align-self:center}
+#szczyt .sk.nicz .naz em{display:none}
+#szczyt .kar .pix2.nicz{border-style:dashed;border-color:#4a5682}
+#szczyt .zas{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px;font-size:13px;line-height:1.4;color:var(--mute)}
+#szczyt .zas b{color:var(--ink);font-weight:600}
+#szczyt .kar .playbtn{letter-spacing:0}
+#szczyt .kar .playbtn:active{transform:none}
+@media (max-width:900px){#szczyt .zas{grid-template-columns:1fr 1fr;gap:8px 16px}#szczyt .zywo{overflow-x:auto}}
+@media (max-width:640px){#szczyt{margin-bottom:12px}#szczyt .zyb .l{width:auto}#szczyt .kar .playbtn{width:calc(100% + 32px);padding:4px 6px;font-size:20px}}
+@media (prefers-reduced-motion:reduce){#szczyt .sk .kol,#szczyt .plus1,#szczyt .zywo .l i{animation:none!important}}
+
+/* ciekawostki, poprzednie miesiące, lista skoczni na telefonie (makieta) i oglądanie skoków zamkniętego miesiąca */
+#szczyt .cie{display:flex;align-items:center;border-top:1px solid var(--line);min-height:32px}#szczyt .cie[hidden]{display:none}#szczyt .cie .l{color:var(--mute)}
+#szczyt .cie button{border:0;background:none;border-left:1px solid var(--line);border-radius:0;padding:5px 14px;font-size:13.5px;text-align:left;animation:sz-wjc .5s}#szczyt .cie button:hover{color:var(--acc)}
+@keyframes sz-wjc{from{opacity:0;transform:translateY(6px)}}
+#szczyt .mies{display:flex;justify-content:space-between;align-items:center}#szczyt .mies button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;width:26px;height:22px;padding:0;margin-left:4px;font-size:15px;line-height:1;cursor:pointer}#szczyt .mies button:disabled{opacity:.3;cursor:default}
+#szczyt .tz ol.kon li{padding-bottom:7px}#szczyt .tz ol.kon li::before{display:none}
+#szczyt .kar .nast.og li{grid-template-columns:20px 20px minmax(0,1fr) 54px 62px 16px}#szczyt .kar .ogl{border:0;background:none;padding:0;color:#a0a8c0;font-size:11px;text-align:right}#szczyt .kar .ogl:hover{color:#f8d038}
+#szczyt .lista{display:none;margin:12px 0 0}
+@media (max-width:900px){
+ #szczyt .lista{display:block}#szczyt .lista ul{margin:8px 0 0;padding:0;list-style:none}
+ #szczyt .lista li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto auto;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px;font-variant-numeric:tabular-nums}
+ #szczyt .lista .rav{border:2px solid var(--k);width:24px;height:24px}#szczyt .lista small{color:var(--mute);margin-left:3px}#szczyt .lista li button{padding:5px 9px;font-size:13px}#szczyt .lista .kto{font-size:13px}#szczyt .lista .rav{margin-right:4px}
+ #szczyt .lista .kto{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (max-width:640px){#szczyt .cie{display:block}#szczyt .cie .l{padding-top:6px}#szczyt .cie button{border:0;padding:3px 14px 7px;min-height:46px}}
+@media (prefers-reduced-motion:reduce){#szczyt .cie button{animation:none}}
+
 </style>
 </head>
 <body>
@@ -332,30 +556,159 @@ aside{position:sticky;top:16px}
     </symbol>
   </defs>
 </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="szczyt-znak" viewBox="0 0 64 64"><path d="M4 56 27 20l9 13 5-6 19 29z" fill="#2f9e6e"/><path d="m27 20 9 13-5 4-4-4-5 5-3-5z" fill="#eafff5"/><path d="M27 21V3" stroke="#1d5f43" stroke-width="3"/><path d="M28 3h17l-5 5.500 5 5.500H28z" fill="#f5c542"/></symbol></svg>
 <div class="wrap">
 <header class="top">
-<h1>Telemark — d2jsp Polska <span class="ver">16.2</span></h1>
-<p class="sub">Skoki narciarskie forum · codziennie o północy 3 nowe skocznie, 10 skoków na każdej</p>
+<h1>Telemark — d2jsp Polska <span class="ver">16.3</span></h1>
+<p class="sub">Skoki narciarskie forum</p>
 </header>
-<main>
-<div id="cta"></div>
-<div id="telemark"></div>
+<section id="cta" class="sd" aria-label="Skocznie dnia"></section>
+<section id="szczyt" aria-label="Szczytowanie miesiąca" hidden></section>
 <div class="card" id="cupCard"><div class="head"><h2>Tabela pucharów</h2></div><table id="cupTab"></table></div>
-<div class="card side" id="histCard"><div class="head"><h2>Historia mistrzów</h2></div><div id="hist"><p class="note">Ładowanie…</p></div></div>
-</main>
-<aside class="side">
-  <div class="card"><h3>Rekordy skoczni</h3><div id="rec"></div></div>
-</aside>
+<div class="dol"><div class="card" id="histCard"><div class="head"><h2>Historia mistrzów</h2></div><div id="hist"><p class="note">Ładowanie…</p></div></div>
+<div class="card"><div class="head"><h2>Za co są puchary</h2></div><ul class="leg" id="leg"></ul></div></div>
+<details class="card side"><summary>Rekordy skoczni <small>najdłuższe skoki z obu gier</small></summary><div id="rec" class="rk3"></div></details>
 </div>
-<div id="legendSlot"></div>
 <script>
 const HILLS = [{"id": "own-14", "name": "Zajęcza", "k": 50, "g": "mała"}, {"id": "own-15", "name": "Polana", "k": 60, "g": "mała"}, {"id": "own-16", "name": "Wrzosowa", "k": 70, "g": "mała"}, {"id": "own-17", "name": "Mroźna", "k": 75, "g": "mała"}, {"id": "own-18", "name": "Słoneczna", "k": 85, "g": "mała"}, {"id": "own-3", "name": "Ćwiczebna", "k": 90, "g": "mała"}, {"id": "own-19", "name": "Wieczorna", "k": 95, "g": "mała"}, {"id": "own-20", "name": "Lodowa", "k": 100, "g": "średnia"}, {"id": "own-21", "name": "Halna", "k": 105, "g": "średnia"}, {"id": "own-22", "name": "Sokola", "k": 115, "g": "średnia"}, {"id": "own-23", "name": "Orla", "k": 120, "g": "średnia"}, {"id": "own-24", "name": "Jodłowa", "k": 135, "g": "średnia"}, {"id": "own-25", "name": "Grań", "k": 140, "g": "średnia"}, {"id": "own-26", "name": "Turnia", "k": 160, "g": "średnia"}, {"id": "own-27", "name": "Kozica", "k": 170, "g": "średnia"}, {"id": "own-28", "name": "Przełęcz", "k": 185, "g": "mamucia"}, {"id": "own-29", "name": "Smrekowa", "k": 200, "g": "mamucia"}, {"id": "own-30", "name": "Szczyt", "k": 215, "g": "mamucia"}, {"id": "own-31", "name": "Lawina", "k": 230, "g": "mamucia"}, {"id": "own-32", "name": "Wichura", "k": 245, "g": "mamucia"}, {"id": "own-33", "name": "Lodowiec", "k": 265, "g": "mamucia"}, {"id": "own-34", "name": "Grzmot", "k": 285, "g": "mamucia"}, {"id": "own-35", "name": "Olbrzym", "k": 300, "g": "mamucia"}];
 const AVATARS = {"177019": "https://i.imgur.com/wySAjlf.gif", "183205": "https://forum.tibia.pl/customavatars/avatar53036_1.gif", "203350": "https://i.ibb.co/vGcjstq/Experience-Shrine-29.webp", "205276": "https://i.ibb.co/dpCnJbn/av50-min.png", "214442": "https://i.imgur.com/75dtNP9.jpeg", "231988": "https://static.wikia.nocookie.net/diablo_gamepedia/images/3/3c/Frenzy_Barb.gif/", "254328": "https://chelseazone.files.wordpress.com/2009/03/10barca_logo.jpg", "275797": "https://i.ibb.co/FbWWsY89/ab6761610000e5ebc6ad85a8a7db1a9082a85968.jpg", "281934": "https://i.ibb.co/p60VTkXd/godofgamblers.jpg", "284576": "https://i.imgur.com/xV0FjWm.jpg", "285584": "https://i.imgur.com/NbJLjka.png", "326998": "https://i.imgur.com/ZZGkePH.jpeg", "381004": "https://i.imgur.com/qxAyen6.gif", "382893": "https://i.imgur.com/5SQp3ph.gif", "393096": "https://i.imgur.com/8BQA6gZ.jpg", "393431": "https://zapodaj.net/images/65c95fc5aaeff.jpg", "402198": "https://i.imgur.com/usvoDbY.png", "410209": "https://i.imgur.com/1rvS9Uf.png", "453176": "https://i.imgur.com/fl5WbmO.gif", "517723": "https://i.imgur.com/j392dwE.png", "529157": "https://images-na.ssl-images-amazon.com/images/I/814KYBnmP%2BL._SX355_.jpg", "550796": "https://i.postimg.cc/dhjzNRjF/d2jsp-avatar-magikowaty-64.png", "559825": "https://media.tenor.com/GlW8mQWlO7gAAAAj/pixel-knuckles.gif", "563183": "https://imgur.com/DMlg2GP.jpeg", "578514": "https://i.ibb.co/pXgHQNv/ket.png", "616972": "https://i.ibb.co/xJrtPQT/rsz-kot.jpg", "658355": "https://i.imgur.com/ATXL1Xa.jpg", "670077": "https://flagcdn.com/w2560/pl.png", "719335": "https://i.ibb.co/DKSvkhZ/69884.jpg", "779837": "https://i.ibb.co/MxKmLCR8/untitled.jpg", "834312": "https://i.imgur.com/IuR5Hm0_d.webp", "839598": "https://i.postimg.cc/8zTQTT3r/Vex.jpg", "851576": "https://i.imgur.com/L7ApoKR.png", "852133": "https://i.ibb.co/r564k8r/xd2.jpg", "942860": "https://38.media.tumblr.com/dcb75989fbd69fe9e7c8cce01751e2d9/tumblr_nprcviYxd71syjt2wo1_1280.gif", "1053121": "https://i.imgur.com/sGGc4dy.gif", "1064325": "https://i.imgur.com/aD3EhOL.jpeg", "1075409": "https://i.imgur.com/wwcrNMt.png", "1086290": "https://i.imgur.com/2wVWSvA.png", "1107669": "https://i.imgur.com/turDslt.jpg", "1135636": "https://cdn.7tv.app/emote/01FKKW7C1G0008TM5NY9QEFEDW/2x.gif", "1155363": "https://i.imgur.com/GJ3KyNt.jpeg", "1170547": "https://static.tvtropes.org/pmwiki/pub/images/5bb8bb9a33d81_a1d28d6151118b6dd78566b6d91b8829.png", "1170872": "https://imgur.com/CH85Fjy.gif", "1176551": "https://i.imgur.com/AC6qClH.png", "1178553": "https://i.imgur.com/lSXhePz.png", "1193163": "https://us.v-cdn.net/6030983/uploads/userpics/LEODNTDMJF6M/n5AE22Q46ES34.png", "1201854": "https://i.imgur.com/HbWg8oy.png", "1202225": "https://i.imgur.com/PFkNhVR.png", "1231386": "https://i.imgur.com/N2zyph0.gif", "1371042": "https://imgup.uk/i/4yPhzRaI.jpg", "1387153": "https://i.imgur.com/lSXhePz.png", "1432661": "https://i.ibb.co/Z6nLW61G/IMG-20261019-115944.jpg", "1436394": "https://i.ibb.co/rR6s6yFy/ezgif-541f54c0bea05411.gif", "1442423": "https://sig.grumpybumpers.com/host/havoc2222.gif", "1454659": "https://parrotgif.gitlab.io/parrot.gif", "1456296": "https://cdn.7tv.app/emote/01HW87JM3800088VR62N1DAWTW/3x.png", "1475980": "https://i.imgur.com/IGdszaj.gif", "1483967": "https://i.ibb.co/LdVWGxVn/Pngegg-20.webp", "1484977": "https://avatars.steamstatic.com/b4f3c0a60995ab19d4a42d49f0ed28586d65ebc2_full.jpg"};
+const WYG = {"own-3":{"n":"Ćwiczebna","k":90,"x0":6,"prog":46,"koniec":204.7,"najazd":[220.8,220.8,220.7,219,217.3,215.7,214,212.3,210.7,209,207.3,205.7,204,202.4,201,199.6,198.4,197.3,196.3,195.4,194.6,193.9,193.4,192.9,192.6],"zeskok":[190.5,189.7,188.7,187.6,186.3,184.8,183.2,181.4,179.3,177.1,174.6,171.9,169.1,166,162.7,159.3,155.8,152.3,148.7,145.2,141.7,138.3,135.1,132.1,129.2,126.6,124.2,122,120,118.2,116.6,115.2,114,113.1,112.5,112.3,112.3,112.7,113.4,114.4,115.7],"podpory":[[7,9.5],[20,21],[33,40],[42.5,45.7]],"gora":12,"dol":11,"sciana":[[60,60,64],[84,84,88],[108,108,112]],"belka":[68,36,20],"banda":[[20,16,8],[116,84,12]]},"own-14":{"n":"Zajęcza","k":50,"x0":3.7,"prog":31.6,"koniec":93.7,"najazd":[219.5,219.5,219,217.9,216.8,215.6,214.5,213.4,212.3,211.2,210,208.9,207.8,206.8,205.8,204.9,204.1,203.3,202.6,202,201.5,201,200.6,200.3,200],"zeskok":[198.4,198.2,197.9,197.6,197.3,196.9,196.5,196.1,195.6,195.1,194.5,193.9,193.2,192.5,191.7,190.9,190,189.1,188.1,187,185.9,184.8,183.6,182.4,181.2,180,178.7,177.4,176.2,175,173.8,172.6,171.4,170.3,169.3,168.2,167.3,166.3,165.4,164.5,163.7],"podpory":[[3.72,5.8],[12.45,13.45],[22.85,31.46]],"gora":11,"dol":11,"sciana":[[116,24,28],[160,32,36],[208,40,44]],"belka":[72,72,20],"banda":[[4,4,28],[24,24,120]]},"own-15":{"n":"Polana","k":60,"x0":13.7,"prog":44.4,"koniec":124.8,"najazd":[223.3,223.3,223.3,222.8,221.2,219.6,217.9,216.3,214.6,213.1,211.6,210.2,208.9,207.7,206.6,205.5,204.6,203.7,202.9,202.2,201.6,201.1,200.6,200.3,200],"zeskok":[197.6,197.2,196.9,196.4,195.9,195.4,194.9,194.3,193.6,192.9,192.1,191.3,190.4,189.5,188.5,187.4,186.3,185.2,183.9,182.7,181.3,180,178.6,177.2,175.7,174.3,172.8,171.4,169.9,168.5,167.1,165.7,164.4,163.2,162,160.8,159.8,158.8,157.8,156.9,156.1],"podpory":[[14.2,17.5],[40.73,43.64]],"gora":13,"dol":5,"sciana":[[24,116,28],[36,160,36],[44,208,44]],"belka":[12,12,72],"banda":[[24,24,12],[120,120,32]]},"own-16":{"n":"Wrzosowa","k":70,"x0":5.5,"prog":47.1,"koniec":137,"najazd":[228.4,227.4,226.1,224.7,223.4,222,220.7,219.3,218,216.6,215.3,213.9,212.6,211.2,209.8,208.5,207.1,205.8,204.5,203.3,202.4,201.5,200.9,200.4,200],"zeskok":[198,197.6,197.1,196.6,196,195.4,194.7,194,193.2,192.3,191.4,190.4,189.4,188.2,187,185.8,184.4,183,181.6,180,178.4,176.8,175.1,173.4,171.7,169.9,168.2,166.4,164.7,163,161.3,159.6,158,156.5,155.1,153.8,152.5,151.3,150.2,149.1,148.2],"podpory":[[5.5,6.3],[20.72,21.52],[39.85,46.59]],"gora":15,"dol":18,"sciana":[[116,60,32],[164,84,40],[212,108,48]],"belka":[68,48,8],"banda":[[20,12,12],[116,60,32]]},"own-17":{"n":"Mroźna","k":75,"x0":16.5,"prog":49.1,"koniec":149.6,"najazd":[228.4,228.4,227.4,225.4,223.5,221.6,219.6,217.7,215.9,214.2,212.5,211,209.6,208.2,207,205.9,204.8,203.9,203,202.3,201.6,201.1,200.6,200.3,200],"zeskok":[198.7,198.1,197.4,196.7,196,195.2,194.3,193.4,192.4,191.3,190.1,188.9,187.7,186.3,184.9,183.4,181.9,180.2,178.6,176.9,175.1,173.3,171.4,169.6,167.7,165.8,163.9,162,160.2,158.3,156.5,154.7,153,151.4,149.9,148.5,147.2,146,144.9,143.8,142.9],"podpory":[[17.5,18.8],[39.52,48.58]],"gora":12,"dol":11,"sciana":[[64,28,120],[88,36,164],[112,48,212]],"belka":[12,68,20],"banda":[[4,24,28],[28,120,124]]},"own-18":{"n":"Słoneczna","k":85,"x0":1.8,"prog":39.9,"koniec":135.2,"najazd":[230.4,230,228.3,226.5,224.8,223.1,221.4,219.7,218,216.3,214.6,212.9,211.2,209.6,208.2,206.8,205.6,204.5,203.5,202.6,201.8,201.2,200.7,200.3,200],"zeskok":[197.8,197.3,196.7,196.1,195.4,194.7,193.9,193.1,192.1,191.1,190,188.9,187.6,186.3,184.9,183.4,181.8,180.1,178.4,176.6,174.7,172.8,170.8,168.8,166.7,164.7,162.6,160.5,158.5,156.5,154.5,152.6,150.7,148.9,147.2,145.6,144.1,142.6,141.3,140,138.9],"podpory":[[1.82,3.3],[36.51,39.74]],"gora":10,"dol":18,"sciana":[[28,120,124],[40,168,172],[52,216,220]],"belka":[68,36,20],"banda":[[20,4,20],[116,28,68]]},"own-19":{"n":"Wieczorna","k":95,"x0":10.7,"prog":59.8,"koniec":182.1,"najazd":[237.1,236.5,234.6,232.8,230.9,229.1,227.3,225.4,223.6,221.7,219.9,218,216.2,214.4,212.5,210.7,208.8,207.1,205.6,204.2,203,202,201.1,200.5,200],"zeskok":[198.2,197.4,196.6,195.7,194.8,193.8,192.6,191.5,190.2,188.8,187.4,185.9,184.3,182.6,180.8,178.9,177,174.9,172.8,170.7,168.4,166.1,163.8,161.5,159.1,156.7,154.3,151.9,149.6,147.3,145,142.7,140.6,138.6,136.7,135,133.5,132,130.8,129.6,128.7],"podpory":[[10.68,12.3],[17.01,24.12],[29.43,33.02],[42.71,49.82],[52.53,59.72]],"gora":12,"dol":5,"sciana":[[60,60,64],[84,84,88],[108,108,112]],"belka":[68,12,20],"banda":[[12,4,28],[64,28,120]]},"own-20":{"n":"Lodowa","k":100,"x0":21.5,"prog":69.3,"koniec":197.6,"najazd":[240.5,240.5,239.3,236.9,234.6,232.2,229.8,227.4,225.1,222.7,220.3,218,215.6,213.4,211.4,209.6,207.9,206.3,205,203.7,202.7,201.8,201,200.4,200],"zeskok":[197.5,196.9,196.2,195.4,194.5,193.6,192.6,191.6,190.4,189.1,187.8,186.3,184.7,183.1,181.3,179.4,177.4,175.4,173.2,170.9,168.6,166.1,163.7,161.1,158.6,156,153.4,150.8,148.2,145.7,143.2,140.8,138.4,136.3,134.2,132.4,130.7,129.2,127.8,126.6,125.5],"podpory":[[23.5,24.8],[31.98,33.18],[41.45,42.85],[51.81,52.61],[58.23,68.71]],"gora":12,"dol":18,"sciana":[[24,24,120],[36,36,164],[44,44,208]],"belka":[72,72,20],"banda":[[20,16,8],[116,84,12]]},"own-21":{"n":"Halna","k":105,"x0":0,"prog":47.7,"koniec":166.2,"najazd":[232.4,232.4,232.4,232.4,230.5,228.5,226.5,224.5,222.5,220.5,218.5,216.6,214.6,212.6,210.7,208.9,207.3,205.9,204.6,203.5,202.5,201.6,200.9,200.4,200],"zeskok":[198.5,197.8,197.1,196.3,195.5,194.5,193.5,192.4,191.2,189.9,188.5,187,185.4,183.7,181.9,179.9,177.9,175.8,173.5,171.2,168.8,166.3,163.8,161.2,158.5,155.9,153.2,150.5,147.9,145.3,142.7,140.2,137.8,135.6,133.4,131.4,129.6,127.9,126.3,124.8,123.5],"podpory":[[5,6.3],[14.31,21.09],[31.42,32.22],[43.84,47.23]],"gora":12,"dol":34,"sciana":[[116,24,28],[160,32,36],[208,40,44]],"belka":[12,12,72],"banda":[[20,4,12],[116,24,28]]},"own-22":{"n":"Sokola","k":115,"x0":15,"prog":70.3,"koniec":227.4,"najazd":[253.7,251.3,248.2,245.2,242.1,239.1,236,233,229.9,226.8,223.8,220.9,218.2,215.6,213.3,211.1,209.2,207.4,205.8,204.3,203.1,202.1,201.2,200.5,200],"zeskok":[197.9,197,195.9,194.8,193.7,192.4,191,189.5,188,186.3,184.5,182.6,180.6,178.5,176.3,174,171.6,169.1,166.5,163.8,161,158.2,155.3,152.4,149.5,146.5,143.5,140.6,137.7,134.8,132,129.2,126.6,124.2,122,120.1,118.4,116.9,115.7,114.8,114.1],"podpory":[[15,15.8],[26.25,27.25],[39.57,40.77],[50.33,57.98],[62.45,70.1]],"gora":10,"dol":5,"sciana":[[24,116,28],[36,160,36],[44,208,44]],"belka":[68,48,8],"banda":[[4,4,28],[24,24,120]]},"own-23":{"n":"Orla","k":120,"x0":1.6,"prog":62.7,"koniec":216.8,"najazd":[245.8,245.8,245.8,245.8,242.9,240.1,237.3,234.5,231.6,228.8,226,223.1,220.3,217.5,214.8,212.4,210.1,208.1,206.3,204.7,203.3,202.2,201.2,200.5,200],"zeskok":[198,197,195.9,194.8,193.5,192.2,190.8,189.2,187.6,185.8,183.9,181.9,179.8,177.6,175.3,172.8,170.3,167.6,164.9,162,159.1,156.2,153.1,150,146.9,143.8,140.7,137.6,134.5,131.5,128.5,125.6,122.8,120.3,117.9,115.8,114,112.3,110.9,109.7,108.8],"podpory":[[6.2,9.5],[19.13,26.7],[32.7,43.78],[51.14,62.49]],"gora":13,"dol":26,"sciana":[[116,60,32],[164,84,40],[212,108,48]],"belka":[12,68,20],"banda":[[24,24,12],[120,120,32]]},"own-24":{"n":"Jodłowa","k":135,"x0":8.9,"prog":76.7,"koniec":239.5,"najazd":[254.3,254.3,254.3,251.5,248.1,244.7,241.4,238,234.6,231.3,227.9,224.5,221.2,218.1,215.3,212.7,210.4,208.2,206.3,204.7,203.3,202.1,201.2,200.5,200],"zeskok":[197.8,196.9,196,194.9,193.8,192.5,191.2,189.7,188.1,186.4,184.6,182.6,180.4,178.2,175.7,173.2,170.5,167.7,164.7,161.6,158.4,155.1,151.7,148.3,144.8,141.3,137.7,134.2,130.7,127.3,123.9,120.6,117.4,114.6,112.1,109.9,108,106.5,105.3,104.4,103.8],"podpory":[[14,15.3],[34.27,35.07],[54.83,62.94],[72.08,76.14]],"gora":14,"dol":18,"sciana":[[64,28,120],[88,36,164],[112,48,212]],"belka":[68,36,20],"banda":[[20,12,12],[116,60,32]]},"own-25":{"n":"Grań","k":140,"x0":1.5,"prog":75.1,"koniec":255.4,"najazd":[256.7,254.3,251.4,248.6,245.7,242.9,240,237.1,234.3,231.4,228.6,225.7,222.8,220,217.1,214.3,211.6,209.2,207.1,205.2,203.7,202.3,201.3,200.5,200],"zeskok":[198.2,197.2,196.1,194.9,193.6,192.2,190.6,188.9,187.1,185.1,183,180.7,178.3,175.7,172.9,169.9,166.8,163.6,160.2,156.6,153,149.2,145.3,141.4,137.3,133.3,129.2,125.2,121.2,117.2,113.3,109.5,105.9,102.7,99.9,97.5,95.4,93.8,92.6,91.7,91.3],"podpory":[[1.5,2.3],[40.3,44.73],[65.62,74.49]],"gora":10,"dol":11,"sciana":[[28,120,124],[40,168,172],[52,216,220]],"belka":[68,12,20],"banda":[[4,24,28],[28,120,124]]},"own-26":{"n":"Turnia","k":160,"x0":3.3,"prog":106.8,"koniec":302.2,"najazd":[275.5,275.5,273.3,269.4,265.6,261.7,257.8,253.9,250,246.1,242.3,238.4,234.5,230.6,226.7,222.8,219,215.1,211.5,208.5,205.8,203.7,202,200.8,200],"zeskok":[198.6,197.6,196.5,195.3,193.9,192.5,190.9,189.2,187.4,185.4,183.2,180.9,178.5,175.8,173,170.1,166.9,163.6,160.2,156.6,152.9,149.1,145.2,141.2,137.2,133.1,129,124.9,120.8,116.8,112.9,109.1,105.4,102.3,99.6,97.3,95.6,94.3,93.4,93,93.1],"podpory":[[7.5,9.8],[41.64,42.84],[90.76,106.49]],"gora":15,"dol":26,"sciana":[[60,60,64],[84,84,88],[108,108,112]],"belka":[72,72,20],"banda":[[20,4,20],[116,28,68]]},"own-27":{"n":"Kozica","k":170,"x0":24,"prog":97.7,"koniec":301.4,"najazd":[265.4,265.4,262.4,258,253.6,249.2,244.9,240.5,236.2,232.2,228.4,224.8,221.5,218.4,215.6,212.9,210.6,208.4,206.5,204.8,203.4,202.2,201.2,200.5,200],"zeskok":[197.9,196.8,195.5,194.2,192.7,191.1,189.3,187.4,185.3,183.1,180.7,178.1,175.4,172.4,169.3,166,162.5,158.8,154.9,150.9,146.8,142.5,138.1,133.7,129.1,124.6,120,115.4,110.9,106.4,102,97.7,93.7,90.1,87,84.5,82.4,80.9,79.9,79.3,79.3],"podpory":[[25,28.3],[93.14,97.46]],"gora":14,"dol":5,"sciana":[[24,24,120],[36,36,164],[44,44,208]],"belka":[12,12,72],"banda":[[12,4,28],[64,28,120]]},"own-28":{"n":"Przełęcz","k":185,"x0":10.5,"prog":101.8,"koniec":320.3,"najazd":[275.1,271.8,268,264.2,260.4,256.6,252.8,249,245.2,241.4,237.6,233.8,230,226.2,222.4,218.6,215.1,211.9,209.1,206.7,204.6,202.9,201.6,200.6,200],"zeskok":[198.8,197.5,196.2,194.7,193,191.2,189.3,187.1,184.9,182.4,179.7,176.8,173.8,170.5,167,163.3,159.5,155.4,151.1,146.7,142.1,137.3,132.5,127.5,122.5,117.4,112.3,107.2,102.2,97.2,92.3,87.6,83.1,79.1,75.8,73,70.8,69.2,68.2,67.8,67.9],"podpory":[[10.5,11.3],[47.29,48.29],[91.08,101.14]],"gora":12,"dol":34,"sciana":[[116,24,28],[160,32,36],[208,40,44]],"belka":[68,48,8],"banda":[[20,16,8],[116,84,12]]},"own-29":{"n":"Smrekowa","k":200,"x0":5.7,"prog":113.7,"koniec":355.8,"najazd":[282.5,282.5,282.5,282.5,280.1,275.1,270.1,265.1,260.1,255.1,250.1,245.1,240.1,235.1,230.1,225.1,220.3,216,212.2,208.9,206.1,203.8,202,200.8,200],"zeskok":[198.3,197,195.5,193.9,192.1,190.2,188.1,185.8,183.4,180.7,177.9,174.8,171.5,168,164.3,160.4,156.2,151.8,147.3,142.5,137.6,132.5,127.3,122,116.6,111.2,105.7,100.3,94.9,89.6,84.4,79.3,74.5,70.4,67,64.4,62.4,61.2,60.7,60.9,61.8],"podpory":[[20.5,21.8],[29.89,40.04],[54.63,64.78],[82.75,83.75],[97.86,113.08]],"gora":12,"dol":26,"sciana":[[24,116,28],[36,160,36],[44,208,44]],"belka":[12,68,20],"banda":[[20,4,12],[116,24,28]]},"own-30":{"n":"Szczyt","k":215,"x0":5.5,"prog":106.3,"koniec":353,"najazd":[286.6,286.6,282.8,278.1,273.4,268.8,264.1,259.4,254.8,250.1,245.4,240.8,236.1,231.4,226.8,222.2,217.9,214.2,210.8,207.9,205.4,203.4,201.8,200.7,200],"zeskok":[197.7,196.3,194.7,193,191.2,189.1,186.9,184.5,182,179.2,176.2,172.9,169.5,165.8,161.8,157.7,153.3,148.7,143.9,138.8,133.6,128.3,122.8,117.2,111.5,105.8,100,94.3,88.6,83,77.5,72.1,67.1,62.7,59.1,56.3,54.2,52.8,52.2,52.3,53.2],"podpory":[[8.5,10.8],[100.84,106.03]],"gora":10,"dol":18,"sciana":[[116,60,32],[164,84,40],[212,108,48]],"belka":[68,36,20],"banda":[[4,4,28],[24,24,120]]},"own-31":{"n":"Lawina","k":230,"x0":0,"prog":95.4,"koniec":356,"najazd":[284.1,284.1,284.1,283.1,277.6,272.1,266.7,261.2,255.7,250.2,244.8,239.3,233.9,228.9,224.3,220.1,216.3,212.9,209.8,207.2,205,203.1,201.7,200.7,200],"zeskok":[198.5,196.9,195.2,193.4,191.3,189.1,186.7,184.1,181.3,178.2,174.9,171.4,167.6,163.6,159.3,154.7,149.9,144.9,139.6,134.1,128.4,122.6,116.5,110.4,104.2,97.9,91.7,85.4,79.2,73,67,61.1,55.6,50.9,47,43.9,41.7,40.3,39.7,39.9,41],"podpory":[[8.2,11.5],[23.35,28.16],[48.37,49.37],[69.89,71.29],[85.53,95.15]],"gora":10,"dol":5,"sciana":[[64,28,120],[88,36,164],[112,48,212]],"belka":[68,12,20],"banda":[[24,24,12],[120,120,32]]},"own-32":{"n":"Wichura","k":245,"x0":0,"prog":89.9,"koniec":359.7,"najazd":[289.2,289.2,284.3,278.7,273.2,267.6,262,256.5,250.9,245.4,239.9,234.8,230,225.6,221.5,217.8,214.4,211.4,208.7,206.4,204.4,202.8,201.5,200.6,200],"zeskok":[197.4,196.1,194.6,193,191.2,189.2,187,184.6,181.9,179,175.9,172.5,168.8,164.8,160.4,155.8,150.9,145.7,140.1,134.3,128.2,121.9,115.4,108.7,101.9,94.9,88,81,74.1,67.2,60.5,54,47.8,42.5,38.1,34.6,32,30.3,29.4,29.5,30.4],"podpory":[[3.2,4.5],[18.72,20.12],[40.77,45.63],[54.27,63.99],[74.66,89.23]],"gora":15,"dol":26,"sciana":[[28,120,124],[40,168,172],[52,216,220]],"belka":[72,72,20],"banda":[[20,12,12],[116,60,32]]},"own-33":{"n":"Lodowiec","k":265,"x0":0,"prog":109.8,"koniec":416.4,"najazd":[315.9,315.9,311.1,304.6,298.1,291.5,285,278.5,271.9,265.4,258.9,252.3,245.8,239.3,233.1,227.4,222.3,217.7,213.6,210,207,204.4,202.4,201,200],"zeskok":[198.2,196.7,195,193.2,191.1,188.8,186.3,183.6,180.6,177.3,173.7,169.9,165.6,161.1,156.2,150.9,145.3,139.4,133.1,126.5,119.6,112.4,105,97.3,89.6,81.7,73.8,65.8,58,50.2,42.6,35.1,28.2,22.3,17.7,14.1,11.7,10.5,10.4,11.5,13.7],"podpory":[[4.8,6.1],[33.63,35.03],[76.61,82.08],[103.62,109.09]],"gora":11,"dol":5,"sciana":[[60,60,64],[84,84,88],[108,108,112]],"belka":[12,12,72],"banda":[[4,24,28],[28,120,124]]},"own-34":{"n":"Grzmot","k":285,"x0":0,"prog":130.7,"koniec":452.2,"najazd":[328.9,328.9,323.2,316.4,309.7,302.9,296.2,289.4,282.7,275.9,269.2,262.4,255.7,248.9,242.2,235.4,228.7,222.5,217.1,212.4,208.4,205.2,202.7,201,200],"zeskok":[198,196.4,194.7,192.8,190.6,188.3,185.7,182.9,179.8,176.4,172.6,168.6,164.2,159.5,154.4,149,143.1,137,130.4,123.6,116.4,109,101.3,93.4,85.3,77.1,68.9,60.7,52.5,44.4,36.5,28.8,21.6,15.7,11,7.5,5.3,4.4,4.8,6.4,9.3],"podpory":[[4.3,6.6],[41.25,42.45],[81.18,82.58],[118.03,130.33]],"gora":12,"dol":5,"sciana":[[24,24,120],[36,36,164],[44,44,208]],"belka":[68,48,8],"banda":[[20,4,20],[116,28,68]]},"own-35":{"n":"Olbrzym","k":300,"x0":0,"prog":139.4,"koniec":476.4,"najazd":[342.8,341.5,334.3,327.1,320,312.8,305.6,298.4,291.2,284,276.8,269.6,262.4,255.2,248,240.8,233.6,226.5,220.2,214.7,210.1,206.3,203.4,201.3,200],"zeskok":[197.9,196.2,194.4,192.3,190.1,187.6,184.8,181.8,178.5,174.9,171,166.7,162,157,151.6,145.8,139.6,133,126.1,118.8,111.2,103.3,95.1,86.7,78.1,69.4,60.7,52,43.3,34.7,26.3,18.1,10.4,4.2,-0.7,-4.2,-6.4,-7.1,-6.4,-4.4,-1],"podpory":[[1.8,5.1],[17.76,24.25],[63.04,64.04],[93.42,112.88],[119.82,139.28]],"gora":13,"dol":18,"sciana":[[116,24,28],[160,32,36],[208,40,44]],"belka":[12,68,20],"banda":[[12,4,28],[64,28,120]]}};
 var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avatars)
 </script>
 <script>
-// Strona Telemarka (16.12.2026): baner „Skocznie dnia”, tabela pucharów, historia mistrzów, rekordy 23 skoczni, legenda.
-// Wygląd: makieta proto/strona-telemark (wersja 5), ustalenia docs/zasady_strona_telemark.md.
+// Mapa „Walka o skocznie”: teren z wysokości rysowany od tyłu do przodu, w kolorach gry (src/render/palette.ts).
+// Zwraca pozycje skoczni w % i funkcję malującą teren w kolorach właścicieli.
+const MAPA = (() => {
+  // Dwa układy tej samej mapy: szeroki na komputer i pionowy na telefon (te same 23 skocznie, trzy kolumny).
+  let W, H, Y0, Y1, POZ, OZDOBY, U;
+  // u: lewo–prawo, v: głębokość (0 tył, 1 przód); mamucie wysoko w górach, małe w dolinie
+  const POZ_SZER = {
+    "own-35": [0.535, 0.05], "own-34": [0.335, 0.13], "own-33": [0.74, 0.12], "own-32": [0.125, 0.2], "own-31": [0.915, 0.215],
+    "own-30": [0.555, 0.255], "own-29": [0.245, 0.325], "own-28": [0.745, 0.33],
+    "own-27": [0.07, 0.45], "own-26": [0.41, 0.42], "own-25": [0.9, 0.475], "own-24": [0.585, 0.485], "own-23": [0.245, 0.545],
+    "own-22": [0.745, 0.6], "own-21": [0.425, 0.62], "own-20": [0.115, 0.675],
+    "own-19": [0.9, 0.735], "own-3": [0.585, 0.74], "own-18": [0.305, 0.775], "own-17": [0.77, 0.84], "own-16": [0.43, 0.845],
+    "own-15": [0.185, 0.87], "own-14": [0.645, 0.88],
+  };
+  // telefon: [lewo–prawo, wysokość na obrazku w pikselach mapy]; równe rzędy co 40, kolumny przesunięte o pół rzędu, żeby flagi i nazwy na siebie nie wchodziły
+  const kolumna = (u, y, ids) => ids.map((n, i) => ["own-" + n, [u, y + i * 40]]);
+  const EKR_PION = Object.fromEntries([...kolumna(0.17, 72, [34, 32, 29, 27, 23, 20, 18, 15]), ...kolumna(0.5, 52, [35, 30, 26, 24, 21, 3, 16, 14]), ...kolumna(0.825, 72, [33, 31, 28, 25, 22, 19, 17])]);
+  const PAL = {
+    noc: { ramp: [[22, 27, 58], [30, 36, 74], [38, 46, 90], [47, 56, 106], [58, 68, 122], [74, 86, 142], [98, 112, 168]], niebo: [[4, 6, 24], [22, 28, 70]],
+      drzewo: [[10, 26, 32], [16, 40, 42]], stok: [206, 214, 236], cien: [128, 140, 180], rozbieg: [40, 176, 200], slup: [52, 56, 72], banda: [176, 112, 44], lampa: [252, 248, 224] },
+    dzien: { ramp: [[136, 140, 168], [158, 160, 184], [180, 182, 202], [200, 202, 218], [216, 218, 230], [230, 230, 240], [242, 242, 250]], niebo: [[112, 136, 222], [190, 204, 238]],
+      drzewo: [[12, 52, 28], [28, 84, 44]], stok: [250, 250, 254], cien: [168, 172, 196], rozbieg: [40, 156, 180], slup: [92, 92, 104], banda: [168, 100, 36], lampa: [70, 66, 60] },
+  };
+  const hash = (x, y) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const gl = (t) => t * t * (3 - 2 * t);
+  const szum = (x, y) => { const i = Math.floor(x), j = Math.floor(y), a = gl(x - i), b = gl(y - j);
+    return (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) + (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b; };
+  const gran = (x, y) => { let s = 0, a = 0.55, f = 1; for (let k = 0; k < 3; k++) { s += a * (1 - Math.abs(2 * szum(x * f + k * 17, y * f + k * 9) - 1)); a *= 0.5; f *= 2.05; } return s; };
+  const garb = (u, c, w, h) => h * Math.max(0, 1 - Math.abs(u - c) / w) ** 1.25;
+  function wys(u, v) {
+    const e = Math.max(0, 1 - v / 0.42), szczyty = U.szczyty.reduce((q, [c, w, h]) => q + garb(u, c, w, h), 0);
+    return e * e * (6 + szczyty) + gran(u * 4.4 * U.su, v * 3.4 * U.sv) * (26 * (1 - v) + 8) + szum(u * 2.6 * U.su + 7, v * 9 * U.sv) * (4 + 15 * Math.min(1, v * 2.2)) - 20;
+  }
+  const ekrY = (u, v) => Y0 + v * (Y1 - Y0) - wys(u, v);
+  const szer = (k) => Math.round(27 + k * 0.083);
+
+  // Skocznia z prawdziwego zapisu gry (skocznie.json z src/hills): kształt, podpory, kolor ścian rozbiegu, band i belki.
+  function skocznia(put, x, y, w, G, noc, ziemia) {
+    const s = w / (G.koniec - G.x0), H0 = Math.round((G.najazd[0] - G.zeskok[40]) * s), x0 = Math.round(x - w / 2), y0 = y - H0, j = noc ? 0.92 : 1;
+    const c = (q) => q.map((v) => v * j), lin = (t, a) => { const q = Math.max(0, Math.min(a.length - 1.001, t * (a.length - 1))), i = Math.floor(q); return a[i] + (a[i + 1] - a[i]) * (q - i); };
+    const wiersz = (X) => y0 + Math.round((G.najazd[0] - (X <= G.prog ? lin((X - G.x0) / (G.prog - G.x0), G.najazd) : lin((X - G.prog) / (G.koniec - G.prog), G.zeskok))) * s);
+    const prog = wiersz(G.prog - 0.1), snieg = noc ? [214, 222, 242] : [252, 252, 255], cien = noc ? [140, 152, 190] : [188, 192, 212], slup = noc ? [66, 70, 88] : [104, 104, 116], g = w > 40 ? 4 : 3;
+    for (const [a, b] of G.podpory) for (let i = Math.round((a - G.x0) * s); i <= Math.max(Math.round((a - G.x0) * s) + 1, Math.round((b - G.x0) * s)); i++)
+      for (let q = wiersz(G.x0 + i / s) + 2; q <= Math.max(prog + Math.round((y - prog) * 0.4), ziemia(x0 + i)); q++) put(x0 + i, q, i === Math.round((a - G.x0) * s) ? slup.map((v) => v * 1.35) : slup);
+    for (let i = 0; i <= w; i++) {
+      const X = G.x0 + i / s, r = wiersz(X);
+      if (X <= G.prog) { put(x0 + i, r - 2, c(G.sciana[2])); put(x0 + i, r - 1, c(G.sciana[1])); put(x0 + i, r, snieg); put(x0 + i, r + 1, c(G.sciana[2])); put(x0 + i, r + 2, c(G.sciana[1])); put(x0 + i, r + 3, c(G.sciana[0])); }
+      else { put(x0 + i, r - 1, c(G.banda[1])); for (let q = 0; q < g; q++) put(x0 + i, r + q, q < g - 1 ? snieg : cien); put(x0 + i, r + g, c(G.banda[1])); put(x0 + i, r + g + 1, c(G.banda[0])); }
+    }
+    if (noc) for (const t of [0.42, 0.62, 0.8, 0.97]) { const r = wiersz(G.x0 + t * (G.koniec - G.x0)), q = x0 + Math.round(t * w); put(q, r - 3, [90, 94, 110]); put(q, r - 4, [252, 248, 224]); }
+    return { x0, y0: y0 - 3, w, h: H0 + 3, stok: wiersz(G.x0 + 0.86 * (G.koniec - G.x0)) };
+  }
+  // zimowe drobiazgi: b biały, s cień, k czarny, m marchewka, c czerwony, d drewno, z okno, g gwiazda
+  const FARBY = { b: [246, 248, 255], s: [186, 194, 222], k: [24, 22, 30], m: [255, 140, 40], c: [214, 40, 48], d: [122, 76, 40], e: [92, 56, 30], z: [255, 214, 96], g: [255, 226, 90] };
+  const BALWAN = ["....ccc....", "...ccccb...", "..bbbbbb...", "...bbbbb...", "...bkbkb...", "...bbmmm...", "...bbbbs...", "..ccccccc..", "..bbbbbbcs.", "d.bbbkbbc.d", ".dbbbbbbbd.", "..bbbkbbs..", ".bbbbbbbss.", ".bbbbkbbss.", "..bbbbbss.."];
+  const CHATKA = ["..............ee....", "........bb....ee....", "......bbbbbb..bb....", "....bbbbbbbbbbee....", "..bbbbbbbbbbbbbb....", "bbbbbbbbbbbbbbbbbb..", ".eddddddddddddde....", ".eddzzkzzdddeede....", ".eddzzkzzdddeede....", ".eddkkkkkdddeede....", ".eddzzkzzdddeezd....", ".eddzzkzzdddeede....", "bbbbbbbbbbbbbbbbbbb."];
+  const CHOINKA = [".......g.......", "......ggg......"];
+  const obraz = (put, x, y, w) => w.forEach((l, r) => [...l].forEach((z, i) => FARBY[z] && put(x - (l.length >> 1) + i, y - w.length + 1 + r, FARBY[z])));
+  // su, sv: ile razy układ jest węższy i wyższy od szerokiego (żeby góry, plamy i odstępy miały tę samą wielkość w pikselach)
+  const UKLADY = {
+    szeroki: { W: 464, H: 336, Y0: 96, Y1: 338, su: 1, sv: 1, szczyty: [[0.487, 0.235, 64], [0.17, 0.2, 34], [0.86, 0.22, 40]], POZ: POZ_SZER, OZDOBY: [{ u: 0.345, v: 0.955, t: "balwan" }, { u: 0.915, v: 0.925, t: "chatka" }, { u: 0.862, v: 0.965, t: "choinka" }, { u: 0.655, v: 0.36, t: "balwan" }] },
+    pionowy: { W: 185, H: 366, Y0: 68, Y1: 368, su: 185 / 464, sv: 300 / 242, szczyty: [[0.47, 0.42, 46], [0.08, 0.36, 22], [0.94, 0.36, 24]], EKR: EKR_PION, OZDOBY: [{ u: 0.36, v: 0.965, t: "balwan" }, { u: 0.88, v: 0.965, t: "chatka" }, { u: 0.73, v: 0.968, t: "choinka" }] },
+  };
+  function swierk(put, x, y, n, P) { for (let r = 0; r < n; r++) { const s = Math.floor((r % 3 + r / 2.2) / 1.5); for (let q = -s; q <= s; q++) put(x + q, y - n + r, P.drzewo[q < 0 ? 1 : 0]); } put(x, y, P.slup); }
+
+  function rysuj(canvas, warstwa, HILLS, tryb, WYG, ozdoby, uklad = "szeroki") {
+    U = UKLADY[uklad]; ({ W, H, Y0, Y1, POZ, OZDOBY } = U);
+    if (U.EKR) POZ = Object.fromEntries(Object.entries(U.EKR).map(([id, [u, y]]) => { let v = 0; while (v < 1 && ekrY(u, v) < y) v += 0.002; return [id, [u, v]]; }));
+    const P = PAL[tryb], noc = tryb === "noc";
+    canvas.width = warstwa.width = W; canvas.height = warstwa.height = H;
+    const g = canvas.getContext("2d"), img = g.createImageData(W, H), A = img.data, czyje = new Int8Array(W * H).fill(-1);
+    let akt = -1;
+    const put = (x, y, c) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; A[i] = c[0]; A[i + 1] = c[1]; A[i + 2] = c[2]; A[i + 3] = 255; if (akt >= -1) czyje[y * W + x] = akt; };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const t = Math.floor(Math.min(1, y / 110) * 9) / 9; put(x, y, P.niebo[0].map((c, k) => c + (P.niebo[1][k] - c) * t)); }
+    if (noc) { for (let k = 0; k < 120; k++) put(Math.floor(hash(k, 1) * W), Math.floor(hash(k, 2) * 90), [150 + 90 * hash(k, 3), 160 + 80 * hash(k, 3), 230]);
+      for (let y = -8; y <= 8; y++) for (let x = -8; x <= 8; x++) if (x * x + y * y < 66) put(W - (W < 300 ? 20 : 44) + x, 26 + y, x > 3 || (x * 7 + y * 5) % 13 === 0 ? [196, 192, 172] : [236, 232, 208]); }
+    const rzedy = 620, h = HILLS.map((q) => ({ ...q, u: POZ[q.id][0], v: POZ[q.id][1] }));
+    const drzewa = [];
+    for (let k = 0; k < 1500 * U.su * U.sv; k++) { const u = hash(k, 11), v = 0.16 + 0.84 * hash(k, 12); if (szum(u * 9 * U.su, v * 9 * U.sv) < 0.55 || OZDOBY.some((q) => Math.abs(q.u - u) * U.su < 0.045 && Math.abs(v - q.v) * U.sv < 0.07) || h.some((q) => Math.abs(q.u - u) * U.su < 0.058 && (v - q.v) * U.sv < 0.1 && (v - q.v) * U.sv > -0.13)) continue; drzewa.push({ u, v, n: Math.round(4 + v * 6 + hash(k, 13) * 3) }); }
+    const rz = [...drzewa.map((d) => ({ v: d.v, d })), ...h.map((q) => ({ v: q.v + 0.04, q })), ...(ozdoby ? OZDOBY.map((o) => ({ v: o.v + 0.03, o })) : [])].sort((a, b) => a.v - b.v);
+    let nr = 0; const poz = {}, gdzie = {};
+    for (let r = 0; r <= rzedy; r++) {
+      const v = r / rzedy;
+      for (let x = 0; x < W; x++) {
+        const u = x / W, y = Math.round(ekrY(u, v)); if (y >= H) continue;
+        const e = 0.011, eu = e / U.su, ev = e / U.sv, du = wys(u + eu, v) - wys(u - eu, v), dv = wys(u, v + ev) - wys(u, v - ev), Q = u * U.su, R = v * U.sv;
+        const s = Math.max(0, Math.min(6, Math.floor(3.2 + du * 0.42 - dv * 0.17 + (szum(Q * 70, R * 60) - 0.5) * 0.45)));
+        let best = 9, bi = 0; const wu = Q + (szum(Q * 14, R * 14) - 0.5) * 0.05, wv = R + (szum(Q * 14 + 50, R * 14) - 0.5) * 0.07;
+        for (let i = 0; i < h.length; i++) { const a = (h[i].u * U.su - wu) * 1.55, b = h[i].v * U.sv - wv - 0.03, d = a * a + b * b; if (d < best) { best = d; bi = i; } }
+        akt = bi; for (let q = 0; q < 3; q++) put(x, y + q, P.ramp[s]);
+      }
+      akt = -1; // skocznie i drzewa zostają w swoich kolorach
+      while (nr < rz.length && rz[nr].v <= v) { const o = rz[nr++], m = o.d || o.q || o.o, x = Math.round(m.u * W), y = Math.round(ekrY(m.u, m.v));
+        if (o.d) swierk(put, x, y, m.n, P); else if (o.o) { if (m.t === "balwan") obraz(put, x, y, BALWAN); else if (m.t === "chatka") { obraz(put, x, y, CHATKA); gdzie.dym = [x + 5, y - 14]; } else { swierk(put, x, y, 24, P); obraz(put, x, y - 23, CHOINKA); gdzie.choinka = [x, y]; } } else { const b = skocznia(put, x, y, szer(m.k), WYG[m.id], noc, (X) => { let q = H; for (let k = 0; k <= 20; k++) q = Math.min(q, ekrY(X / W, m.v * k / 20)); return Math.round(q) + 2; }); poz[m.id] = { x: x / W * 100, gora: b.y0 / H * 100, dol: (y + 6) / H * 100, w: b.w / W * 100, stok: (b.stok + 1) / H * 100 }; } }
+    }
+    g.putImageData(img, 0, 0);
+    const wg = warstwa.getContext("2d");
+    function koloruj(kolorSkoczni, moc = 1) { // teren właściciela: lekki kolor w środku, mocna granica
+      const o = wg.createImageData(W, H), B = o.data, kol = h.map((q) => kolorSkoczni(q.id));
+      const kl = (x, y) => (x < 0 || y < 0 || x >= W || y >= H || czyje[y * W + x] < 0 ? null : kol[czyje[y * W + x]]);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = kl(x, y); if (!c) continue;
+        const gr = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const d = kl(x + a, y + b); return d && d !== c; });
+        const i = (y * W + x) * 4; B[i] = c[0]; B[i + 1] = c[1]; B[i + 2] = c[2]; B[i + 3] = gr ? 225 : Math.round((noc ? 84 : 78) * moc); }
+      wg.putImageData(o, 0, 0);
+    }
+    return { poz, koloruj, gdzie };
+  }
+  // Ruch na mapie: śnieg w dwóch warstwach, dym z chatki, lampki na choince i co jakiś czas sanie Mikołaja.
+  function ruch(canvas, gdzie, ozdoby) {
+    canvas.width = W; canvas.height = H; const g = canvas.getContext("2d"), pl = Array.from({ length: 150 }, (_, k) => ({ x: hash(k, 21) * W, y: hash(k, 22) * H, v: 9 + 15 * hash(k, 23), f: hash(k, 24) * 6, d: hash(k, 25) > 0.72 ? 2 : 1 }));
+    const p = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+    function sanie(x, y, t) {
+      for (let r = 0; r < 3; r++) { const a = x - r * 11, b = y + Math.round(Math.sin(t * 5 - r) * 1.2), n = Math.floor(t * 8 + r) % 2; p(a, b, 6, 2, "#9a6a3c"); p(a + 5, b - 2, 2, 2, "#9a6a3c"); p(a + 5, b - 4, 1, 2, "#d8c49a"); p(a + 7, b - 4, 1, 1, "#d8c49a"); p(a + (n ? 0 : 1), b + 2, 1, 2, "#6e4a28"); p(a + (n ? 5 : 4), b + 2, 1, 2, "#6e4a28"); if (!r) p(a + 7, b - 1, 1, 1, "#ff3b3b"); p(a - 5, b, 5, 1, "#c9a24a"); }
+      const q = x - 42; p(q, y - 1, 11, 4, "#c8283a"); p(q - 1, y - 4, 2, 5, "#c8283a"); p(q - 1, y + 4, 14, 1, "#e8c24a"); p(q + 1, y - 4, 4, 4, "#8a5a2c"); p(q + 6, y - 5, 4, 5, "#e23444"); p(q + 7, y - 8, 3, 2, "#f4d2b4"); p(q + 7, y - 6, 3, 2, "#fff"); p(q + 6, y - 10, 4, 2, "#e23444"); p(q + 5, y - 9, 1, 1, "#fff");
+    }
+    return (t) => {
+      g.clearRect(0, 0, W, H);
+      if (ozdoby) {
+        const s = t % 48; if (s > 5 && s < 31) { const x = -10 + (s - 5) * 21, q = (a, b) => gl(Math.max(0, Math.min(1, (x - a) / (b - a)))); sanie(x, (W < 300 ? 12 : 40 - 28 * q(185, 250) + 14 * q(330, 420)) + Math.sin(s * 0.7) * 2, t); }
+        if (gdzie.dym) for (let k = 0; k < 5; k++) { const a = (t * 0.35 + k / 5) % 1; g.globalAlpha = 0.5 * (1 - a); p(gdzie.dym[0] + Math.sin(a * 6 + k) * 2 + a * 5, gdzie.dym[1] - a * 20, 2 + (a > 0.5), 2, "#dfe4f5"); } g.globalAlpha = 1;
+        if (gdzie.choinka) for (let k = 0; k < 11; k++) { const r = 3 + k * 1.75, sz = 1 + r / 3.6; if (Math.floor(t * 1.6 + k * 1.7) % 3) p(gdzie.choinka[0] + Math.sin(k * 2.4) * sz, gdzie.choinka[1] - 22 + r, 1, 1, ["#ff4d4d", "#ffd84d", "#5ad1ff", "#ff8ae2"][k % 4]); }
+      }
+      g.globalAlpha = 0.85; for (const f of pl) p((f.x + Math.sin(t * 0.7 + f.f) * 5 + t * 3) % W, (f.y + t * f.v) % H, f.d, f.d, "#f4f6fc"); g.globalAlpha = 1;
+    };
+  }
+  return { rysuj, ruch };
+})();
+
+</script>
+<script>
+// Strona Telemarka: wąski baner „Skocznie dnia” z czterema liderami, tabela pucharów, historia mistrzów obok „Za co są
+// puchary”, rekordy 23 skoczni (rozwijane). Wygląd: przyjęta makieta proto/walka-o-skocznie, ustalenia
+// docs/zasady_walka_o_skocznie.md i docs/zasady_strona_telemark.md. Mapę rysuje szczyt.js.
 // Dane: odczyt /tm/tabele, który robi telemark/strona.js i oddaje tu przez window.tmStrona(j) po każdym odświeżeniu.
 // HILLS (23 skocznie z kodu gry) i AVATARS wpisuje skrypt publikacji (scripts/d2jsp-strona.py).
 (function () {
@@ -371,7 +724,7 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
   const dayWords = (day) => `${+day.slice(8, 10)} ${MIES_D[+day.slice(5, 7) - 1]}`;
   const dm2 = (day) => `${+day.slice(8, 10)}.${day.slice(5, 7)}`;
   const mm1 = (m) => (+m).toFixed(1).replace(".", ","); // zawsze jedno miejsce po przecinku: „53,0” (Mateusz 16.12)
-  const ski = (t) => `<svg class="cup"><use href="#${{ w: "nartyW", m: "nartyM", y: "nartyY" }[t]}"/></svg>`;
+  const ski = (t) => `<svg class="cup"><use href="#${{ w: "nartyW", m: "nartyM", y: "nartyY", s: "szczyt-znak" }[t]}"/></svg>`;
   const avatars = () => (typeof D !== "undefined" && D && D.avatars) || {};
   const av = (p) => {
     const url = p.uid ? avatars()[p.uid] : "";
@@ -389,11 +742,10 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
     return `${Math.floor(s / 60)} h ${s % 60} min`;
   }
 
-  // --- baner: od razu, bez danych; nazwy skoczni dochodzą z odczytem ---
-  $("cta").innerHTML = `<div class="cta1"><div><div class="t">Skocznie dnia</div><div class="hs"></div>` +
-    `<div class="s">10 skoków na każdej skoczni · nowe skocznie za <span class="left">${left()}</span></div></div>` +
-    `<button type="button" class="playbtn">ZAGRAJ<small>skacz w przeglądarce</small></button></div>`;
-  $("cta").querySelector(".playbtn").addEventListener("click", () => { const b = document.querySelector(".tm-play"); if (b) b.click(); });
+  // --- baner: od razu, bez danych; nazwy skoczni i liderzy dochodzą z odczytem ---
+  $("cta").innerHTML = `<div class="pas"><div><div class="t">Skocznie dnia</div><div class="hs"></div></div>` +
+    `<div class="kiedy">nowe skocznie za <span class="left">${left()}</span></div><button type="button" class="playbtn">ZAGRAJ</button></div><div class="lid" id="lid"></div>`;
+  $("cta").querySelector(".playbtn").addEventListener("click", () => window.tmGraj && window.tmGraj());
   setInterval(() => document.querySelectorAll("#cta .left").forEach((x) => (x.textContent = left())), 30000);
   const hillOf = (id) => HILLS.find((h) => h.id === id);
   function drawCta(T) {
@@ -404,19 +756,42 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
     if (hills.length) $("cta").querySelector(".hs").innerHTML = hills.map((h) => `<span class="h1n">${E(h.name)}<small>K${h.k}</small></span>`).join("&nbsp;· ");
   }
 
-  // --- tabela pucharów: rok, miesiąc, tydzień; narty obok siebie ---
+  // --- czterej liderzy: dziś, tydzień, miesiąc, rok; klik otwiera pełną tabelę w grze ---
+  const DNI_T = ["Niedziela", "Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota"];
+  const NARTY = { w: "złote narty tygodnia", m: "fioletowe narty miesiąca", y: "niebieskie narty roku" };
+  const pp = (x) => x.toLocaleString("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: "always" });
+  function weekName(key) { // „Grudzień · tydzień 4”: miesiąc czwartku, tydzień 1 = ten z 1. dniem miesiąca
+    const mon = isoMonday(key), thu = plus(mon, 3);
+    return `${MIES[+thu.slice(5, 7) - 1]} · tydzień ${Math.round((Date.parse(mon) - Date.parse(mondayOf(thu.slice(0, 8) + "01"))) / (7 * 864e5)) + 1}`;
+  }
+  function drawLid(T) {
+    const kon = (ts) => { const s = ts - Date.now() / 1000, d = Math.floor(s / 86400); return `koniec za ${d < 1 ? Math.max(1, Math.floor(s / 3600)) + " h" : d === 1 ? "1 dzień" : d + " dni"}`; };
+    const okr = (k) => (T.okresy || []).find((o) => o.k === k);
+    const box = (k, nazwa, koniec, r, pkt, opis) => `<button type="button" data-tab="${k}" title="${NARTY[k] ? `Do zdobycia: ${NARTY[k]}. ` : ""}Otwórz pełną tabelę w grze">${NARTY[k] ? `<span class="ik">${ski(k)}</span>` : ""}` +
+      `<span class="sr"><span class="g1l"><strong>${nazwa}</strong><span>${koniec}</span></span><span class="g2l">${r ? `${av(r)}<b>${E(r.nick)}</b><span class="p">${pp(pkt)}</span>` : '<span class="p0">jeszcze nikt nie skakał</span>'}</span><span class="g3l">${opis}</span></span></button>`;
+    const d = T.day || "", dz = (T.dzis || [])[0];
+    $("lid").innerHTML = box("d", `${DNI_T[dow(d) % 7]} ${dayWords(d)}`, "koniec o północy", dz, dz && dz.wynik, "2 najlepsze skoki z każdej skoczni") +
+      ["w", "m", "y"].map((k) => { const o = okr(k); if (!o) return ""; const r = o.rows[0], n = r ? Math.max(1, Math.min(r.dni, o.dni)) : 0;
+        return box(k, k === "w" ? weekName(o.key) : k === "m" ? mname(o.key) : `Rok ${o.key.slice(1)}`, kon(o.koniecTs), r, r && r.suma,
+          `${o.dni} najlepszych dni${r ? ` · ${Math.round(r.suma / n).toLocaleString("pl-PL", { useGrouping: "always" })} na dzień` : ""}`); }).join("");
+  }
+  $("lid").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b && window.tmTabela) window.tmTabela(b.dataset.tab); });
+  // Brak odczytu: napis zostaje tylko, gdy nie ma jeszcze żadnych liderów.
+  window.tmBrak = (msg) => { if (!$("lid").querySelector("button")) $("lid").innerHTML = `<p class="note">${E(msg)}</p>`; };
+
+  // --- tabela pucharów: rok, miesiąc, szczyt miesiąca, tydzień; obok siebie ---
   function drawCups(titles) {
     const by = new Map();
-    for (const t of titles) (by.get(t.p.uid) || by.set(t.p.uid, { p: t.p, y: 0, m: 0, w: 0 }).get(t.p.uid))[t.key[0]]++;
-    const list = [...by.values()].sort((a, b) => b.y - a.y || b.m - a.m || b.w - a.w || a.p.nick.localeCompare(b.p.nick));
+    for (const t of titles) (by.get(t.p.uid) || by.set(t.p.uid, { p: t.p, y: 0, m: 0, s: 0, w: 0 }).get(t.p.uid))[t.key[0]]++;
+    const list = [...by.values()].sort((a, b) => b.y - a.y || b.m - a.m || b.s - a.s || b.w - a.w || a.p.nick.localeCompare(b.p.nick));
     let place = 0, prev = "";
-    const pl = (e, i) => { const sig = `${e.y}/${e.m}/${e.w}`; if (sig !== prev) place = i + 1; prev = sig; return place; };
+    const pl = (e, i) => { const sig = `${e.y}/${e.m}/${e.s}/${e.w}`; if (sig !== prev) place = i + 1; prev = sig; return place; };
     const rep = (t, v) => Array.from({ length: v }, () => ski(t)).join("");
     $("cupTab").innerHTML = !list.length ? '<tbody><tr><td class="note">Jeszcze nikt nie zdobył pucharu.</td></tr></tbody>' :
       `<thead><tr><th>#</th><th>Użytkownik</th><th>Puchary</th><th class="n">Razem</th></tr></thead><tbody>` +
       list.map((e, i) => { const n = pl(e, i);
         return `<tr class="${n === 1 ? "lead" : ""}"><td>${n <= 3 ? `<span class="pos p${n}">${n}</span>` : n}</td><td style="white-space:nowrap">${who(e.p)}</td>` +
-          `<td><div class="shelf">${rep("y", e.y)}${rep("m", e.m)}${rep("w", e.w)}</div></td><td class="n">${e.y + e.m + e.w}</td></tr>`; }).join("") + "</tbody>";
+          `<td><div class="shelf">${rep("y", e.y)}${rep("m", e.m)}${rep("s", e.s)}${rep("w", e.w)}</div></td><td class="n">${e.y + e.m + e.s + e.w}</td></tr>`; }).join("") + "</tbody>";
   }
 
   // --- historia: przyznane puchary (zamknięte okresy). Trwający miesiąc ma swój wiersz z zakończonymi tygodniami i kreską
@@ -425,8 +800,8 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
     const months = new Map();
     for (const t of titles) {
       if (t.key[0] === "y") continue;
-      const mk = t.key[0] === "m" ? t.key : weekMonth(t.key);
-      const e = months.get(mk) || months.set(mk, { m: [], w: [] }).get(mk);
+      const mk = t.key[0] === "m" ? t.key : t.key[0] === "s" ? "m" + t.key.slice(1) : weekMonth(t.key);
+      const e = months.get(mk) || months.set(mk, { m: [], s: [], w: [] }).get(mk);
       e[t.key[0]].push(t);
     }
     const keys = [...months.keys()].sort().reverse();
@@ -435,10 +810,11 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
     const chip = (t) => { const mon = isoMonday(t.key);
       return `<span class="chip" title="${E(`tydzień ${dm2(mon)}–${dm2(plus(mon, 6))}: ${t.p.nick}`)}">${ski("w")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span>`; };
     const mchip = (t) => `<span class="chip chm">${ski("m")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span>`;
+    const gchip = (t) => `<span class="chip chg" title="szczyt miesiąca: ${E(t.p.nick)}">${ski("s")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span>`;
     const h = keys.map((mk) => { const e = months.get(mk);
       return `<div class="hm"><span class="ml"><b>${mname(mk)}</b>${e.m.length ? e.m.map(mchip).join("") : '<span class="e">–</span>'}</span>` +
-        `<span class="chips">${e.w.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)).map(chip).join("")}</span></div>`; }).join("");
-    $("hist").innerHTML = yrs + (keys.length ? h : '<p class="note">Jeszcze nikt nie zdobył pucharu.</p>');
+        `<span class="mg">${e.s.length ? e.s.map(gchip).join("") : '<span class="e">–</span>'}</span><span class="chips">${e.w.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)).map(chip).join("")}</span></div>`; }).join("");
+    $("hist").innerHTML = yrs + (keys.length ? '<div class="hm gl"><span class="ml"><b></b><i>miesiąc</i></span><span class="mg"><i>szczyt miesiąca</i></span><span class="chips"><i>tygodnie</i></span></div>' + h : '<p class="note">Jeszcze nikt nie zdobył pucharu.</p>');
   }
 
   // --- rekordy 23 skoczni: najdłuższy ustany skok ze wszystkich dni; ▶ ogląda go w grze ---
@@ -448,13 +824,14 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
     const rec = new Map(list.filter(Boolean).map((r) => [r.hill, r]));
     const today = new Set((R.dzisSkocznie || (R.skocznia || []).filter(Boolean).map((r) => r.hill)));
     $("rec").innerHTML = [["mała", "Małe"], ["średnia", "Średnie"], ["mamucia", "Mamucie"]].map(([g, name]) =>
-      `<p class="gh">${name}</p><ul class="rec">` + HILLS.filter((h) => h.g === g).map((h) => {
+      `<div><p class="gh">${name}</p><ul class="rec">` + HILLS.filter((h) => h.g === g).map((h) => {
         const r = rec.get(h.id), dz = today.has(h.id) ? ' class="dz"' : "";
         if (!r) return `<li${dz}><span class="hn">${E(h.name)}<small>K${h.k}</small></span><span class="by"></span><span class="mm none">–</span><span></span></li>`;
         return `<li${dz} title="${E(`${h.name} K${h.k}: ${mm1(r.m)} m, ${r.nick}, ${dayWords(r.day)}`)}">` +
           `<span class="hn">${E(h.name)}<small>K${h.k}</small></span><span class="by">${who(r)}</span><span class="mm">${mm1(r.m)} m</span>` +
-          (r.gid ? `<button type="button" class="rpl" data-gid="${E(r.gid)}" title="Obejrzyj skok: ${E(r.nick)}, ${mm1(r.m)} m" aria-label="Obejrzyj rekordowy skok">▶</button>` : "<span></span>") + "</li>";
-      }).join("") + "</ul>").join("");
+          (r.gid && r.odblok && r.odblok > (T.day || "") ? `<button type="button" class="rpl" disabled title="Skok ze Szczytowania miesiąca, można go obejrzeć od ${dayWords(r.odblok)}" aria-label="Skok można obejrzeć od ${dayWords(r.odblok)}">▶</button>` :
+            r.gid ? `<button type="button" class="rpl" data-gid="${E(r.gid)}" title="Obejrzyj skok: ${E(r.nick)}, ${mm1(r.m)} m" aria-label="Obejrzyj rekordowy skok">▶</button>` : "<span></span>") + "</li>";
+      }).join("") + "</ul></div>").join("");
   }
   // ▶ rekordu: ten sam podgląd co ▶ w wyścigach (telemark/strona.js otwiera grę z ?ogladaj=gid)
   $("rec").addEventListener("click", (e) => {
@@ -462,19 +839,17 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
     if (b && typeof window.tmOgladaj === "function") window.tmOgladaj(b.dataset.gid);
   });
 
-  // --- legenda ---
-  const fire = (cls, sym, a, b, c) => `<svg class="cup fire ${cls}" viewBox="0 -14 64 78"><g class="fl"><path d="M32 -12c5 8 13 12 13 23a13 13 0 0 1-26 0c0-7 4-10 5-16 2 5 4 6 5 8 1-5 1-9 3-15z" fill="${a}"/><path d="M32 0c3 5 8 8 8 14a8 8 0 0 1-16 0c0-4 2-7 4-10 1 2 2 3 3 4z" fill="${b}"/><path d="M32 8c2 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-4 2-5z" fill="${c}"/></g><use href="#${sym}"/></svg>`;
-  $("legendSlot").outerHTML = `<footer class="legend"><h2>Legenda</h2><div class="lg">
-    <div><span class="ic">${ski("y")}</span><p><b>Narty roku</b><span>najwięcej punktów z 200 najlepszych dni roku</span></p></div>
-    <div><span class="ic">${fire("fm", "nartyM", "#7b3fd1", "#b98cff", "#f0e2ff")}</span><p><b>Narty miesiąca</b><span>najwięcej punktów z 20 najlepszych dni miesiąca</span></p></div>
-    <div><span class="ic">${fire("fw", "nartyW", "#c9961a", "#f3c93a", "#fff3b8")}</span><p><b>Płonące złote narty</b><span>każdy tytuł mistrza miesiąca przekształca jedne złote narty w płonące</span></p></div>
-    <div><span class="ic">${ski("w")}</span><p><b>Narty tygodnia</b><span>najwięcej punktów z 5 najlepszych dni tygodnia (poniedziałek–niedziela)</span></p></div></div></footer>`;
+  // --- za co są puchary ---
+  $("leg").innerHTML = [["y", "Narty roku", "najwięcej punktów w roku, Skocznie dnia"], ["m", "Narty miesiąca", "najwięcej punktów w miesiącu, Skocznie dnia"],
+    ["w", "Narty tygodnia", "najwięcej punktów w tygodniu, Skocznie dnia"], ["s", "Szczyt miesiąca", "najwięcej punktów w miesiącu, Szczytowanie miesiąca"]]
+    .map(([t, b, o]) => `<li>${ski(t)}<span><b>${b}</b><br>${o}</span></li>`).join("");
 
   // --- wejście: telemark/strona.js po każdym odczycie ---
   window.tmStrona = function (T) {
     const titles = [];
     for (const s of T.slawa || []) for (const k of s.puchary) titles.push({ key: k, p: { nick: s.nick, uid: s.uid } });
     drawCta(T);
+    drawLid(T);
     drawCups(titles);
     drawHist(titles);
     drawRec(T);
@@ -483,6 +858,409 @@ var D = { avatars: AVATARS }; // awatary graczy (telemark/strona.js czyta D.avat
 })();
 
 </script>
-<script src="telemark/strona.js?v=8a3c4cf"></script>
+<script>
+// „Szczytowanie miesiąca” na stronie Telemarka: mapa 23 skoczni, karta skoczni, tabela na żywo, pasek „Na żywo”.
+// Wygląd: przyjęta makieta proto/walka-o-skocznie (makieta.js); plan docs/plan_szczytowanie.md. Teren rysuje mapa.js.
+// Dane: /tm/mapa serwera (lotnik/serwer/telemark-mapa.js) co 60 s i nowy stan od gry po każdym skoku (tmSzczytStan).
+// Strzałka przy tabeli pokazuje zamknięty miesiąc: jego mapę, tabelę i skoki do obejrzenia (/tm/mapa z kluczem miesiąca).
+// Skok otwiera telemark/strona.js (tmSkacz); po zamknięciu okna gry woła tmPoGrze. HILLS, WYG i D.avatars wpisuje skrypt strony.
+(function () {
+  const PROD = location.hostname === "kruszkush.github.io" && !location.pathname.includes("/test/");
+  const API = "https://us-east1-rich-chimera-344319.cloudfunctions.net/" + (PROD ? "lotnik" : "lotnik-test");
+  const ODSWIEZ_MS = 60000;
+  const SEKCJA = document.getElementById("szczyt");
+  const E = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  // 24 kolory graczy (kolor = numer z serwera, stały przez sezon); pierwsze jak na makiecie
+  const KOLORY = ["#e5484d", "#4a90ff", "#f5b52e", "#3fbf6f", "#ff8a3d", "#ff6fb5", "#a970ff", "#35c4d4", "#c3d94e", "#b5651d", "#7fa8d9", "#d62fd0",
+    "#1f9e8f", "#ffd9a0", "#6b5bd6", "#9be8b0", "#b03060", "#ffe34d", "#5c8a2e", "#c9a6ff", "#ff9d8a", "#2f6fb0", "#a89060", "#f4f4f4"];
+  const BIERNIK = { Zajęcza: "Zajęczą", Polana: "Polanę", Wrzosowa: "Wrzosową", Mroźna: "Mroźną", Słoneczna: "Słoneczną", Ćwiczebna: "Ćwiczebną", Wieczorna: "Wieczorną", Lodowa: "Lodową", Halna: "Halną", Sokola: "Sokolą", Orla: "Orlą", Jodłowa: "Jodłową", Turnia: "Turnię", Kozica: "Kozicę", Smrekowa: "Smrekową", Lawina: "Lawinę", Wichura: "Wichurę", Olbrzym: "Olbrzyma" };
+  const NA = { Zajęcza: "Zajęczej", Polana: "Polanie", Wrzosowa: "Wrzosowej", Mroźna: "Mroźnej", Słoneczna: "Słonecznej", Ćwiczebna: "Ćwiczebnej", Wieczorna: "Wieczornej", Lodowa: "Lodowej", Halna: "Halnej", Sokola: "Sokolej", Orla: "Orlej", Jodłowa: "Jodłowej", Grań: "Grani", Turnia: "Turni", Kozica: "Kozicy", Przełęcz: "Przełęczy", Smrekowa: "Smrekowej", Szczyt: "Szczycie", Lawina: "Lawinie", Wichura: "Wichurze", Lodowiec: "Lodowcu", Grzmot: "Grzmocie", Olbrzym: "Olbrzymie" };
+  const MIES = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"];
+  const MIES_D = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+  const bier = (h) => BIERNIK[h.name] || h.name;
+  const p1 = (x) => x.toFixed(1).replace(".", ","), cal = (x) => Math.floor(x).toLocaleString("pl-PL", { useGrouping: "always" });
+  const odmiana = (n, a, b, c) => `${n} ${n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? b : c}`;
+  const zapis = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const sesja = () => { try { const s = JSON.parse(zapis((PROD ? "p." : "") + "lotnik.konto") || "null"); return s && s.token ? s : null; } catch (e) { return null; } };
+  const ja = () => { const s = sesja(); return (s && s.konto && s.konto.uid) || null; };
+  const graOtwarta = () => document.body.classList.contains("tm-on");
+
+  SEKCJA.innerHTML = `<div class="zyb"><div class="zywo"><span class="l"><i></i>NA ŻYWO</span><div class="w" id="szZywo"></div></div><div class="cie" id="szCieR" hidden><span class="l">CIEKAWOSTKI</span><div id="szCie"></div></div></div>
+<div class="gram"><div class="ram"><div class="tyt px"><b>Szczytowanie miesiąca</b><span id="szKoniec"></span></div>
+<div class="map flagi lad-ob" id="szMap"><canvas id="szC1"></canvas><canvas id="szC2"></canvas><canvas id="szC3"></canvas><div class="snop" id="szSnop" hidden></div></div>
+<div class="kar" id="szKar" hidden></div></div>
+<div class="obok"><div class="obwn"><div class="card tz"><h2 class="mies"><span id="szTyt">Kto wygrywa</span><span id="szMies" hidden><button type="button" id="szPop" aria-label="Poprzedni miesiąc" title="Poprzedni miesiąc">‹</button><button type="button" id="szNas" aria-label="Następny miesiąc" title="Następny miesiąc">›</button></span></h2><p class="nagr" id="szNagr"></p><p class="od12" id="szOd" hidden></p><ol id="szTz"></ol></div><div class="card tw" id="szTw"></div></div></div></div>
+<details class="card lista"><summary>Lista wszystkich skoczni</summary><ul id="szLista"></ul></details>
+<ul class="zas" id="szZas"></ul>`;
+  const $ = (i) => document.getElementById(i);
+
+  const S = HILLS.slice().sort((a, b) => a.k - b.k).map((h) => ({ ...h, wiatr: 0, pod: true, tab: [], wl: null }));
+  const sk = (id) => S.find((h) => h.id === id);
+  let ST = null, odebrano = 0; // stan, który widać na mapie, i kiedy przyszedł (zegar strony)
+  let AKT = null; // { j, t }: ostatni stan trwającego miesiąca; przy oglądaniu poprzedniego ST to stary miesiąc
+  const przeszly = () => !!ST && !!AKT && ST !== AKT.j;
+  let M = null, ruch = null, wyb = null, swoje = null, zmienione = new Map();
+
+  // --- czas i punkty: serwer daje wynik na chwilę `czas`, dalej liczy strona ---
+  const teraz = () => (ST ? ST.czas + (performance.now() - odebrano) / 1000 : 0);
+  const naSek = () => ST.sezon.naGodzine / 3600;
+  // sekundy zarabiania od chwili odczytu: nie przed początkiem zarabiania i nie po końcu sezonu
+  const uplyw = () => Math.max(0, Math.min(teraz(), ST.sezon.do) - Math.max(ST.czas, ST.sezon.zarabiaOd));
+  // przed 12:00 pierwszego dnia skocznie można zajmować, ale jeszcze nie zarabiają
+  const przed12 = () => !ST.zamkniety && teraz() < ST.sezon.zarabiaOd, odGodz = () => "od " + waw(ST.sezon.zarabiaOd)[1];
+  const zarabia = () => !ST.zamkniety && !przed12();
+  const pktG = (g) => g.pkt + g.ile * naSek() * uplyw(), zarS = (h) => h.wl.zar + naSek() * uplyw();
+  const gracz = (uid) => ST.gracze.find((g) => g.uid === uid);
+  const kol = (uid) => KOLORY[(gracz(uid) || {}).kolor % KOLORY.length] || "#8a90b4";
+  const dzis = () => { const g = ja() && AKT && AKT.j.gracze.find((x) => x.uid === ja()); return g ? g.dzis : 0; };
+  const slabsza = (w) => Math.round((w.p0 - w.p) * 10) / 10;
+
+  // --- awatary ---
+  const adres = (uid) => (typeof D !== "undefined" && D.avatars && D.avatars[uid]) || "";
+  const av = (g) => { const u = g.uid && adres(g.uid); return u ? `<span class="rav" style="--k:${kol(g.uid)};background-image:url('${E(u)}')"></span>` : `<span class="rav" style="--k:${kol(g.uid)}">${E((g.nick || "?")[0].toUpperCase())}</span>`; };
+  const OBR = {}, NP = 20;
+  // awatar w pikselach mapy: 20 na 20 punktów, każdy tak duży jak punkt gór
+  function pikseluj(c, o) {
+    const g = c.getContext("2d"), url = o.uid && adres(o.uid);
+    c.width = c.height = NP;
+    if (!url) { g.fillStyle = "#252a55"; g.fillRect(0, 0, NP, NP); g.fillStyle = kol(o.uid); g.font = "16px Silkscreen, monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText((o.nick || "?")[0].toUpperCase(), NP / 2 + 1, NP / 2 + 1); return; }
+    g.fillStyle = "#e4e2dc"; g.fillRect(0, 0, NP, NP);
+    const rys = (i) => { const a = Math.min(i.naturalWidth, i.naturalHeight); if (!a) return; let z = i, b = a, x = (i.naturalWidth - a) / 2, y = (i.naturalHeight - a) / 2; while (b > NP * 2) { const t = document.createElement("canvas"), m = Math.max(NP * 2, Math.round(b / 2)); t.width = t.height = m; t.getContext("2d").drawImage(z, x, y, b, b, 0, 0, m, m); z = t; b = m; x = y = 0; } g.imageSmoothingQuality = "high"; g.filter = "contrast(1.12) saturate(1.1)"; g.drawImage(z, x, y, b, b, 0, 0, NP, NP); };
+    const i = (OBR[o.uid] ||= Object.assign(new Image(), { src: url }));
+    if (i.complete) rys(i); else i.addEventListener("load", () => rys(i));
+  }
+
+  // --- mapa ---
+  const PION = matchMedia("(max-width:700px)");
+  PION.addEventListener("change", () => { zamknijKarte(); mapa(); });
+  const RGB = KOLORY.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
+  const koloryMapy = () => M.koloruj((id) => { const w = sk(id).wl, g = w && gracz(w.uid); return g ? RGB[g.kolor % RGB.length] : null; }, 0.62);
+  const guzik = (id) => SEKCJA.querySelector(`.sk[data-id="${id}"]`);
+  function mapa() {
+    M = MAPA.rysuj($("szC1"), $("szC2"), S, "noc", WYG, true, PION.matches ? "pionowy" : "szeroki");
+    ruch = MAPA.ruch($("szC3"), M.gdzie, true);
+    ruch(performance.now() / 1000);
+    SEKCJA.querySelectorAll(".sk").forEach((b) => b.remove());
+    for (const h of S) {
+      const p = M.poz[h.id], b = document.createElement("button");
+      b.type = "button"; b.className = "sk"; b.dataset.id = h.id;
+      b.style.cssText = `left:${p.x - p.w / 2}%;top:${p.gora}%;width:${p.w}%;height:${p.dol - p.gora}%;--fy:${((p.stok - p.gora) / (p.dol - p.gora)) * 100}%`;
+      $("szMap").append(b); znak(h);
+    }
+    if (ST) { koloryMapy(); $("szMap").classList.toggle("lad-ob", zarabia()); }
+  }
+  function znak(h) {
+    const b = guzik(h.id), w = h.wl;
+    b.classList.toggle("nicz", !w); b.classList.toggle("moja", !!w && !!w.uid && w.uid === ja());
+    b.setAttribute("aria-label", w ? `${h.name} K${h.k}, ma ją ${w.nick}, skok na ${p1(w.m)} m` : `${h.name} K${h.k}, niczyja`);
+    const naz = `<span class="naz">${h.name}<small>K${h.k}</small>${w ? `<em>${p1(w.m)} m</em>` : ""}</span>`;
+    if (!w) { b.innerHTML = naz; return; }
+    // obwódka awatara dopełnia się, gdy skocznia zarabia kolejny punkt (co 36 s); zaczyna od prawdziwego miejsca
+    b.style.setProperty("--k", kol(w.uid)); b.style.setProperty("--od", `-${((zarS(h) % 1) / naSek()).toFixed(1)}s`);
+    b.innerHTML = `<span class="flaga"><span class="kol"><canvas class="pix"></canvas></span></span>${zarabia() ? '<span class="plus1 px">+1</span>' : ""}${naz}`;
+    pikseluj(b.querySelector(".pix"), w);
+  }
+  // wskazana skocznia: reszta mapy ciemnieje, flaga pulsuje
+  function wskaz(id) {
+    SEKCJA.querySelectorAll(".sk.wyb").forEach((x) => x.classList.remove("wyb"));
+    const s = $("szSnop"); s.hidden = !id; if (!id) return;
+    const p = M.poz[id]; s.style.setProperty("--x", p.x + 2 + "%"); s.style.setProperty("--y", (p.gora + p.dol) / 2 - 1 + "%"); guzik(id).classList.add("wyb");
+  }
+  $("szMap").addEventListener("click", (e) => { const b = e.target.closest(".sk"); if (b && ST) karta(b.dataset.id); else zamknijKarte(); });
+
+  // --- karta skoczni ---
+  // chorągiewka wiatru: ten sam wzór co rękaw w grze (src/render/scene-extras.ts, drawWindSock)
+  function rekaw(c, h, t) {
+    const g = c.getContext("2d"), k = Math.min(1, h.wiatr / 4.5), kat = (h.pod ? Math.PI : 0) + 0.35, til = Math.hypot(k, 1 - k), lev = k / til, down = (1 - k) / til, sx = h.pod ? 14 : 3; if (c.width !== 18) { c.width = 18; c.height = 17; }
+    let x = lev * Math.cos(kat), y = down + lev * (0.25 - Math.sin(kat) * 0.15); const sh = Math.hypot(x, y), sc = Math.min(1, Math.max(0.5, sh)) / sh; x *= sc; y *= sc;
+    const f = 0.12 * k * Math.sin(t * 9), ux = x - f * y, uy = y + f * x, ac = Math.hypot(ux, uy) || 1, full = 0.55 + 0.45 * k, tail = 0.5 * Math.min(1, k / 0.5);
+    g.clearRect(0, 0, 18, 17); g.fillStyle = "#9aa0c0"; g.fillRect(sx, 2, 1, 15);
+    for (let q = 0; q <= 11; q += 0.25) { const s = q / 11, ha = (2 + (tail - 2) * s) * full; g.fillStyle = Math.min(4, Math.floor(s * 5)) % 2 ? "#f4f4fa" : "#e0382e"; for (let w = -ha; w <= ha; w += 0.25) g.fillRect(Math.floor(sx + 0.5 + ux * q - (uy / ac) * w), Math.floor(3 + uy * q + (ux / ac) * w), 1, 1); }
+  }
+  const gdz = (n) => `${n} ${n === 1 ? "godziny" : "godzin"}`;
+  function odKiedy(od) {
+    const min = Math.max(1, Math.floor((teraz() - od) / 60)), g = Math.floor(min / 60), d = Math.floor(g / 24);
+    if (min < 60) return `od ${min} ${min === 1 ? "minuty" : "minut"}`;
+    if (g < 24) return `od ${gdz(g)}`;
+    return `od ${d} ${d === 1 ? "dnia" : "dni"}${g % 24 ? ` i ${gdz(g % 24)}` : ""}`;
+  }
+  const stary = (w) => (slabsza(w) > 0 ? `<span class="st"><s>${p1(w.p0)}</s> −${String(slabsza(w)).replace(".", ",")}</span>` : "");
+  function zamknijKarte() { $("szKar").hidden = true; wyb = null; wskaz(null); }
+  function karta(id) {
+    zamknijKarte(); wyb = id; wskaz(id); trescKarty();
+    const k = $("szKar"), b = guzik(id); k.hidden = false;
+    if (innerWidth <= 900) { // telefon: karta leży na dole ekranu, więc skocznia jedzie nad nią
+      scrollTo({ top: b.getBoundingClientRect().top + scrollY - Math.max(60, (innerHeight - k.offsetHeight) / 2 - 20), behavior: "smooth" }); return;
+    }
+    const r = SEKCJA.querySelector(".ram").getBoundingClientRect(), q = [b, ...b.querySelectorAll(".naz,.kol")].map((e) => e.getBoundingClientRect()).reduce((a, c) => ({ left: Math.min(a.left, c.left), top: Math.min(a.top, c.top), right: Math.max(a.right, c.right), bottom: Math.max(a.bottom, c.bottom) })), sz = k.offsetWidth, w = k.offsetHeight;
+    let x = q.right - r.left + 14; if (x + sz > r.width - 8) x = q.left - r.left - sz - 14;
+    k.style.left = Math.max(8, x) + "px"; k.style.top = Math.max(8, Math.min(r.height - w - 8, innerHeight - r.top - w - 8, (q.top + q.bottom) / 2 - r.top - w / 2)) + "px";
+  }
+  function trescKarty() {
+    const h = sk(wyb), k = $("szKar"), w = h.wl, me = ja(), n = dzis(), L = ST.sezon.limit, lista = k.querySelector(".nast"), przew = lista ? lista.scrollTop : 0;
+    if (w) k.style.setProperty("--k", kol(w.uid));
+    const reszta = h.tab.filter((t) => !w || t.uid !== w.uid);
+    k.innerHTML = `<button type="button" class="x" aria-label="Zamknij">✕</button><div class="gk"><h3 class="px">${h.name} <small>K${h.k}</small></h3><div class="wia" title="Wiatr ${h.pod ? "pod narty" : "w plecy"}, przez cały sezon taki sam"><canvas id="szRek"></canvas><span><b><span class="px">${p1(h.wiatr)}</span> m/s</b>${h.pod ? "pod narty" : "w plecy"}</span></div></div>
+    ${w ? `<div class="wl"><canvas class="pix2"></canvas><span><b>${E(w.nick)}</b>${ST.zamkniety ? "na koniec miesiąca" : odKiedy(w.od)}<br>${przed12() ? `punkty naliczają się ${odGodz()}` : `<span id="szZar">${cal(zarS(h))}</span> pkt zarobku`}</span></div>
+    <div class="li2"><div><i>Odległość</i><b><span class="px">${p1(w.m)}</span> m</b></div><div><i>Punkty ${stary(w)}</i><b><span class="px">${p1(w.p)}</span> pkt</b></div></div>`
+      : `<div class="wl"><span class="pix2 nicz"></span><span><b>Niczyja</b>${reszta.length ? "nikt jej jeszcze nie zdobył" : "nikt tu jeszcze nie skakał"}</span></div>`}
+    <ol class="nast${ST.zamkniety ? " og" : ""}" aria-label="Kolejne miejsca na tej skoczni">${reszta.map((t, q) => `<li class="${me && t.uid === me ? "ja" : ""}"><span>${q + (w ? 2 : 1)}.</span>${av(t)}<b>${E(t.nick)}</b><span class="n">${t.m == null ? "–" : p1(t.m) + " m"}</span><span class="n">${t.m == null ? "–" : p1(t.p) + " pkt"}</span>${ST.zamkniety ? (t.gid ? `<button type="button" class="ogl" data-gid="${E(t.gid)}" aria-label="Obejrzyj skok ${E(t.nick)}" title="Obejrzyj skok">▶</button>` : "<span></span>") : ""}</li>`).join("")}</ol>
+    ${ST.zamkniety ? (w && w.gid ? `<button type="button" class="playbtn px" data-gid="${E(w.gid)}">Obejrzyj skok</button>` : "") : n < L ? `<button type="button" class="playbtn px" data-skacz="${h.id}">${w && me && w.uid === me ? "Popraw" : "Skacz"}${me ? `<small>skok ${n + 1} z ${L}</small>` : ""}</button>` : `<button type="button" class="playbtn px" disabled>Wróć jutro<small>${L} z ${L} skoków</small></button>`}`;
+    if (w) pikseluj(k.querySelector(".pix2"), w);
+    k.querySelector(".nast").scrollTop = przew; rekaw($("szRek"), h, performance.now() / 1000);
+  }
+  $("szKar").addEventListener("click", (e) => {
+    if (e.target.closest(".x")) return zamknijKarte();
+    const o = e.target.closest("[data-gid]");
+    if (o) { zamknijKarte(); return window.tmOgladaj(o.dataset.gid); }
+    const s = e.target.closest("[data-skacz]");
+    if (s) { zamknijKarte(); window.tmSkacz(s.dataset.skacz); }
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !graOtwarta()) zamknijKarte(); });
+
+  // --- tabela, Twoje skoki, pasek, zasady ---
+  // 30 kwadracików; miejsca liczone w całych pikselach ekranu, żeby przy każdym powiększeniu strony były równe
+  function kwad(n, szer) {
+    const d = devicePixelRatio || 1, r = (v) => Math.max(1, Math.round(v * d)), C = Math.floor(szer * d + 0.01), G = r(2), A = Math.max(1, Math.floor((C - 27 * G - 2 * r(11)) / 30)), P = Math.floor((C - 30 * A - 27 * G) / 2), K = Math.max(2, r(3) - ((A - r(3)) % 2)), px = (v) => v / d + "px";
+    let x = 0, o = "";
+    for (let i = 0; i < 30; i++) { if (i && i % 10 === 0) { o += `<b style="left:${px(x - G + Math.round((P - K) / 2))};top:${px((A - K) / 2)};width:${px(K)};height:${px(K)}"></b>`; x += P - G; } o += `<i class="${i < n ? "z" : ""}" style="left:${px(x)};width:${px(A)};height:${px(A)}"></i>`; x += A + G; }
+    return `<span class="dz30" style="height:${px(A)}" title="${n} z 30 skoków dziś">${o}</span>`;
+  }
+  const CZAPKA = `<svg class="czapka" viewBox="-1 -1 29 23" stroke="#5b1a22" stroke-width="1"><path d="M3 15C5 5 13 1 23 9l-2 2c-2-2-3-2-4-1l4 6z" fill="#d6283a"/><rect x="1" y="14" width="22" height="6" rx="3" fill="#fff"/><circle cx="23" cy="10" r="3.4" fill="#fff"/></svg>`;
+  const kolej = () => ST.gracze.slice().sort((a, b) => pktG(b) - pktG(a) || b.ile - a.ile || a.nick.localeCompare(b.nick));
+  let kolejnosc = "";
+  function tabela(zm = {}) {
+    const me = ja(), L = kolej(), ol = $("szTz"), przew = ol.scrollTop, szer = ol.clientWidth - (innerWidth > 900 ? 16 : 0) - 68;
+    kolejnosc = L.map((g) => g.uid).join();
+    ol.classList.toggle("kon", !!ST.zamkniety);
+    const m = `${MIES_D[+ST.key.slice(6, 8) - 1]}`;
+    ol.innerHTML = ST.zamkniety ? L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""}"><span class="m">${i + 1}</span>${av(g)}<span class="n">${E(g.nick)}<small>${i ? `${cal(pktG(L[0]) - pktG(g))} straty` : g.pkt > 0 ? `zdobywa szczyt ${m}` : ""}</small></span><span class="pk"><span>${cal(pktG(g))}</span></span></li>`).join("") : L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""} ${zm[g.uid] > 0 ? "plus" : zm[g.uid] < 0 ? "minus" : ""}"><span class="m">${i + 1}</span>${av(g)}${i ? "" : CZAPKA}<span class="n">${E(g.nick)}<small>${odmiana(g.ile, "skocznia", "skocznie", "skoczni")}</small></span><span class="pk"><span>${cal(pktG(g))}</span><small>+${g.ile * ST.sezon.naGodzine}${przed12() ? "/h " + odGodz() : " na godz."}</small></span>${kwad(g.dzis, szer)}<i class="pas3"></i></li>`).join("") || '<li style="display:block;cursor:default" class="pusto">Jeszcze nikt nie skakał.</li>';
+    ol.scrollTop = przew;
+    const L30 = ST.sezon.limit, n = dzis(), tw = $("szTw");
+    const sl = !przeszly() && S.filter((h) => h.wl && me && h.wl.uid === me && slabsza(h.wl) > 0).sort((a, b) => slabsza(b.wl) - slabsza(a.wl))[0];
+    tw.innerHTML = sesja()
+      ? `<h2>Twoje skoki dziś <span>zostało ${Math.max(0, L30 - n)} z ${L30}</span></h2>${kwad(n, tw.clientWidth - 28)}${sl ? `<button type="button" class="uw" data-id="${sl.id}">${bier(sl)} zabierze Ci skok za ponad ${p1(sl.wl.p)}&nbsp;pkt</button>` : ""}`
+      : `<h2>Twoje skoki dziś</h2><p>Kliknij skocznię na mapie i skacz. Do zdobywania potrzebne jest konto.</p>`;
+  }
+  $("szTw").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) karta(b.dataset.id); });
+  const filtr = (u) => { $("szMap").classList.toggle("filtr", !!u); SEKCJA.querySelectorAll(".sk").forEach((b) => { const w = sk(b.dataset.id).wl; b.classList.toggle("jego", !!w && w.uid === u); }); };
+  $("szTz").addEventListener("mouseover", (e) => { const l = e.target.closest("li[data-u]"); if (l) filtr(l.dataset.u); });
+  $("szTz").addEventListener("mouseleave", () => filtr(null));
+
+  const WAW = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw", dateStyle: "short", timeStyle: "short" });
+  const waw = (t) => WAW.format(new Date(t * 1000)).split(" ");
+  function kiedy(t) { const [d, g] = waw(t), dz = waw(teraz())[0]; return (d === dz ? "" : d === waw(teraz() - 86400)[0] ? "wczoraj " : `${+d.slice(8)}.${d.slice(5, 7)} `) + g.replace(/^0/, ""); }
+  let ostatniNr = 0;
+  function pasek() {
+    const Z = AKT.j.zywo.slice().sort((a, b) => b.nr - a.nr).slice(0, 12), nowy = ostatniNr && Z[0] && Z[0].nr > ostatniNr;
+    ostatniNr = Z[0] ? Z[0].nr : 0;
+    $("szZywo").innerHTML = Z.map((z, i) => `<button type="button" data-id="${E(z.hill)}" class="${nowy && !i ? "nowy" : ""}"><small>${kiedy(z.t)}</small><b>${E(z.kto)}</b> ${z.komu ? "zabiera" : "zajmuje"} <b>${bier(sk(z.hill))}</b>${z.komu ? ` graczowi ${E(z.komu)}` : ""}</button>`).join("") || '<p class="pusto">Wszystkie skocznie są jeszcze niczyje.</p>';
+  }
+  // Pasek, ciekawostki i lista mówią o trwającym miesiącu: klik wraca do niego ze starej mapy.
+  for (const el of [$("szZywo"), $("szCie")]) {
+    el.addEventListener("mouseover", (e) => { const b = e.target.closest("button"); if (b && !wyb && !przeszly()) wskaz(b.dataset.id); });
+    el.addEventListener("mouseleave", () => { if (!wyb) wskaz(null); });
+  }
+  for (const el of [$("szZywo"), $("szCie"), $("szLista")]) el.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) { terazMies(); karta(b.dataset.id); } });
+
+  // --- ciekawostki o próbach, liczone z tabel skoczni; jedna naraz ---
+  const skokow = (n) => odmiana(n, "skok", "skoki", "skoków");
+  let FK = [], fk = 0;
+  function fakty() {
+    if (przeszly()) return;
+    const w = S.flatMap((h) => h.tab.map((t, q) => ({ h, ...t, q: h.wl ? q : q + 1, br: h.wl ? h.wl.p - t.p : 0 })));
+    const gorsze = w.filter((x) => x.q && x.h.wl), up = gorsze.filter((x) => x.l >= 5).sort((a, b) => b.l - a.l);
+    const bl = gorsze.filter((x) => x.m != null && x.p > 0 && x.br > 0 && x.br <= 10).sort((a, b) => a.br - b.br)[0];
+    const naj = S.filter((h) => h.wl && h.wl.uid && teraz() - h.wl.od >= 86400).sort((a, b) => a.wl.od - b.wl.od)[0], dni = naj && Math.floor((teraz() - naj.wl.od) / 86400);
+    const ile = S.map((h) => [h, h.tab.reduce((s, t) => s + t.d, 0)]).sort((a, b) => b[1] - a[1])[0], raz = w.find((x) => !x.q && x.h.wl && x.l <= 3 && x.h.tab.length > 1);
+    const prob = (x, dop) => [x.h, `<b>${E(x.nick)}</b> ma ${dop}${skokow(x.l)} na ${NA[x.h.name]} i ${dop ? "dopiero " : ""}${x.q + 1}. miejsce`];
+    FK = [up[0] && prob(up[0], "już "), bl && [bl.h, `<b>${E(bl.nick)}</b> traci na ${NA[bl.h.name]} tylko ${p1(bl.br)} pkt do pierwszego miejsca`],
+      naj && [naj, `<b>${E(naj.wl.nick)}</b> ma ${bier(naj)} od ${dni} ${dni === 1 ? "dnia" : "dni"} i nikt nie daje rady`],
+      ile[1] >= 3 && [ile[0], `Najwięcej skoków dziś jest na ${NA[ile[0].name]}: ${ile[1]}`], up[1] && prob(up[1], ""),
+      raz && [raz.h, `<b>${E(raz.nick)}</b> ma ${bier(raz.h)} po zaledwie ${raz.l === 1 ? "jednym skoku" : raz.l + " skokach"}`]].filter(Boolean);
+    $("szCieR").hidden = !FK.length;
+    fakt();
+  }
+  function fakt() { if (!FK.length) return; const [h, t] = FK[fk % FK.length]; $("szCie").innerHTML = `<button type="button" data-id="${h.id}">${t}</button>`; }
+  setInterval(() => { if (FK.length > 1 && !document.hidden && !graOtwarta() && !$("szCie").matches(":hover")) { fk++; fakt(); } }, 7000);
+
+  // lista skoczni na telefonie, od największej
+  function lista() {
+    if (przeszly()) return;
+    $("szLista").innerHTML = S.slice().reverse().map((h) => `<li><span>${h.name}<small>K${h.k}</small></span><span class="kto">${h.wl ? av(h.wl) + E(h.wl.nick) : "niczyja"}</span><span>${h.wl ? p1(h.wl.p) : "–"}</span><button type="button" data-id="${h.id}">Skacz</button></li>`).join("");
+  }
+
+  function napisy() {
+    const st = ST.zamkniety, mi = +ST.key.slice(6, 8) - 1, L = st ? kolej() : [];
+    $("szTyt").textContent = st ? `${MIES[mi]}, koniec` : "Kto wygrywa";
+    $("szMies").hidden = !przeszly() && !ST.poprzedni; $("szPop").disabled = !ST.poprzedni; $("szNas").disabled = !przeszly();
+    $("szOd").hidden = true;
+    if (st) {
+      $("szKoniec").textContent = `${MIES[mi]}, koniec`;
+      $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span>Szczyt ${MIES_D[mi]}: <b>${L[0] && L[0].pkt > 0 ? E(L[0].nick) : "nikt"}</b></span>`;
+      return;
+    }
+    const z = ST.sezon, d = waw(z.do - 1)[0], koniec = `${+d.slice(8)} ${MIES_D[+d.slice(5, 7) - 1]}`, szczyt = `szczyt ${MIES_D[+d.slice(5, 7) - 1]}`;
+    const zost = z.do - teraz(), dni = Math.floor(zost / 86400), godz = Math.max(0, Math.floor(zost / 3600));
+    const przed = przed12();
+    $("szKoniec").textContent = przed ? `Punkty ${odGodz()}` : z.proba ? "Miesiąc próbny, widzisz go tylko Ty" : dni >= 1 ? `Koniec za ${dni} ${dni === 1 ? "dzień" : "dni"}` : `Koniec za ${godz} h`;
+    $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span><b>${szczyt[0].toUpperCase() + szczyt.slice(1)}</b>, gramy do ${koniec}</span>`;
+    if (przed) {
+      const min = Math.max(1, Math.ceil((z.zarabiaOd - teraz()) / 60)), g = Math.floor(min / 60);
+      $("szOd").innerHTML = `<b>Naliczanie punktów zaczyna się o ${waw(z.zarabiaOd)[1]}</b>, za ${g ? g + "&nbsp;h&nbsp;" : ""}${min % 60}&nbsp;min. Skocznie można zajmować już teraz.`;
+    }
+    $("szOd").hidden = !przed;
+    $("szZas").innerHTML = [
+      `<b>Każda skocznia daje ${z.naGodzine} punktów na godzinę</b> temu, kto ma na niej najlepszy skok${przed ? `, ${odGodz()}` : ""}.`,
+      "<b>O północy wyniki słabną</b> o 2 punkty, na mamucich o 4, więc każdą skocznię da się odebrać.",
+      `<b>Masz ${z.limit} skoków dziennie</b> na dowolne skocznie, osobno od Skoczni dnia.`,
+      `<b>Gramy do ${koniec}.</b> Kto ma wtedy najwięcej punktów, zdobywa ${szczyt}.`,
+    ].map((t) => `<li>${t}</li>`).join("");
+  }
+
+  // --- stan z serwera ---
+  // Serwer trzyma dane graczy do 2 minut, więc zwykły odczyt może nie znać jeszcze własnego świeżego skoku:
+  // własne liczniki z odpowiedzi po skoku zostają, dopóki serwer nie poda co najmniej tylu skoków.
+  function zapamietajSwoje(j) {
+    const me = ja(); if (!me) return;
+    swoje = { me, key: j.key, day: j.day, wersja: j.wersja, dzis: (j.gracze.find((g) => g.uid === me) || { dzis: 0 }).dzis, tab: {} };
+    for (const h of j.skocznie) { const t = h.tab.find((x) => x.uid === me); if (t) swoje.tab[h.id] = { ...t }; }
+  }
+  function dolozSwoje(j) {
+    if (!swoje || swoje.me !== ja() || swoje.key !== j.key || swoje.day !== j.day || swoje.wersja !== j.wersja) { swoje = null; return; }
+    const g = j.gracze.find((x) => x.uid === swoje.me);
+    if (g) g.dzis = Math.max(g.dzis, swoje.dzis);
+    for (const h of j.skocznie) {
+      const s = swoje.tab[h.id], i = h.tab.findIndex((x) => x.uid === swoje.me), t = h.tab[i];
+      if (!s || (t && t.l >= s.l)) continue;
+      if (t) h.tab.splice(i, 1);
+      h.tab.push({ ...s });
+      const wl = h.wl && h.wl.uid;
+      h.tab.sort((a, b) => (b.uid === wl) - (a.uid === wl) || (b.m == null ? -1 : b.p) - (a.m == null ? -1 : a.p));
+    }
+  }
+  function przyjmij(j, poSkoku) {
+    if (!j || !j.start) return;
+    const A = AKT && AKT.j, sez = (k) => /^m/.test(k);
+    if (A && A.key === j.key && (j.wersja < A.wersja || (j.wersja === A.wersja && j.nr < A.nr))) return; // starszy od tego, co już widać
+    if (A && sez(A.key) && sez(j.key) && j.key < A.key) return; // skok dosłany po końcu miesiąca: nowy miesiąc zostaje
+    if (poSkoku) zapamietajSwoje(j); else dolozSwoje(j);
+    const stary = przeszly(), nowy = !A || A.key !== j.key;
+    AKT = { j, t: performance.now() };
+    SEKCJA.hidden = false;
+    try { localStorage.setItem("szczyt.byl", "1"); } catch (e) {}
+    if (stary) { if (!graOtwarta()) pasek(); return; }
+    wczytaj(AKT, nowy);
+    if (!graOtwarta()) rysuj();
+  }
+  // Stan na mapę i do tabeli; `nowy`: inny miesiąc niż widoczny, więc zmiany właścicieli nie błyskają.
+  function wczytaj({ j, t }, nowy) {
+    ST = j; odebrano = t;
+    if (nowy) zmienione.clear();
+    for (const x of j.skocznie) {
+      const h = sk(x.id); if (!h) continue;
+      const byl = h.wl && h.wl.uid, jest = x.wl && x.wl.uid;
+      if (!nowy && byl !== jest && !zmienione.has(h.id)) zmienione.set(h.id, byl);
+      Object.assign(h, { wiatr: Math.abs(x.wiatr), pod: x.wiatr < 0, tab: x.tab, wl: x.wl });
+    }
+  }
+  // --- poprzednie miesiące ---
+  const STARE = new Map();
+  let prosba = 0;
+  function terazMies() { prosba++; if (przeszly()) { zamknijKarte(); wczytaj(AKT, true); rysuj(); } }
+  async function miesiac(key) {
+    if (!AKT || key === AKT.j.key) return terazMies();
+    const moja = ++prosba;
+    if (!STARE.has(key)) { try { STARE.set(key, { j: await pytaj({ key }), t: performance.now() }); } catch (e) { return; } }
+    const s = STARE.get(key);
+    if (!s.j.start) { STARE.delete(key); return; }
+    if (moja !== prosba || !AKT) return;
+    zamknijKarte(); wczytaj(s, true); rysuj();
+  }
+  const nastepny = (k) => { const d = new Date(Date.UTC(+k.slice(1, 5), +k.slice(6, 8), 1)); return "m" + d.toISOString().slice(0, 7); };
+  $("szPop").addEventListener("click", () => miesiac(ST.poprzedni));
+  $("szNas").addEventListener("click", () => miesiac(nastepny(ST.key)));
+
+  function rysuj() {
+    if (!ST) return;
+    if (M) $("szMap").classList.toggle("lad-ob", zarabia());
+    if (!M) mapa(); else { S.forEach(znak); koloryMapy(); if (wyb) { wskaz(wyb); trescKarty(); } }
+    const zm = {};
+    for (const [id, byl] of zmienione) { // przejęte skocznie błyskają, gracze w tabeli na zielono i czerwono
+      const h = sk(id), b = guzik(id), jest = h.wl && h.wl.uid;
+      if (byl === jest) continue;
+      b.classList.remove("zmiana"); void b.offsetWidth; b.classList.add("zmiana");
+      if (jest) zm[jest] = 1;
+      if (byl && !(zm[byl] > 0)) zm[byl] = -1;
+    }
+    zmienione.clear();
+    napisy(); tabela(zm); pasek(); fakty(); lista();
+  }
+  async function pytaj(body) {
+    const headers = { "Content-Type": "application/json" };
+    if (!PROD && zapis("lotnik.haslo")) headers["X-Lotnik-Haslo"] = zapis("lotnik.haslo");
+    const r = await fetch(API + "/tm/mapa", { method: "POST", headers, body: JSON.stringify(body) });
+    if (!r.ok) throw Object.assign(new Error(), { status: r.status });
+    return r.json();
+  }
+  let timer = 0, ostatnio = 0;
+  async function pobierz() {
+    clearTimeout(timer);
+    timer = setTimeout(pobierz, ODSWIEZ_MS);
+    if (document.hidden || graOtwarta()) return;
+    ostatnio = Date.now();
+    try {
+      const s = sesja(), proba = AKT && AKT.j.sezon.proba;
+      // Token idzie tylko przed startem sezonu: miesiąc próbny widzi jedynie swoje konto.
+      let j = await pytaj(proba && s ? { token: s.token } : {});
+      if (!j.start && s && !proba) j = await pytaj({ token: s.token });
+      if (j.start) przyjmij(j, false); else schowaj();
+    } catch (e) {
+      if (e.status && e.status < 500 && e.status !== 429) schowaj(); // serwer bez mapy albo strona testowa bez hasła
+      // brak sieci: zostaje ostatni widok, punkty liczą się dalej
+    }
+  }
+  function schowaj() { SEKCJA.hidden = true; ST = AKT = null; zamknijKarte(); try { localStorage.removeItem("szczyt.byl"); } catch (e) {} }
+  window.tmSzczytStan = (j) => przyjmij(j, true);
+  // Wyjście na belkę zużywa skok od razu, także gdy gracz zamknie okno przed końcem.
+  window.tmSzczytBilet = (n) => {
+    const me = ja(), g = me && AKT && AKT.j.gracze.find((x) => x.uid === me);
+    if (g) { g.dzis = Math.max(g.dzis, n); if (swoje) swoje.dzis = Math.max(swoje.dzis, n); }
+  };
+  window.tmPoGrze = () => { rysuj(); if (Date.now() - ostatnio > 10000 || !ST) pobierz(); };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - ostatnio > ODSWIEZ_MS) pobierz(); });
+
+  // --- zegar: rosnące punkty, śnieg, chorągiewka ---
+  setInterval(() => {
+    if (!ST || ST.zamkniety || document.hidden || graOtwarta()) return;
+    if (wyb && $("szZar")) $("szZar").textContent = cal(zarS(sk(wyb)));
+    if (kolej().map((g) => g.uid).join() !== kolejnosc) tabela();
+    $("szTz").querySelectorAll("li[data-u]").forEach((l) => {
+      const p = pktG(gracz(l.dataset.u)), s = l.querySelector(".pk span"), n = cal(p);
+      if (s.textContent !== n) { s.textContent = n; s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); }
+      l.querySelector(".pas3").style.width = `calc(${(p % 1) * 100}% - ${(p % 1) * 16}px)`;
+    });
+  }, 200);
+  setInterval(() => { if (ST && !document.hidden && !graOtwarta()) napisy(); }, 60000);
+  // W południe mapa i tabela same przechodzą na liczenie punktów.
+  let czekal = false;
+  setInterval(() => { if (!ST || document.hidden || graOtwarta()) return; const p = przed12(); if (czekal && !p) rysuj(); czekal = p; }, 1000);
+  const spokojnie = matchMedia("(prefers-reduced-motion:reduce)");
+  let klatka = 0;
+  requestAnimationFrame(function k(t) {
+    if (t - klatka > 60 && ruch && !SEKCJA.hidden && !graOtwarta() && !spokojnie.matches) { klatka = t; ruch(t / 1000); if (wyb && $("szRek")) rekaw($("szRek"), sk(wyb), t / 1000); }
+    requestAnimationFrame(k);
+  });
+  let bylo = "";
+  addEventListener("resize", () => { const q = devicePixelRatio + " " + $("szTw").clientWidth; if (ST && q !== bylo) { bylo = q; tabela(); } });
+  if (document.fonts) document.fonts.load("16px Silkscreen").then(() => ST && S.forEach((h) => h.wl && M && pikseluj(guzik(h.id).querySelector(".pix"), h.wl)));
+
+  // Kto już widział mapę, dostaje od razu góry w swoim miejscu, a flagi i tabela dochodzą z odczytem (strona nie skacze).
+  if (zapis("szczyt.byl")) { SEKCJA.hidden = false; mapa(); }
+  pobierz();
+})();
+
+</script>
+<script src="telemark/strona.js?v=43b5964"></script>
 </body>
 </html>
