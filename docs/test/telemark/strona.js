@@ -146,8 +146,48 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
     if (document.fullscreenElement === okno) document.exitFullscreen().catch(() => {});
     frame.src = "about:blank";
     document.body.classList.remove("tm-on");
-    if (last && last.focus) last.focus();
+    if (last && last.focus) last.focus({ preventScroll: true });
     load(true);
+    dosylaj();
+    if (typeof window.tmPoGrze === "function") window.tmPoGrze(); // mapa „Szczytowanie miesiąca” (strona-glowna/szczyt.js)
+  }
+  // Skok z mapy (strona-glowna/szczyt.js); gra w oknie sama wraca na mapę przez tmZamknij (src/d2jsp/map-jump.tsx).
+  window.tmSkacz = (hill) => open("?mapa=" + encodeURIComponent(hill));
+  window.tmZamknij = close;
+
+  // --- skoki, które nie doszły przed zamknięciem okna -----------------------------------------------------------
+  // Ta sama kolejka co w grze (src/d2jsp/api.ts: PENDING_KEY); gdy okno jest otwarte, dosyła je sama gra.
+  const KOLEJKA = (PROD ? "p." : "") + "telemark.doWyslania";
+  let dosylanie = 0;
+  async function dosylaj(proba = 0) {
+    clearTimeout(dosylanie);
+    if (okno && !okno.hidden) return;
+    let q = {};
+    try {
+      q = JSON.parse(store(KOLEJKA) || "{}") || {};
+    } catch (e) {}
+    for (const [gid, p] of Object.entries(q)) {
+      const headers = { "Content-Type": "application/json" };
+      if (!PROD && haslo()) headers["X-Lotnik-Haslo"] = haslo();
+      const trasa = p.trasa === "/tm/mapa-end" ? p.trasa : "/tm/end";
+      let r = null,
+        j = null;
+      try {
+        r = await fetch(API + trasa, { method: "POST", headers, body: JSON.stringify({ bilet: p.bilet, inputs: p.inputs, wynik: p.wynik, dev: p.dev }) });
+        j = await r.json();
+      } catch (e) {}
+      const koniec = r && (r.ok || (r.status >= 400 && r.status < 500 && r.status !== 403 && r.status !== 429));
+      if (!koniec && Date.now() <= p.until) continue;
+      try {
+        // Kolejka czytana jeszcze raz: gra mogła w tym czasie dopisać nowy skok.
+        const teraz = JSON.parse(store(KOLEJKA) || "{}") || {};
+        delete teraz[gid];
+        localStorage.setItem(KOLEJKA, JSON.stringify(teraz));
+      } catch (e) {}
+      delete q[gid];
+      if (r && r.ok && j && j.stan && typeof window.tmSzczytStan === "function") window.tmSzczytStan(j.stan);
+    }
+    if (Object.keys(q).length) dosylanie = setTimeout(() => dosylaj(proba + 1), Math.min(60, 5 * 2 ** proba) * 1000);
   }
 
   // --- okresy: nazwy i daty (tydzień ISO pn–nd, dzień w czasie polskim) ---------------------------------------
@@ -393,4 +433,5 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
     };
   }
   load(false);
+  dosylaj();
 })();
