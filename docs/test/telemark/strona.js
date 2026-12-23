@@ -42,9 +42,9 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
         '<div class="tm-box"><iframe title="Telemark" allow="fullscreen; gamepad"></iframe>' +
         '<button type="button" class="tm-x" aria-label="Zamknij Telemark">✕</button></div>';
       frame = okno.querySelector("iframe");
-      okno.querySelector(".tm-x").addEventListener("click", close);
+      okno.querySelector(".tm-x").addEventListener("click", pytajIZamknij);
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && okno && !okno.hidden && document.activeElement !== frame) close();
+        if (e.key === "Escape" && okno && !okno.hidden && document.activeElement !== frame) pytajIZamknij();
       });
       document.body.appendChild(okno);
     }
@@ -58,6 +58,17 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
       okno.requestFullscreen().catch(() => {});
     }
     frame.focus();
+  }
+  // „X” w trakcie skoku, który się liczy: gra wstrzymuje skok i sama pyta (src/d2jsp/leave-question.tsx).
+  function pytajIZamknij() {
+    try {
+      const pytanie = frame.contentWindow.tmCzyWyjsc;
+      if (typeof pytanie === "function") {
+        frame.focus();
+        if (pytanie()) return;
+      }
+    } catch (e) {}
+    close();
   }
   function close() {
     if (!okno || okno.hidden) return;
