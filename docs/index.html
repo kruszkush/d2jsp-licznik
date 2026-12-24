@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Telemark · d2jsp 16.3</title>
+<title>Telemark · d2jsp 16.4</title>
 <style>
 /* CSS strony licznika postów (d2jsp-licznik docs/index.html, wersja 15.8), skopiowany raz 16.12.2026 */
 /* Strona zawsze ciemna, niezależnie od ustawień przeglądarki (Mateusz 23.12.2026) */
@@ -323,7 +323,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 @keyframes sz-tlo{0%,60%{background:var(--goldbg)}}
 #szczyt .gram{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch;margin-bottom:16px}
 #szczyt .ram{position:relative;border-radius:14px;overflow:hidden;background:#0a0c28}
-#szczyt .map{position:relative;aspect-ratio:464/336;width:100%}
+#szczyt .map{position:relative;aspect-ratio:464/414;width:100%}
 #szczyt .map canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
 #szczyt .tyt{position:absolute;left:18px;top:12px;pointer-events:none;color:#fff;z-index:3;text-shadow:2px 2px 0 #000}
 #szczyt .tyt b{display:block;font-size:24px;line-height:1.15;color:#f5e050;font-weight:400}
@@ -333,7 +333,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 #szczyt .sk .kol{position:absolute;left:74%;bottom:56%;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.5);transition:transform .15s}
 @keyframes sz-lad{to{--p:100%}}
 #szczyt .sk .kol .rav{position:absolute;inset:3px;width:46px;height:46px;margin:0;background-color:#e9e7e2;color:#333;font-size:18px}
-#szczyt .lad-ob .kol{background:conic-gradient(var(--k) var(--p),color-mix(in srgb,var(--k) 30%,#05071c) 0);animation:sz-lad 36s linear infinite;animation-delay:var(--od)}
+#szczyt .lad-ob .kol{background:conic-gradient(var(--k) var(--p),color-mix(in srgb,var(--k) 30%,#05071c) 0);animation:sz-lad var(--pt,18s) linear infinite;animation-delay:var(--od)}
 #szczyt .sk .pix{display:none}
 #szczyt .flagi .flaga{position:absolute;left:86%;top:var(--fy);width:0;height:0}
 #szczyt .flagi .flaga::before{content:"";position:absolute;left:-1px;bottom:-2px;width:3px;height:24px;background:#d9dbe8;box-shadow:1px 0 0 #6d7190}
@@ -349,10 +349,10 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 #szczyt .sk.moja .naz em{color:#1b1840}
 #szczyt .sk.wyb .naz{background:#fff!important;color:#14163a}
 #szczyt .sk.wyb .naz em{color:#14163a}
-#szczyt .sk.wyb .flaga .kol{animation:sz-lad 36s linear infinite,sz-bicie 1s ease-in-out infinite;animation-delay:var(--od),0s}
+#szczyt .sk.wyb .flaga .kol{animation:sz-lad var(--pt,18s) linear infinite,sz-bicie 1s ease-in-out infinite;animation-delay:var(--od),0s}
 @keyframes sz-bicie{50%{transform:scale(1.22)}}
-#szczyt .sk .plus1{position:absolute;left:74%;bottom:calc(56% + 44px);margin-left:-13px;width:26px;text-align:center;font-size:17px;color:#ffe34d;text-shadow:0 0 3px #000,1px 2px 0 #000;opacity:0;animation:sz-wzlot 36s linear infinite;animation-delay:var(--od);pointer-events:none}
-@keyframes sz-wzlot{0%{opacity:0;transform:translateY(12px)}.6%{opacity:1}4%{opacity:1}6%,100%{opacity:0;transform:translateY(-26px)}}
+#szczyt .sk .plus1{position:absolute;left:74%;bottom:calc(56% + 44px);margin-left:-13px;width:26px;text-align:center;font-size:17px;color:#ffe34d;text-shadow:0 0 3px #000,1px 2px 0 #000;opacity:0;animation:sz-wzlot var(--pt,18s) linear infinite;animation-delay:var(--od);pointer-events:none}
+@keyframes sz-wzlot{0%{opacity:0;transform:translateY(12px)}1.2%{opacity:1}8%{opacity:1}12%,100%{opacity:0;transform:translateY(-26px)}}
 #szczyt .sk .naz{z-index:2;position:absolute;left:50%;top:100%;margin-top:1px;transform:translateX(-50%);font-size:12.5px;font-weight:600;line-height:1.25;white-space:nowrap;padding:0 5px;border-radius:5px;background:rgba(8,10,30,.62)}
 #szczyt .sk .naz small{font-size:10.5px;opacity:.75;font-weight:500;margin-left:3px}
 #szczyt .sk:hover .kol{transform:scale(1.12)}
@@ -412,7 +412,6 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 #szczyt .dz30 b{position:absolute;border-radius:50%;background:var(--gold)}
 #szczyt .nagr{display:flex;align-items:center;gap:6px;margin:0 0 7px;font-size:12.5px;color:var(--mute)}
 #szczyt .nagr .cup{font-size:20px;flex:none}
-#szczyt .od12{margin:0 0 9px;padding:7px 10px;border:1px solid var(--goldline);border-radius:8px;background:var(--goldbg);font-size:13px;line-height:1.4}#szczyt .od12 b{color:var(--gold2)}
 #szczyt .nagr b{color:var(--ink);font-weight:600}
 #szczyt .tz .pk span.hop{animation:sz-hop .7s ease-out}
 @keyframes sz-hop{0%{color:#2fae5f;transform:translateY(-3px)}}
@@ -447,7 +446,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
  #szczyt .kr{display:inline}
 }
 @media (max-width:700px){
- #szczyt .map{aspect-ratio:185/366}
+ #szczyt .map{aspect-ratio:185/594}
  #szczyt .tyt{position:static;padding:10px 14px}
  #szczyt .tyt b{font-size:20px}
  #szczyt .flagi .kol{left:-18px;bottom:11px;width:36px;height:36px}
@@ -456,10 +455,9 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
  #szczyt .flagi .flaga::before{height:13px}
  #szczyt .flagi .plus1{bottom:calc(100% - var(--fy) + 46px)}
  #szczyt .sk .naz{font-size:11px;padding:0 4px}
- #szczyt .sk .naz small{display:none}
- #szczyt .sk .naz em{margin-left:4px}
+ #szczyt .sk .naz small{font-size:10px}
+ #szczyt .sk .naz em{margin:0;display:block}
  #szczyt .snop{background:radial-gradient(circle 90px at var(--x) var(--y),transparent 55%,rgba(3,5,22,.62))}
- #szczyt .kar .nast{max-height:118px}
 }
 /* --- poza makietą: miejsce sekcji na stronie, zasady pod mapą, skocznia niczyja, długa tabela --- */
 #szczyt{margin-bottom:16px}
@@ -477,16 +475,14 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 #szczyt .zywo .pusto{margin:0;padding:0 14px;align-self:center}
 #szczyt .sk.nicz .naz em{display:none}
 #szczyt .kar .pix2.nicz{border-style:dashed;border-color:#4a5682}
-#szczyt .zas{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px;font-size:13px;line-height:1.4;color:var(--mute)}
-#szczyt .zas b{color:var(--ink);font-weight:600}
 #szczyt .kar .playbtn{letter-spacing:0}
 #szczyt .kar .playbtn:active{transform:none}
-@media (max-width:900px){#szczyt .zas{grid-template-columns:1fr 1fr;gap:8px 16px}#szczyt .zywo{overflow-x:auto}}
+@media (max-width:900px){#szczyt .zywo,#szczyt .dop .w{overflow-x:auto}}
 @media (max-width:640px){#szczyt{margin-bottom:12px}#szczyt .zyb .l{width:auto}#szczyt .kar .playbtn{width:calc(100% + 32px);padding:4px 6px;font-size:20px}}
 @media (prefers-reduced-motion:reduce){#szczyt .sk .kol,#szczyt .plus1,#szczyt .zywo .l i{animation:none!important}}
 
 /* ciekawostki, poprzednie miesiące, lista skoczni na telefonie (makieta) i oglądanie skoków zamkniętego miesiąca */
-#szczyt .cie{display:flex;align-items:center;border-top:1px solid var(--line);min-height:32px}#szczyt .cie[hidden]{display:none}#szczyt .cie .l{color:var(--mute)}
+#szczyt .cie{display:flex;border-top:1px solid var(--line);min-height:32px}#szczyt .cie .l{color:var(--mute)}
 #szczyt .cie button{border:0;background:none;border-left:1px solid var(--line);border-radius:0;padding:5px 14px;font-size:13.5px;text-align:left;animation:sz-wjc .5s}#szczyt .cie button:hover{color:var(--acc)}
 @keyframes sz-wjc{from{opacity:0;transform:translateY(6px)}}
 #szczyt .mies{display:flex;justify-content:space-between;align-items:center}#szczyt .mies button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;width:26px;height:22px;padding:0;margin-left:4px;font-size:15px;line-height:1;cursor:pointer}#szczyt .mies button:disabled{opacity:.3;cursor:default}
@@ -499,8 +495,108 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
  #szczyt .lista .rav{border:2px solid var(--k);width:24px;height:24px}#szczyt .lista small{color:var(--mute);margin-left:3px}#szczyt .lista li button{padding:5px 9px;font-size:13px}#szczyt .lista .kto{font-size:13px}#szczyt .lista .rav{margin-right:4px}
  #szczyt .lista .kto{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
-@media (max-width:640px){#szczyt .cie{display:block}#szczyt .cie .l{padding-top:6px}#szczyt .cie button{border:0;padding:3px 14px 7px;min-height:46px}}
 @media (prefers-reduced-motion:reduce){#szczyt .cie button{animation:none}}
+
+/* --- nowe zasady (24.12.2026): monety, światła, zegary, dwie linie na karcie; styl z proto/szczyt-nowe-zasady/szablon.html --- */
+/* --pt: czas zarobienia jednego punktu (przy 200 na godzinę 18 s), --od: ile z niego już minęło */
+#szczyt .kup{width:auto;height:26px;flex:none;display:inline-block}
+#szczyt .zeg{width:26px;height:26px;flex:none}
+#szczyt .sk .naz{text-align:center;padding:1px 6px 2px}
+#szczyt .sk .naz>span{display:block}
+#szczyt .sk .czas{display:block;width:max-content;margin:1px auto 0;font-style:normal;font-size:11px;line-height:14px;font-weight:500;color:#a6adce;font-variant-numeric:tabular-nums}
+#szczyt .sk .czas b{font-weight:600}
+#szczyt .sk .czas small{font-size:inherit!important;opacity:1;margin:0;font-weight:inherit}
+#szczyt .sk.moja .czas.z3,#szczyt .sk.wyb .czas.z3{color:#3c4068}
+#szczyt .sk .czas:not(.z3){position:relative;border-radius:3px;background:#05060f;padding:1px 7px 2px;margin:2px auto 3px}
+#szczyt .sk .czas:not(.z3) small{display:block;line-height:11px;font-size:10px!important}
+#szczyt .sk .czas:not(.z3) b{display:block;line-height:14px;font-size:13px}
+#szczyt .sk .czas.z2{color:#cfd8ff;box-shadow:0 0 0 1px #5f6ea6}
+#szczyt .sk .czas.z1{color:#ffb545;box-shadow:0 0 0 1px #c07c22}
+#szczyt .sk .czas.z0{padding-bottom:5px;color:#ffe34d;box-shadow:0 0 0 1px #ffd84d,0 0 12px rgba(255,210,70,.75)}
+#szczyt .sk .czas.z0 b{font:400 16px/15px "Telemark Polish","Silkscreen",monospace}
+#szczyt .sk .czas.z0::after{content:"";position:absolute;left:3px;bottom:2px;height:2px;width:calc(var(--w)*.96);background:#ffd84d}
+#szczyt .sk:not(.swieci):not(.wyb):not(:hover) .kol{filter:brightness(.68) saturate(.8)}
+#szczyt .sk.swieci{z-index:3}
+#szczyt .tz .bz{grid-column:3/-1;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;color:var(--mute)}
+#szczyt .bz span{display:flex;align-items:center;gap:4px;color:#ffd84d;font-weight:600}
+#szczyt .bz .gd{color:#c9c6bb;font-weight:600}
+#szczyt .biegnie{color:#5fe08a!important;font-variant-numeric:tabular-nums}
+#szczyt .bz .biegnie{font-size:13.5px;font-weight:700}
+#szczyt .bz .ra{color:#fff;font-weight:700}
+#szczyt .bz .kup{height:13px}
+#szczyt .cie{align-items:stretch}
+#szczyt .pol{display:flex;align-items:center;flex:1 1 0;min-width:0}
+#szczyt .pol #szCie{min-width:0;overflow:hidden}
+#szczyt .pol #szCie button{white-space:nowrap}
+#szczyt .cek{flex:0 0 562px;border-left:2px dashed var(--line)}
+#szczyt .cek .l{width:auto}
+#szczyt .dop .l{color:#ffd84d;gap:6px}
+#szczyt .dop .kup{height:13px}
+#szczyt .dop .w{display:flex;flex:1;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 88%,transparent)}
+#szczyt .dop .w button{flex:none;white-space:nowrap;animation:none}
+#szczyt .dop .w button.nowy{animation:sz-wjazd .6s ease-out,sz-tlo 5s}
+#szczyt .dop small{color:var(--mute);margin-right:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+#szczyt .dop small.jest{margin:0 0 0 8px}
+#szczyt .dop em{font-style:normal;font-weight:700;color:#ffd84d}
+#szczyt .dop .rav{width:18px;height:18px;margin:0 5px 0 0;vertical-align:-4px}
+#szczyt .dwie u{display:block;text-decoration:none;font-size:12.5px;color:#d8c98e}
+#szczyt .dwie .kd{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;margin-top:2px}
+#szczyt .dwie .kd span{color:#fff;white-space:nowrap}
+#szczyt .dwie .kd .rav{width:16px;height:16px;margin:0 4px 0 0;vertical-align:-3px;font-size:9px}
+#szczyt .wpad{position:absolute;left:-4px;bottom:3px;width:34px;height:26px;pointer-events:none;z-index:4}
+#szczyt .wpad i{position:absolute;left:11px;bottom:12px;width:12px;height:4px;background:linear-gradient(#fff0a0 0 2px,#a8700c 2px);animation:sz-wpad .55s cubic-bezier(.5,0,.9,.6) both}
+#szczyt .wpad i:nth-child(2){left:3px;animation-delay:.14s}
+#szczyt .wpad i:nth-child(3){left:18px;animation-delay:.28s}
+@keyframes sz-wpad{0%{transform:translateY(-70px);opacity:0}15%{opacity:1}92%{opacity:1}100%{transform:none;opacity:0}}
+#szczyt .wpad b{position:absolute;left:-2px;bottom:30px;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700;color:#ffe34d;background:rgba(8,10,30,.85);border-radius:5px;padding:1px 6px 1px 2px;white-space:nowrap;animation:sz-wpadb 3s .45s both}
+#szczyt .wpad .rav{width:20px;height:20px;margin:0}
+@keyframes sz-wpadb{0%{opacity:0;transform:translateY(8px)}10%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+#szczyt .bon.rosnie{animation:sz-rosnie .7s ease-out}
+@keyframes sz-rosnie{30%{transform:scale(1.45);color:#fff}}
+#szczyt .sk .bon{transform-origin:20% 100%}
+#szczyt .tz li .n{white-space:normal}
+#szczyt .sk .bon{position:absolute;left:-4px;bottom:3px;display:flex;align-items:flex-end;gap:4px;font-size:13px;font-weight:700;line-height:1.1;color:#ffd84d;text-shadow:0 0 3px #000,1px 1px 0 #000,-1px 0 0 #000;font-variant-numeric:tabular-nums;white-space:nowrap;z-index:2}
+#szczyt .sk:not(.swieci) .kol,#szczyt .sk.wyb:not(.swieci) .flaga .kol{background:color-mix(in srgb,var(--k) 55%,#05071c);animation:none}
+#szczyt .sk:not(.swieci) .plus1,#szczyt .sk:not(.swieci) .plus01{display:none}
+#szczyt .sk .plus1{color:#7dff9f;font-size:22px;width:34px;margin-left:-17px;z-index:5}
+#szczyt .sk .plus01{position:absolute;left:74%;bottom:calc(56% + 40px);margin-left:-26px;width:52px;text-align:center;font-size:17px;line-height:1;color:#7dff9f;text-shadow:0 0 3px #000,1px 1px 0 #000,-1px 0 0 #000;opacity:0;pointer-events:none;z-index:4;animation:sz-kap calc(var(--pt,18s)/10) linear infinite;animation-delay:calc(var(--od) - var(--pt,18s)/20)}
+@keyframes sz-kap{0%{opacity:0;transform:translateY(8px) scale(.6)}6%{opacity:1;transform:translateY(0) scale(1.25)}12%{transform:translateY(-3px) scale(1)}50%{opacity:1}72%,100%{opacity:0;transform:translateY(-24px)}}
+@media (prefers-reduced-motion:reduce){#szczyt .plus01{display:none}}
+#szczyt .sk.zmiana .kol{animation:sz-zmiana 1.5s ease-out!important}
+#szczyt .dwie{margin:0 -16px;border-top:2px solid #2a3a6c;background:#0c1430}
+#szczyt .dwie>div{display:flex;align-items:center;gap:12px;padding:8px 16px;color:#a0a8c0}
+#szczyt .dwie>div+div{border-top:1px solid #22305e}
+#szczyt .dwie .kup,#szczyt .dwie .zeg{width:51px;height:39px}
+#szczyt .dwie b{display:block;font-size:15px;line-height:1.35;font-weight:600;color:#fff}
+#szczyt .dwie .mon{color:#ffd84d}
+#szczyt .dwie .mon .px{font-size:22px;line-height:26px}
+#szczyt .dwie .on b{color:#ffe9a0}
+#szczyt .zywo em{font-style:normal;font-weight:600;margin-left:8px;color:#ffd84d}
+#szczyt .zywo .kup{height:13px;margin-right:4px;vertical-align:-1px}
+#szczyt .tz .pk small{color:#5fc983}
+#szczyt .tz .pk small.zero{color:var(--mute)!important}
+#szczyt .zas{list-style:none;margin:0;padding:12px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;background:#0c1430;color:#c8cce0;font-size:13.5px;line-height:1.4}
+#szczyt .zas li{display:flex;gap:10px;align-items:center}
+#szczyt .zas b{color:#fff}
+#szczyt .zas .kup,#szczyt .zas .lam{width:39px;height:30px;flex:none}
+#szczyt .zas .obr{width:39px;height:30px;flex:none;image-rendering:pixelated}
+#szczyt .bz .kup,#szczyt .zywo .kup,#szczyt .dop .kup{width:auto}
+#szczyt .pol[hidden]{display:none}
+/* poza makietą: skocznia niczyja, zamknięty miesiąc, ostatni dzień */
+#szczyt .sk .czas.z4{color:#7f86ab}
+#szczyt .sk.moja .czas.z4,#szczyt .sk.wyb .czas.z4{color:#3c4068}
+#szczyt .kon .sk .kol{filter:none!important}
+#szczyt .dop .pusto{margin:0;padding:0 14px;align-self:center;white-space:nowrap}
+@media (max-width:700px){
+ #szczyt .sk .plus01{font-size:14px;bottom:calc(56% + 30px)}
+ #szczyt .sk .czas.z0 b{font-size:15px}
+ #szczyt .sk .czas.z3{font-size:10.5px}
+ #szczyt .kar .nast{max-height:62px}#szczyt .kar .wl{margin:9px 0}
+ #szczyt .sk .bon{font-size:12px;left:-6px;bottom:1px;gap:2px}#szczyt .sk .bon .kup{height:20px}
+ #szczyt .cie{flex-direction:column}#szczyt .dop{min-height:34px}#szczyt .cek{flex:none;border-left:0;border-top:2px dashed var(--line)}#szczyt .cek .l{width:118px}#szczyt .pol #szCie button{white-space:normal}
+ #szczyt .zas{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){#szczyt .plus01,#szczyt .wpad{display:none}}
 
 </style>
 </head>
@@ -559,7 +655,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="szczyt-znak" viewBox="0 0 64 64"><path d="M4 56 27 20l9 13 5-6 19 29z" fill="#2f9e6e"/><path d="m27 20 9 13-5 4-4-4-5 5-3-5z" fill="#eafff5"/><path d="M27 21V3" stroke="#1d5f43" stroke-width="3"/><path d="M28 3h17l-5 5.500 5 5.500H28z" fill="#f5c542"/></symbol></svg>
 <div class="wrap">
 <header class="top">
-<h1>Telemark — d2jsp Polska <span class="ver">16.3</span></h1>
+<h1>Telemark — d2jsp Polska <span class="ver">16.4</span></h1>
 <p class="sub">Skoki narciarskie forum</p>
 </header>
 <section id="cta" class="sd" aria-label="Skocznie dnia"></section>
@@ -585,13 +681,13 @@ const MAPA = (() => {
   const POZ_SZER = {
     "own-35": [0.535, 0.05], "own-34": [0.335, 0.13], "own-33": [0.74, 0.12], "own-32": [0.125, 0.2], "own-31": [0.915, 0.215],
     "own-30": [0.555, 0.255], "own-29": [0.245, 0.325], "own-28": [0.745, 0.33],
-    "own-27": [0.07, 0.45], "own-26": [0.41, 0.42], "own-25": [0.9, 0.475], "own-24": [0.585, 0.485], "own-23": [0.245, 0.545],
-    "own-22": [0.745, 0.6], "own-21": [0.425, 0.62], "own-20": [0.115, 0.675],
-    "own-19": [0.9, 0.735], "own-3": [0.585, 0.74], "own-18": [0.305, 0.775], "own-17": [0.77, 0.84], "own-16": [0.43, 0.845],
-    "own-15": [0.185, 0.87], "own-14": [0.645, 0.88],
+    "own-27": [0.082, 0.45], "own-26": [0.41, 0.408], "own-25": [0.9, 0.475], "own-24": [0.585, 0.473], "own-23": [0.245, 0.545],
+    "own-22": [0.745, 0.6], "own-21": [0.422, 0.622], "own-20": [0.11, 0.678],
+    "own-19": [0.9, 0.735], "own-3": [0.573, 0.678], "own-18": [0.287, 0.768], "own-17": [0.768, 0.832], "own-16": [0.44, 0.868],
+    "own-15": [0.152, 0.883], "own-14": [0.63, 0.8835],
   };
-  // telefon: [lewo–prawo, wysokość na obrazku w pikselach mapy]; równe rzędy co 40, kolumny przesunięte o pół rzędu, żeby flagi i nazwy na siebie nie wchodziły
-  const kolumna = (u, y, ids) => ids.map((n, i) => ["own-" + n, [u, y + i * 40]]);
+  // telefon: [lewo–prawo, wysokość na obrazku w pikselach mapy]; pod skocznią są trzy linie opisu, więc rzędy są coraz niższe ku dołowi (małe skocznie), a środkowa kolumna przesunięta, żeby flagi i nazwy na siebie nie wchodziły
+  const kolumna = (u, y, ids) => ids.map((n, i) => ["own-" + n, [u, y + i * 74 - i * (i - 1) * 0.9]]);
   const EKR_PION = Object.fromEntries([...kolumna(0.17, 72, [34, 32, 29, 27, 23, 20, 18, 15]), ...kolumna(0.5, 52, [35, 30, 26, 24, 21, 3, 16, 14]), ...kolumna(0.825, 72, [33, 31, 28, 25, 22, 19, 17])]);
   const PAL = {
     noc: { ramp: [[22, 27, 58], [30, 36, 74], [38, 46, 90], [47, 56, 106], [58, 68, 122], [74, 86, 142], [98, 112, 168]], niebo: [[4, 6, 24], [22, 28, 70]],
@@ -625,8 +721,10 @@ const MAPA = (() => {
       if (X <= G.prog) { put(x0 + i, r - 2, c(G.sciana[2])); put(x0 + i, r - 1, c(G.sciana[1])); put(x0 + i, r, snieg); put(x0 + i, r + 1, c(G.sciana[2])); put(x0 + i, r + 2, c(G.sciana[1])); put(x0 + i, r + 3, c(G.sciana[0])); }
       else { put(x0 + i, r - 1, c(G.banda[1])); for (let q = 0; q < g; q++) put(x0 + i, r + q, q < g - 1 ? snieg : cien); put(x0 + i, r + g, c(G.banda[1])); put(x0 + i, r + g + 1, c(G.banda[0])); }
     }
-    if (noc) for (const t of [0.42, 0.62, 0.8, 0.97]) { const r = wiersz(G.x0 + t * (G.koniec - G.x0)), q = x0 + Math.round(t * w); put(q, r - 3, [90, 94, 110]); put(q, r - 4, [252, 248, 224]); }
-    return { x0, y0: y0 - 3, w, h: H0 + 3, stok: wiersz(G.x0 + 0.86 * (G.koniec - G.x0)) };
+    // reflektory: tu tylko zgaszone maszty, zapala je swiatla()
+    const lampy = [0.06, 0.36, 0.66, 0.97].map((t) => [x0 + Math.round(t * w), wiersz(G.x0 + t * (G.koniec - G.x0))]);
+    for (const [q, r] of lampy) { for (let k = 2; k < 7; k++) put(q, r - k, [74, 78, 98]); for (let k = -1; k <= 1; k++) put(q + k, r - 7, [58, 62, 84]); }
+    return { lampy, x0, y0: y0 - 3, w, h: H0 + 3, stok: wiersz(G.x0 + 0.86 * (G.koniec - G.x0)) };
   }
   // zimowe drobiazgi: b biały, s cień, k czarny, m marchewka, c czerwony, d drewno, z okno, g gwiazda
   const FARBY = { b: [246, 248, 255], s: [186, 194, 222], k: [24, 22, 30], m: [255, 140, 40], c: [214, 40, 48], d: [122, 76, 40], e: [92, 56, 30], z: [255, 214, 96], g: [255, 226, 90] };
@@ -636,8 +734,8 @@ const MAPA = (() => {
   const obraz = (put, x, y, w) => w.forEach((l, r) => [...l].forEach((z, i) => FARBY[z] && put(x - (l.length >> 1) + i, y - w.length + 1 + r, FARBY[z])));
   // su, sv: ile razy układ jest węższy i wyższy od szerokiego (żeby góry, plamy i odstępy miały tę samą wielkość w pikselach)
   const UKLADY = {
-    szeroki: { W: 464, H: 336, Y0: 96, Y1: 338, su: 1, sv: 1, szczyty: [[0.487, 0.235, 64], [0.17, 0.2, 34], [0.86, 0.22, 40]], POZ: POZ_SZER, OZDOBY: [{ u: 0.345, v: 0.955, t: "balwan" }, { u: 0.915, v: 0.925, t: "chatka" }, { u: 0.862, v: 0.965, t: "choinka" }, { u: 0.655, v: 0.36, t: "balwan" }] },
-    pionowy: { W: 185, H: 366, Y0: 68, Y1: 368, su: 185 / 464, sv: 300 / 242, szczyty: [[0.47, 0.42, 46], [0.08, 0.36, 22], [0.94, 0.36, 24]], EKR: EKR_PION, OZDOBY: [{ u: 0.36, v: 0.965, t: "balwan" }, { u: 0.88, v: 0.965, t: "chatka" }, { u: 0.73, v: 0.968, t: "choinka" }] },
+    szeroki: { W: 464, H: 414, Y0: 96, Y1: 416, su: 1, sv: 1.29, szczyty: [[0.487, 0.235, 64], [0.17, 0.2, 34], [0.86, 0.22, 40]], POZ: POZ_SZER, OZDOBY: [{ u: 0.345, v: 0.955, t: "balwan" }, { u: 0.915, v: 0.925, t: "chatka" }, { u: 0.862, v: 0.965, t: "choinka" }, { u: 0.655, v: 0.36, t: "balwan" }] },
+    pionowy: { W: 185, H: 594, Y0: 68, Y1: 596, su: 185 / 464, sv: 520 / 242, szczyty: [[0.47, 0.42, 46], [0.08, 0.36, 22], [0.94, 0.36, 24]], EKR: EKR_PION, OZDOBY: [{ u: 0.36, v: 0.965, t: "balwan" }, { u: 0.88, v: 0.965, t: "chatka" }, { u: 0.73, v: 0.968, t: "choinka" }] },
   };
   function swierk(put, x, y, n, P) { for (let r = 0; r < n; r++) { const s = Math.floor((r % 3 + r / 2.2) / 1.5); for (let q = -s; q <= s; q++) put(x + q, y - n + r, P.drzewo[q < 0 ? 1 : 0]); } put(x, y, P.slup); }
 
@@ -646,9 +744,9 @@ const MAPA = (() => {
     if (U.EKR) POZ = Object.fromEntries(Object.entries(U.EKR).map(([id, [u, y]]) => { let v = 0; while (v < 1 && ekrY(u, v) < y) v += 0.002; return [id, [u, v]]; }));
     const P = PAL[tryb], noc = tryb === "noc";
     canvas.width = warstwa.width = W; canvas.height = warstwa.height = H;
-    const g = canvas.getContext("2d"), img = g.createImageData(W, H), A = img.data, czyje = new Int8Array(W * H).fill(-1);
-    let akt = -1;
-    const put = (x, y, c) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; A[i] = c[0]; A[i + 1] = c[1]; A[i + 2] = c[2]; A[i + 3] = 255; if (akt >= -1) czyje[y * W + x] = akt; };
+    const g = canvas.getContext("2d"), img = g.createImageData(W, H), A = img.data, czyje = new Int8Array(W * H).fill(-1), bryla = new Int8Array(W * H).fill(-1), lampy = [];
+    let akt = -1, bud = -1;
+    const put = (x, y, c) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; A[i] = c[0]; A[i + 1] = c[1]; A[i + 2] = c[2]; A[i + 3] = 255; bryla[y * W + x] = bud; if (akt >= -1) czyje[y * W + x] = akt; };
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const t = Math.floor(Math.min(1, y / 110) * 9) / 9; put(x, y, P.niebo[0].map((c, k) => c + (P.niebo[1][k] - c) * t)); }
     if (noc) { for (let k = 0; k < 120; k++) put(Math.floor(hash(k, 1) * W), Math.floor(hash(k, 2) * 90), [150 + 90 * hash(k, 3), 160 + 80 * hash(k, 3), 230]);
       for (let y = -8; y <= 8; y++) for (let x = -8; x <= 8; x++) if (x * x + y * y < 66) put(W - (W < 300 ? 20 : 44) + x, 26 + y, x > 3 || (x * 7 + y * 5) % 13 === 0 ? [196, 192, 172] : [236, 232, 208]); }
@@ -669,7 +767,7 @@ const MAPA = (() => {
       }
       akt = -1; // skocznie i drzewa zostają w swoich kolorach
       while (nr < rz.length && rz[nr].v <= v) { const o = rz[nr++], m = o.d || o.q || o.o, x = Math.round(m.u * W), y = Math.round(ekrY(m.u, m.v));
-        if (o.d) swierk(put, x, y, m.n, P); else if (o.o) { if (m.t === "balwan") obraz(put, x, y, BALWAN); else if (m.t === "chatka") { obraz(put, x, y, CHATKA); gdzie.dym = [x + 5, y - 14]; } else { swierk(put, x, y, 24, P); obraz(put, x, y - 23, CHOINKA); gdzie.choinka = [x, y]; } } else { const b = skocznia(put, x, y, szer(m.k), WYG[m.id], noc, (X) => { let q = H; for (let k = 0; k <= 20; k++) q = Math.min(q, ekrY(X / W, m.v * k / 20)); return Math.round(q) + 2; }); poz[m.id] = { x: x / W * 100, gora: b.y0 / H * 100, dol: (y + 6) / H * 100, w: b.w / W * 100, stok: (b.stok + 1) / H * 100 }; } }
+        if (o.d) swierk(put, x, y, m.n, P); else if (o.o) { if (m.t === "balwan") obraz(put, x, y, BALWAN); else if (m.t === "chatka") { obraz(put, x, y, CHATKA); gdzie.dym = [x + 5, y - 14]; } else { swierk(put, x, y, 24, P); obraz(put, x, y - 23, CHOINKA); gdzie.choinka = [x, y]; } } else { bud = h.indexOf(m); const b = skocznia(put, x, y, szer(m.k), WYG[m.id], noc, (X) => { let q = H; for (let k = 0; k <= 20; k++) q = Math.min(q, ekrY(X / W, m.v * k / 20)); return Math.round(q) + 2; }); lampy[bud] = b.lampy; bud = -1; poz[m.id] = { x: x / W * 100, gora: b.y0 / H * 100, dol: (y + 6) / H * 100, w: b.w / W * 100, stok: (b.stok + 1) / H * 100 }; } }
     }
     g.putImageData(img, 0, 0);
     const wg = warstwa.getContext("2d");
@@ -681,7 +779,19 @@ const MAPA = (() => {
         const i = (y * W + x) * 4; B[i] = c[0]; B[i + 1] = c[1]; B[i + 2] = c[2]; B[i + 3] = gr ? 225 : Math.round((noc ? 84 : 78) * moc); }
       wg.putImageData(o, 0, 0);
     }
-    return { poz, koloruj, gdzie };
+    // Skocznie, które teraz zarabiają: zapalone reflektory i jasny śnieg. Pozostałe są przygaszone.
+    function swiatla(plotno, swieci) {
+      plotno.width = W; plotno.height = H; const sg = plotno.getContext("2d"), o = sg.createImageData(W, H), B = o.data;
+      const p = (x, y, c, a) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; if (B[i + 3] >= a && a < 255) return; B[i] = c[0]; B[i + 1] = c[1]; B[i + 2] = c[2]; B[i + 3] = a; };
+      const on = h.map((q) => swieci(q.id));
+      for (let i = 0; i < bryla.length; i++) if (bryla[i] >= 0 && !on[bryla[i]]) p(i % W, Math.floor(i / W), [8, 11, 40], 150);
+      h.forEach((q, n) => { if (!on[n]) return;
+        for (const [x, y] of lampy[n]) for (let b = -24; b <= 24; b++) for (let a = -24; a <= 24; a++) { const d = Math.hypot(a, b * 1.15), m = d < 5 ? 190 : d < 9 ? 135 : d < 14 ? 88 : d < 19 ? 50 : d < 24 ? 24 : 0; if (!m) continue; const X = x + a, Y = y - 5 + b; if (X >= 0 && X < W && Y >= 0 && Y < H) p(X, Y, [255, 222, 120], bryla[Y * W + X] === n ? Math.round(m * 0.35) : m); }
+        for (const [x, y] of lampy[n]) { for (let k = 2; k < 7; k++) p(x, y - k, [150, 150, 160], 255); for (let k = -1; k <= 1; k++) { p(x + k, y - 7, [255, 255, 240], 255); p(x + k, y - 8, [255, 244, 180], 255); } }
+      });
+      sg.putImageData(o, 0, 0);
+    }
+    return { poz, koloruj, gdzie, swiatla };
   }
   // Ruch na mapie: śnieg w dwóch warstwach, dym z chatki, lampki na choince i co jakiś czas sanie Mikołaja.
   function ruch(canvas, gdzie, ozdoby) {
@@ -701,7 +811,7 @@ const MAPA = (() => {
       g.globalAlpha = 0.85; for (const f of pl) p((f.x + Math.sin(t * 0.7 + f.f) * 5 + t * 3) % W, (f.y + t * f.v) % H, f.d, f.d, "#f4f6fc"); g.globalAlpha = 1;
     };
   }
-  return { rysuj, ruch };
+  return { rysuj, ruch, skocznia };
 })();
 
 </script>
@@ -859,15 +969,80 @@ const MAPA = (() => {
 
 </script>
 <script>
+// Zarabianie skoczni „Szczytowania miesiąca” jako czyste funkcje (bez strony, bazy i zegara): zegar skoczni, biegnące liczniki,
+// stosik monet i rozpiska nagrody. Używa ich szczyt.js; test: scripts/zarobek.test.mjs. Wzór wyglądu: proto/szczyt-nowe-zasady/makieta.js.
+// `odc`: odcinki świecenia skoczni z serwera [{ od, do, naGodzine }] na dziś, jutro i pojutrze, chwile w sekundach.
+// Strona nie zna pór ani wspólnej stawki: wszystko wynika z odcinków.
+const ZAROBEK = (function () {
+  const odmiana = (n, a, b, c) => `${n} ${n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? b : c}`;
+  const teraz = (odc, t) => odc.find((o) => o.od <= t && t < o.do) || null;
+  const nastepny = (odc, t) => odc.find((o) => o.od > t) || null;
+  const tempo = (odc, t) => (teraz(odc, t) || { naGodzine: 0 }).naGodzine;
+  // punkty zarobione między chwilami a i b
+  const przyrost = (odc, a, b) => odc.reduce((s, o) => s + (Math.max(0, Math.min(b, o.do) - Math.max(a, o.od)) * o.naGodzine) / 3600, 0);
+  const zaIle = (sek) => { const q = Math.max(1, Math.ceil(sek / 60)), g = Math.floor(q / 60); return `${g ? g + " h " : ""}${q % 60 || !g ? (q % 60) + " min" : ""}`.trim(); };
+
+  // Zegar pod skocznią: świeci (z0) → sekundy do końca, `w` to procent pozostałego czasu; nie świeci → za ile się zapali
+  // (z1 do godziny, z2 do 4 godzin, z3 dalej); k4: w tym miesiącu już nie zarabia.
+  function zegar(odc, t) {
+    const o = teraz(odc, t), n = nastepny(odc, t), dd = (x) => String(x).padStart(2, "0");
+    if (o) { const s = Math.max(0, Math.ceil(o.do - t)); return { k: "z0", podpis: "zarabia jeszcze", tekst: `${Math.floor(s / 3600)}:${dd(Math.floor(s / 60) % 60)}:${dd(s % 60)}`, w: (s / (o.do - o.od)) * 100 }; }
+    if (!n) return { k: "z4", podpis: "już nie zarabia", tekst: "", w: 0 };
+    const m = (n.od - t) / 60;
+    return { k: m < 60 ? "z1" : m < 240 ? "z2" : "z3", podpis: "start zarobku za", tekst: m >= 240 ? Math.round(m / 60) + " h" : zaIle(n.od - t), w: 0 };
+  }
+  // Czas polski: [dzień RRRR-MM-DD, godzina bez zera na początku]
+  const WAW = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw", dateStyle: "short", timeStyle: "short" });
+  const waw = (t) => { const [d, g] = WAW.format(new Date(t * 1000)).split(" "); return [d, g.replace(/^0/, "")]; };
+  // Godziny na kartę: „dziś od 16:00 do 20:00, za 2 h 5 min”, a gdy świeci: „od 16:00 do 20:00, jeszcze 1 h 3 min”.
+  function godziny(odc, t) {
+    const o = teraz(odc, t), n = o || nastepny(odc, t);
+    if (!n) return "w tym miesiącu już nie zarabia";
+    const nbsp = (s) => s.replaceAll(" ", "\u00a0"), kon = waw(n.do)[1], zakres = `od ${waw(n.od)[1]} do ${kon === "0:00" ? "24:00" : kon}`;
+    if (o) return `${zakres}, ${nbsp("jeszcze " + zaIle(o.do - t))}`;
+    const d = waw(n.od)[0], dzien = d === waw(t)[0] ? "dziś" : d === waw(t + 86400)[0] ? "jutro" : "pojutrze";
+    return `${dzien} ${zakres}, ${nbsp("za " + zaIle(n.od - t))}`;
+  }
+
+  // Licznik punktów: gdy skocznia zarabia, biegną setne; gdy nie, stoi pełna liczba.
+  const cal = (x) => Math.floor(x + 1e-9).toLocaleString("pl-PL", { useGrouping: "always" });
+  const licz = (x, biegnie) => cal(x) + (biegnie ? "," + String(Math.floor(((x + 1e-9) % 1) * 100)).padStart(2, "0") : "");
+
+  // stosik monet w pikselach mapy: im większa nagroda, tym wyższy
+  const STOS = [[2, 1, 0], [3, 2, 1], [4, 3, 2], [5, 4, 3], [6, 5, 4]], stopien = (n) => (n <= 100 ? 0 : n < 200 ? 1 : n < 300 ? 2 : n < 450 ? 3 : 4);
+  function kupka(n) {
+    let r = "";
+    const w = STOS[stopien(n)], px = (x, y, s, c) => { r += `<rect x="${x}" y="${y}" width="${s}" height="1" fill="${c}"/>`; };
+    [[6, 1], [0, 0], [11, 2]].forEach(([x, k]) => { const ile = w[[1, 0, 2][k]]; for (let q = 0; q < ile; q++) { const y = 12 - q * 2 - (k === 1 ? 1 : 0); px(x, y, 6, "#8a5a0c"); px(x, y - 1, 6, q === ile - 1 ? "#fff0a0" : "#ffcf3a"); px(x + 4, y - 1, 2, "#e8a820"); } });
+    return `<svg class="kup" style="aspect-ratio:${w[2] ? 17 : 12}/13" viewBox="0 0 ${w[2] ? 17 : 12} 13" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+  }
+  const obrazZegara = (on) => `<svg class="zeg" viewBox="0 0 13 13" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h5v1h2v1h1v2h1v5h-1v2h-1v1H9v1H4v-1H2v-1H1V9H0V4h1V2h1V1h2z" fill="${on ? "#ffd84d" : "#8f94b0"}"/><path d="M4 1h5v1h2v2h1v5h-1v2H9v1H4v-1H2V9H1V4h1V2h2z" fill="${on ? "#fffbe0" : "#20284e"}"/><path d="M6 3h1v3h3v1H6z" fill="${on ? "#3a2c06" : "#c3c9e6"}"/></svg>`;
+
+  // Skąd nagroda: „100 na start + 5 nieudanych skoków po 25”; po zmianie stawki skoki mają różne kwoty, więc bez „po”.
+  const nieudane = (n) => odmiana(n, "nieudany skok", "nieudane skoki", "nieudanych skoków");
+  function skad(pula) {
+    const n = pula.kto.reduce((s, k) => s + k.n, 0), ile = pula.ile - pula.start;
+    if (!n) return `${pula.start} na start, nikt jeszcze nie dorzucił`;
+    const rowne = pula.kto.every((k) => k.pkt * n === ile * k.n);
+    return `${pula.start} na start + ${nieudane(n)} ${rowne ? "po " + ile / n : `za ${ile}`}`;
+  }
+  return { odmiana, teraz, nastepny, tempo, przyrost, zaIle, zegar, waw, godziny, cal, licz, kupka, obrazZegara, skad };
+})();
+if (typeof module !== "undefined") module.exports = ZAROBEK;
+
+</script>
+<script>
 // „Szczytowanie miesiąca” na stronie Telemarka: mapa 23 skoczni, karta skoczni, tabela na żywo, pasek „Na żywo”.
-// Wygląd: przyjęta makieta proto/walka-o-skocznie (makieta.js); plan docs/plan_szczytowanie.md. Teren rysuje mapa.js.
+// Wygląd: przyjęte makiety proto/walka-o-skocznie i proto/szczyt-nowe-zasady (makieta.js); plany docs/plan_szczytowanie.md
+// i docs/plan_szczyt_nowe_zasady.md. Teren i reflektory rysuje mapa.js, zegary, liczniki i monety liczy zarobek.js.
 // Dane: /tm/mapa serwera (lotnik/serwer/telemark-mapa.js) co 60 s i nowy stan od gry po każdym skoku (tmSzczytStan).
 // Strzałka przy tabeli pokazuje zamknięty miesiąc: jego mapę, tabelę i skoki do obejrzenia (/tm/mapa z kluczem miesiąca).
 // Skok otwiera telemark/strona.js (tmSkacz); po zamknięciu okna gry woła tmPoGrze. HILLS, WYG i D.avatars wpisuje skrypt strony.
 (function () {
   const PROD = location.hostname === "kruszkush.github.io" && !location.pathname.includes("/test/");
   const API = "https://us-east1-rich-chimera-344319.cloudfunctions.net/" + (PROD ? "lotnik" : "lotnik-test");
-  const ODSWIEZ_MS = 60000;
+  const ODSWIEZ_MS = 60000, WERSJA = 2;   // wersja zasad, którą rozumie ta strona; bez niej serwer nie oddaje mapy
+  const Z = ZAROBEK, { odmiana, cal, licz, kupka } = Z;
   const SEKCJA = document.getElementById("szczyt");
   const E = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   // 24 kolory graczy (kolor = numer z serwera, stały przez sezon); pierwsze jak na makiecie
@@ -878,23 +1053,21 @@ const MAPA = (() => {
   const MIES = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"];
   const MIES_D = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
   const bier = (h) => BIERNIK[h.name] || h.name;
-  const p1 = (x) => x.toFixed(1).replace(".", ","), cal = (x) => Math.floor(x).toLocaleString("pl-PL", { useGrouping: "always" });
-  const odmiana = (n, a, b, c) => `${n} ${n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? b : c}`;
+  const p1 = (x) => x.toFixed(1).replace(".", ",");
   const zapis = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const sesja = () => { try { const s = JSON.parse(zapis((PROD ? "p." : "") + "lotnik.konto") || "null"); return s && s.token ? s : null; } catch (e) { return null; } };
   const ja = () => { const s = sesja(); return (s && s.konto && s.konto.uid) || null; };
   const graOtwarta = () => document.body.classList.contains("tm-on");
 
-  SEKCJA.innerHTML = `<div class="zyb"><div class="zywo"><span class="l"><i></i>NA ŻYWO</span><div class="w" id="szZywo"></div></div><div class="cie" id="szCieR" hidden><span class="l">CIEKAWOSTKI</span><div id="szCie"></div></div></div>
+  SEKCJA.innerHTML = `<div class="zyb"><div class="zywo"><span class="l"><i></i>NA ŻYWO</span><div class="w" id="szZywo"></div></div><div class="cie"><div class="pol dop"><span class="l">${kupka(100)}DORZUCILI</span><div class="w" id="szPula"></div></div><div class="pol cek" id="szCieR" hidden><span class="l">CIEKAWOSTKI</span><div id="szCie"></div></div></div></div>
 <div class="gram"><div class="ram"><div class="tyt px"><b>Szczytowanie miesiąca</b><span id="szKoniec"></span></div>
-<div class="map flagi lad-ob" id="szMap"><canvas id="szC1"></canvas><canvas id="szC2"></canvas><canvas id="szC3"></canvas><div class="snop" id="szSnop" hidden></div></div>
+<div class="map flagi lad-ob" id="szMap"><canvas id="szC1"></canvas><canvas id="szC2"></canvas><canvas id="szC4"></canvas><canvas id="szC3"></canvas><div class="snop" id="szSnop" hidden></div></div><ul class="zas" id="szZas"></ul>
 <div class="kar" id="szKar" hidden></div></div>
-<div class="obok"><div class="obwn"><div class="card tz"><h2 class="mies"><span id="szTyt">Kto wygrywa</span><span id="szMies" hidden><button type="button" id="szPop" aria-label="Poprzedni miesiąc" title="Poprzedni miesiąc">‹</button><button type="button" id="szNas" aria-label="Następny miesiąc" title="Następny miesiąc">›</button></span></h2><p class="nagr" id="szNagr"></p><p class="od12" id="szOd" hidden></p><ol id="szTz"></ol></div><div class="card tw" id="szTw"></div></div></div></div>
-<details class="card lista"><summary>Lista wszystkich skoczni</summary><ul id="szLista"></ul></details>
-<ul class="zas" id="szZas"></ul>`;
+<div class="obok"><div class="obwn"><div class="card tz"><h2 class="mies"><span id="szTyt">Kto wygrywa</span><span id="szMies" hidden><button type="button" id="szPop" aria-label="Poprzedni miesiąc" title="Poprzedni miesiąc">‹</button><button type="button" id="szNas" aria-label="Następny miesiąc" title="Następny miesiąc">›</button></span></h2><p class="nagr" id="szNagr"></p><ol id="szTz"></ol></div><div class="card tw" id="szTw"></div></div></div></div>
+<details class="card lista"><summary>Lista wszystkich skoczni</summary><ul id="szLista"></ul></details>`;
   const $ = (i) => document.getElementById(i);
 
-  const S = HILLS.slice().sort((a, b) => a.k - b.k).map((h) => ({ ...h, wiatr: 0, pod: true, tab: [], wl: null }));
+  const S = HILLS.slice().sort((a, b) => a.k - b.k).map((h) => ({ ...h, wiatr: 0, pod: true, tab: [], wl: null, pula: null, swieci: [] }));
   const sk = (id) => S.find((h) => h.id === id);
   let ST = null, odebrano = 0; // stan, który widać na mapie, i kiedy przyszedł (zegar strony)
   let AKT = null; // { j, t }: ostatni stan trwającego miesiąca; przy oglądaniu poprzedniego ST to stary miesiąc
@@ -903,13 +1076,17 @@ const MAPA = (() => {
 
   // --- czas i punkty: serwer daje wynik na chwilę `czas`, dalej liczy strona ---
   const teraz = () => (ST ? ST.czas + (performance.now() - odebrano) / 1000 : 0);
-  const naSek = () => ST.sezon.naGodzine / 3600;
-  // sekundy zarabiania od chwili odczytu: nie przed początkiem zarabiania i nie po końcu sezonu
-  const uplyw = () => Math.max(0, Math.min(teraz(), ST.sezon.do) - Math.max(ST.czas, ST.sezon.zarabiaOd));
-  // przed 12:00 pierwszego dnia skocznie można zajmować, ale jeszcze nie zarabiają
-  const przed12 = () => !ST.zamkniety && teraz() < ST.sezon.zarabiaOd, odGodz = () => "od " + waw(ST.sezon.zarabiaOd)[1];
-  const zarabia = () => !ST.zamkniety && !przed12();
-  const pktG = (g) => g.pkt + g.ile * naSek() * uplyw(), zarS = (h) => h.wl.zar + naSek() * uplyw();
+  // punkty skoczni od chwili odczytu: tylko w jej godzinach świecenia
+  const przybylo = (h) => Z.przyrost(h.swieci, ST.czas, teraz());
+  // sezon z godziną startu: mapę już widać, ale do tej chwili nie da się skakać
+  const przed = () => !!ST && !ST.zamkniety && teraz() < ST.sezon.od;
+  const odKtorej = () => `${Z.waw(ST.sezon.od)[0] === Z.waw(teraz())[0] ? "" : "jutro "}od ${Z.waw(ST.sezon.od)[1]}`;
+  const swieci = (h) => !!Z.teraz(h.swieci, teraz());
+  const jego = (uid) => S.filter((h) => h.wl && h.wl.uid === uid);
+  const biezace = (g) => jego(g.uid).reduce((s, h) => s + przybylo(h), 0), naGodz = (g) => jego(g.uid).reduce((s, h) => s + Z.tempo(h.swieci, teraz()), 0);
+  const pktG = (g) => g.pkt + biezace(g), zarS = (h) => h.wl.zar + przybylo(h);
+  // „Dziś”: z godzin i z nagród; po północy od zera, zanim przyjdzie nowy odczyt
+  const dzisG = (g) => (Z.waw(teraz())[0] === ST.day ? { zar: g.dzisZar + biezace(g), nag: g.dzisNag } : { zar: 0, nag: 0 });
   const gracz = (uid) => ST.gracze.find((g) => g.uid === uid);
   const kol = (uid) => KOLORY[(gracz(uid) || {}).kolor % KOLORY.length] || "#8a90b4";
   const dzis = () => { const g = ja() && AKT && AKT.j.gracze.find((x) => x.uid === ja()); return g ? g.dzis : 0; };
@@ -947,18 +1124,37 @@ const MAPA = (() => {
       b.style.cssText = `left:${p.x - p.w / 2}%;top:${p.gora}%;width:${p.w}%;height:${p.dol - p.gora}%;--fy:${((p.stok - p.gora) / (p.dol - p.gora)) * 100}%`;
       $("szMap").append(b); znak(h);
     }
-    if (ST) { koloryMapy(); $("szMap").classList.toggle("lad-ob", zarabia()); }
+    swiatla();
+    if (ST) koloryMapy();
   }
+  // zapalone reflektory tylko na skoczniach, które teraz zarabiają; pozostałe są przygaszone
+  let palaSie = "", czekal = false;
+  const ktorePala = () => (ST ? S.map((h) => +swieci(h)).join("") : "");
+  function swiatla() { palaSie = ktorePala(); czekal = przed(); M.swiatla($("szC4"), (id) => !!ST && swieci(sk(id))); }
+  function zegHTML(h) { if (!ST || ST.zamkniety) return ""; const q = Z.zegar(h.swieci, teraz()); return `<i class="czas ${q.k}" style="--w:${q.w.toFixed(1)}%"><small>${q.podpis}</small>${q.tekst ? ` <b>${q.tekst}</b>` : ""}</i>`; }
   function znak(h) {
-    const b = guzik(h.id), w = h.wl;
-    b.classList.toggle("nicz", !w); b.classList.toggle("moja", !!w && !!w.uid && w.uid === ja());
-    b.setAttribute("aria-label", w ? `${h.name} K${h.k}, ma ją ${w.nick}, skok na ${p1(w.m)} m` : `${h.name} K${h.k}, niczyja`);
-    const naz = `<span class="naz">${h.name}<small>K${h.k}</small>${w ? `<em>${p1(w.m)} m</em>` : ""}</span>`;
+    const b = guzik(h.id), w = h.wl, on = !!ST && swieci(h);
+    b.classList.toggle("nicz", !w); b.classList.toggle("moja", !!w && !!w.uid && w.uid === ja()); b.classList.toggle("swieci", on);
+    b.setAttribute("aria-label", `${h.name} K${h.k}, ${w ? `ma ją ${w.nick}, skok na ${p1(w.m)} m` : "niczyja"}${ST && !ST.zamkniety ? `${h.pula ? `, nagroda za przejęcie ${h.pula.ile}` : ""}, zarabia ${Z.godziny(h.swieci, teraz())}` : ""}`);
+    const naz = `<span class="naz"><span>${h.name}<small>K${h.k}</small>${w ? `<em>${p1(w.m)} m</em>` : ""}</span>${zegHTML(h)}</span>`;
     if (!w) { b.innerHTML = naz; return; }
-    // obwódka awatara dopełnia się, gdy skocznia zarabia kolejny punkt (co 36 s); zaczyna od prawdziwego miejsca
-    b.style.setProperty("--k", kol(w.uid)); b.style.setProperty("--od", `-${((zarS(h) % 1) / naSek()).toFixed(1)}s`);
-    b.innerHTML = `<span class="flaga"><span class="kol"><canvas class="pix"></canvas></span></span>${zarabia() ? '<span class="plus1 px">+1</span>' : ""}${naz}`;
+    // obwódka awatara dopełnia się, gdy skocznia zarabia kolejny punkt (przy 200 na godzinę co 18 s); zaczyna od prawdziwego miejsca
+    const pt = 3600 / (Z.tempo(h.swieci, teraz()) || 200);
+    b.style.setProperty("--k", kol(w.uid)); b.style.setProperty("--pt", pt.toFixed(2) + "s"); b.style.setProperty("--od", `-${((zarS(h) % 1) * pt).toFixed(2)}s`);
+    b.innerHTML = `<span class="flaga"><span class="kol"><canvas class="pix"></canvas></span></span>${on ? '<span class="plus1 px">+1</span><span class="plus01 px">+0,1</span>' : ""}${h.pula && !ST.zamkniety ? `<span class="bon">${kupka(h.pula.ile)}+${h.pula.ile}</span>` : ""}${naz}`;
     pikseluj(b.querySelector(".pix"), w);
+  }
+  // nieudany skok: monety spadają na stosik skoczni, potem rośnie liczba
+  const WPAD = new Map();   // skocznia → { uid, nick, ile } od ostatniego rysowania mapy
+  function wpada(id, x) {
+    const h = sk(id), b = guzik(id), s = b.querySelector(".bon");
+    if (!s || !h.pula) return;
+    const ma = (n) => { s.innerHTML = `${kupka(n)}+${n}`; };
+    ma(Math.max(h.pula.start, h.pula.ile - x.ile));
+    b.insertAdjacentHTML("beforeend", `<span class="wpad"><i></i><i></i><i></i><b>${av(x)}+${x.ile}</b></span>`);
+    const w = b.querySelector(".wpad"); b.classList.add("rzuca");
+    setTimeout(() => { if (s.isConnected) { ma(h.pula ? h.pula.ile : 0); s.classList.add("rosnie"); } }, 650);
+    setTimeout(() => { w.remove(); b.classList.remove("rzuca"); }, 3600);
   }
   // wskazana skocznia: reszta mapy ciemnieje, flaga pulsuje
   function wskaz(id) {
@@ -996,16 +1192,23 @@ const MAPA = (() => {
     let x = q.right - r.left + 14; if (x + sz > r.width - 8) x = q.left - r.left - sz - 14;
     k.style.left = Math.max(8, x) + "px"; k.style.top = Math.max(8, Math.min(r.height - w - 8, innerHeight - r.top - w - 8, (q.top + q.bottom) / 2 - r.top - w / 2)) + "px";
   }
+  // dwie linie na karcie: co dostaję za przejęcie i co potem; niczyja skocznia nie ma jeszcze nagrody
+  function linie(h, moja) {
+    const on = swieci(h), p = h.pula, sa = Z.teraz(h.swieci, teraz()) || Z.nastepny(h.swieci, teraz()), R = p ? p.kto.length : 0;
+    const kd = R ? `<span class="kd">Dorzucili ${p.kto.slice(0, 3).map((k) => `<span>${av(k)}${E(k.nick)} ${k.pkt}</span>`).join("")}${R > 3 ? `<span>i ${R - 3} ${R === 4 ? "inny" : "innych"}</span>` : ""}</span>` : "";
+    return `<div class="dwie">${p ? `<div>${kupka(p.ile)}<span>${moja ? "Nagroda dla tego, kto Ci ją zabierze" : "Za przejęcie od razu"}<b class="mon"><span class="px">+${p.ile}</span> pkt</b><u>${Z.skad(p)}</u>${kd}</span></div>` : ""}<div class="${on ? "on" : ""}">${Z.obrazZegara(on)}<span>${sa ? `${moja ? (on ? "Zarabia Ci" : "Zarobi Ci") : p ? "Potem zarabia" : on ? "Zarabia" : "Zarobi"} ${sa.naGodzine} pkt na godzinę` : "Godziny zarabiania"}<b id="szKiedy">${Z.godziny(h.swieci, teraz())}</b></span></div></div>`;
+  }
   function trescKarty() {
-    const h = sk(wyb), k = $("szKar"), w = h.wl, me = ja(), n = dzis(), L = ST.sezon.limit, lista = k.querySelector(".nast"), przew = lista ? lista.scrollTop : 0;
+    const h = sk(wyb), k = $("szKar"), w = h.wl, me = ja(), n = dzis(), moja = !!w && !!me && w.uid === me, L = ST.sezon.limit, lista = k.querySelector(".nast"), przew = lista ? lista.scrollTop : 0;
     if (w) k.style.setProperty("--k", kol(w.uid));
     const reszta = h.tab.filter((t) => !w || t.uid !== w.uid);
     k.innerHTML = `<button type="button" class="x" aria-label="Zamknij">✕</button><div class="gk"><h3 class="px">${h.name} <small>K${h.k}</small></h3><div class="wia" title="Wiatr ${h.pod ? "pod narty" : "w plecy"}, przez cały sezon taki sam"><canvas id="szRek"></canvas><span><b><span class="px">${p1(h.wiatr)}</span> m/s</b>${h.pod ? "pod narty" : "w plecy"}</span></div></div>
-    ${w ? `<div class="wl"><canvas class="pix2"></canvas><span><b>${E(w.nick)}</b>${ST.zamkniety ? "na koniec miesiąca" : odKiedy(w.od)}<br>${przed12() ? `punkty naliczają się ${odGodz()}` : `<span id="szZar">${cal(zarS(h))}</span> pkt zarobku`}</span></div>
+    ${w ? `<div class="wl"><canvas class="pix2"></canvas><span><b>${E(w.nick)}</b>${ST.zamkniety ? "na koniec miesiąca" : odKiedy(w.od)}<br><span id="szZar" class="${swieci(h) ? "biegnie" : ""}">${licz(zarS(h), swieci(h))}</span> pkt zarobku</span></div>
     <div class="li2"><div><i>Odległość</i><b><span class="px">${p1(w.m)}</span> m</b></div><div><i>Punkty ${stary(w)}</i><b><span class="px">${p1(w.p)}</span> pkt</b></div></div>`
       : `<div class="wl"><span class="pix2 nicz"></span><span><b>Niczyja</b>${reszta.length ? "nikt jej jeszcze nie zdobył" : "nikt tu jeszcze nie skakał"}</span></div>`}
     <ol class="nast${ST.zamkniety ? " og" : ""}" aria-label="Kolejne miejsca na tej skoczni">${reszta.map((t, q) => `<li class="${me && t.uid === me ? "ja" : ""}"><span>${q + (w ? 2 : 1)}.</span>${av(t)}<b>${E(t.nick)}</b><span class="n">${t.m == null ? "–" : p1(t.m) + " m"}</span><span class="n">${t.m == null ? "–" : p1(t.p) + " pkt"}</span>${ST.zamkniety ? (t.gid ? `<button type="button" class="ogl" data-gid="${E(t.gid)}" aria-label="Obejrzyj skok ${E(t.nick)}" title="Obejrzyj skok">▶</button>` : "<span></span>") : ""}</li>`).join("")}</ol>
-    ${ST.zamkniety ? (w && w.gid ? `<button type="button" class="playbtn px" data-gid="${E(w.gid)}">Obejrzyj skok</button>` : "") : n < L ? `<button type="button" class="playbtn px" data-skacz="${h.id}">${w && me && w.uid === me ? "Popraw" : "Skacz"}${me ? `<small>skok ${n + 1} z ${L}</small>` : ""}</button>` : `<button type="button" class="playbtn px" disabled>Wróć jutro<small>${L} z ${L} skoków</small></button>`}`;
+    ${ST.zamkniety ? "" : linie(h, moja)}
+    ${ST.zamkniety ? (w && w.gid ? `<button type="button" class="playbtn px" data-gid="${E(w.gid)}">Obejrzyj skok</button>` : "") : przed() ? `<button type="button" class="playbtn px" disabled>Można ${odKtorej()}<small id="szStart">za ${Z.zaIle(ST.sezon.od - teraz())}</small></button>` : n < L ? `<button type="button" class="playbtn px" data-skacz="${h.id}">${moja ? "Popraw" : "Skacz"}${me ? `<small>skok ${n + 1} z ${L}</small>` : ""}</button>` : `<button type="button" class="playbtn px" disabled>Wróć jutro<small>${L} z ${L} skoków</small></button>`}`;
     if (w) pikseluj(k.querySelector(".pix2"), w);
     k.querySelector(".nast").scrollTop = przew; rekaw($("szRek"), h, performance.now() / 1000);
   }
@@ -1028,13 +1231,16 @@ const MAPA = (() => {
   }
   const CZAPKA = `<svg class="czapka" viewBox="-1 -1 29 23" stroke="#5b1a22" stroke-width="1"><path d="M3 15C5 5 13 1 23 9l-2 2c-2-2-3-2-4-1l4 6z" fill="#d6283a"/><rect x="1" y="14" width="22" height="6" rx="3" fill="#fff"/><circle cx="23" cy="10" r="3.4" fill="#fff"/></svg>`;
   const kolej = () => ST.gracze.slice().sort((a, b) => pktG(b) - pktG(a) || b.ile - a.ile || a.nick.localeCompare(b.nick));
+  // „Dziś 3 713 = 2 863,46 + monety 850”: razem, zielony licznik z godzin i nagrody za przejęcia
+  const dzisRazem = (d) => cal(Math.floor(d.zar + 1e-9) + d.nag);
+  const dzisHTML = (g) => { const d = dzisG(g), on = naGodz(g) > 0; return `<small class="bz">Dziś <b class="ra">${dzisRazem(d)}</b> = <b class="gd${on ? " biegnie" : ""}" title="Punkty za godziny">${licz(d.zar, on)}</b> + <span title="Nagrody za przejęcia">${kupka(200)}${cal(d.nag)}</span></small>`; };
   let kolejnosc = "";
   function tabela(zm = {}) {
     const me = ja(), L = kolej(), ol = $("szTz"), przew = ol.scrollTop, szer = ol.clientWidth - (innerWidth > 900 ? 16 : 0) - 68;
     kolejnosc = L.map((g) => g.uid).join();
     ol.classList.toggle("kon", !!ST.zamkniety);
     const m = `${MIES_D[+ST.key.slice(6, 8) - 1]}`;
-    ol.innerHTML = ST.zamkniety ? L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""}"><span class="m">${i + 1}</span>${av(g)}<span class="n">${E(g.nick)}<small>${i ? `${cal(pktG(L[0]) - pktG(g))} straty` : g.pkt > 0 ? `zdobywa szczyt ${m}` : ""}</small></span><span class="pk"><span>${cal(pktG(g))}</span></span></li>`).join("") : L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""} ${zm[g.uid] > 0 ? "plus" : zm[g.uid] < 0 ? "minus" : ""}"><span class="m">${i + 1}</span>${av(g)}${i ? "" : CZAPKA}<span class="n">${E(g.nick)}<small>${odmiana(g.ile, "skocznia", "skocznie", "skoczni")}</small></span><span class="pk"><span>${cal(pktG(g))}</span><small>+${g.ile * ST.sezon.naGodzine}${przed12() ? "/h " + odGodz() : " na godz."}</small></span>${kwad(g.dzis, szer)}<i class="pas3"></i></li>`).join("") || '<li style="display:block;cursor:default" class="pusto">Jeszcze nikt nie skakał.</li>';
+    ol.innerHTML = ST.zamkniety ? L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""}"><span class="m">${i + 1}</span>${av(g)}<span class="n">${E(g.nick)}<small>${i ? `${cal(pktG(L[0]) - pktG(g))} straty` : g.pkt > 0 ? `zdobywa szczyt ${m}` : ""}</small></span><span class="pk"><span>${cal(pktG(g))}</span></span></li>`).join("") : L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""} ${zm[g.uid] > 0 ? "plus" : zm[g.uid] < 0 ? "minus" : ""}"><span class="m">${i + 1}</span>${av(g)}${i ? "" : CZAPKA}<span class="n">${E(g.nick)}<small>${odmiana(g.ile, "skocznia", "skocznie", "skoczni")}</small></span><span class="pk"><span>${cal(pktG(g))}</span><small class="${naGodz(g) ? "" : "zero"}">+${naGodz(g)} na godz.</small></span>${dzisHTML(g)}${kwad(g.dzis, szer)}<i class="pas3"></i></li>`).join("") || '<li style="display:block;cursor:default" class="pusto">Jeszcze nikt nie skakał.</li>';
     ol.scrollTop = przew;
     const L30 = ST.sezon.limit, n = dzis(), tw = $("szTw");
     const sl = !przeszly() && S.filter((h) => h.wl && me && h.wl.uid === me && slabsza(h.wl) > 0).sort((a, b) => slabsza(b.wl) - slabsza(a.wl))[0];
@@ -1047,21 +1253,23 @@ const MAPA = (() => {
   $("szTz").addEventListener("mouseover", (e) => { const l = e.target.closest("li[data-u]"); if (l) filtr(l.dataset.u); });
   $("szTz").addEventListener("mouseleave", () => filtr(null));
 
-  const WAW = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw", dateStyle: "short", timeStyle: "short" });
-  const waw = (t) => WAW.format(new Date(t * 1000)).split(" ");
-  function kiedy(t) { const [d, g] = waw(t), dz = waw(teraz())[0]; return (d === dz ? "" : d === waw(teraz() - 86400)[0] ? "wczoraj " : `${+d.slice(8)}.${d.slice(5, 7)} `) + g.replace(/^0/, ""); }
-  let ostatniNr = 0;
+  const waw = Z.waw;
+  function kiedy(t) { const [d, g] = waw(t), dz = waw(teraz())[0]; return (d === dz ? "" : d === waw(teraz() - 86400)[0] ? "wczoraj " : `${+d.slice(8)}.${d.slice(5, 7)} `) + g; }
+  let ostatniNr = 0, ostatniW = 0;
   function pasek() {
-    const Z = AKT.j.zywo.slice().sort((a, b) => b.nr - a.nr).slice(0, 12), nowy = ostatniNr && Z[0] && Z[0].nr > ostatniNr;
-    ostatniNr = Z[0] ? Z[0].nr : 0;
-    $("szZywo").innerHTML = Z.map((z, i) => `<button type="button" data-id="${E(z.hill)}" class="${nowy && !i ? "nowy" : ""}"><small>${kiedy(z.t)}</small><b>${E(z.kto)}</b> ${z.komu ? "zabiera" : "zajmuje"} <b>${bier(sk(z.hill))}</b>${z.komu ? ` graczowi ${E(z.komu)}` : ""}</button>`).join("") || '<p class="pusto">Wszystkie skocznie są jeszcze niczyje.</p>';
+    const L = AKT.j.zywo.slice().sort((a, b) => b.nr - a.nr).slice(0, 12), nowy = ostatniNr && L[0] && L[0].nr > ostatniNr;
+    ostatniNr = L[0] ? L[0].nr : 0;
+    $("szZywo").innerHTML = L.map((z, i) => `<button type="button" data-id="${E(z.hill)}" class="${nowy && !i ? "nowy" : ""}"><small>${kiedy(z.t)}</small><b>${E(z.kto)}</b> ${z.komu ? "zabiera" : "zajmuje"} <b>${bier(sk(z.hill))}</b>${z.komu ? ` graczowi ${E(z.komu)}` : ""}${z.nag ? `<em>${kupka(z.nag)}+${z.nag}</em>` : ""}</button>`).join("") || '<p class="pusto">Wszystkie skocznie są jeszcze niczyje.</p>';
+    const W = AKT.j.dorzuty.slice().sort((a, b) => b.nr - a.nr), nowyW = ostatniW && W[0] && W[0].nr > ostatniW;
+    ostatniW = W[0] ? W[0].nr : 0;
+    $("szPula").innerHTML = W.map((x, i) => `<button type="button" data-id="${E(x.hill)}" class="${nowyW && !i ? "nowy" : ""}"><small>${kiedy(x.t)}</small>${av(x)}<b>${E(x.nick)}</b> <em>+${x.ile}</em> na ${NA[sk(x.hill).name]}<small class="jest">już ${x.pula}</small></button>`).join("") || '<p class="pusto">Nikt jeszcze nie dorzucił do nagrody.</p>';
   }
   // Pasek, ciekawostki i lista mówią o trwającym miesiącu: klik wraca do niego ze starej mapy.
-  for (const el of [$("szZywo"), $("szCie")]) {
+  for (const el of [$("szZywo"), $("szPula"), $("szCie")]) {
     el.addEventListener("mouseover", (e) => { const b = e.target.closest("button"); if (b && !wyb && !przeszly()) wskaz(b.dataset.id); });
     el.addEventListener("mouseleave", () => { if (!wyb) wskaz(null); });
   }
-  for (const el of [$("szZywo"), $("szCie"), $("szLista")]) el.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) { terazMies(); karta(b.dataset.id); } });
+  for (const el of [$("szZywo"), $("szPula"), $("szCie"), $("szLista")]) el.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) { terazMies(); karta(b.dataset.id); } });
 
   // --- ciekawostki o próbach, liczone z tabel skoczni; jedna naraz ---
   const skokow = (n) => odmiana(n, "skok", "skoki", "skoków");
@@ -1074,7 +1282,8 @@ const MAPA = (() => {
     const naj = S.filter((h) => h.wl && h.wl.uid && teraz() - h.wl.od >= 86400).sort((a, b) => a.wl.od - b.wl.od)[0], dni = naj && Math.floor((teraz() - naj.wl.od) / 86400);
     const ile = S.map((h) => [h, h.tab.reduce((s, t) => s + t.d, 0)]).sort((a, b) => b[1] - a[1])[0], raz = w.find((x) => !x.q && x.h.wl && x.l <= 3 && x.h.tab.length > 1);
     const prob = (x, dop) => [x.h, `<b>${E(x.nick)}</b> ma ${dop}${skokow(x.l)} na ${NA[x.h.name]} i ${dop ? "dopiero " : ""}${x.q + 1}. miejsce`];
-    FK = [up[0] && prob(up[0], "już "), bl && [bl.h, `<b>${E(bl.nick)}</b> traci na ${NA[bl.h.name]} tylko ${p1(bl.br)} pkt do pierwszego miejsca`],
+    const bog = S.filter((h) => h.pula && h.pula.ile > h.pula.start).sort((a, b) => b.pula.ile - a.pula.ile)[0];
+    FK = [bog && [bog, `Na ${NA[bog.name]} czeka już <b>${bog.pula.ile} punktów</b> nagrody`], up[0] && prob(up[0], "już "), bl && [bl.h, `<b>${E(bl.nick)}</b> traci na ${NA[bl.h.name]} tylko ${p1(bl.br)} pkt do pierwszego miejsca`],
       naj && [naj, `<b>${E(naj.wl.nick)}</b> ma ${bier(naj)} od ${dni} ${dni === 1 ? "dnia" : "dni"} i nikt nie daje rady`],
       ile[1] >= 3 && [ile[0], `Najwięcej skoków dziś jest na ${NA[ile[0].name]}: ${ile[1]}`], up[1] && prob(up[1], ""),
       raz && [raz.h, `<b>${E(raz.nick)}</b> ma ${bier(raz.h)} po zaledwie ${raz.l === 1 ? "jednym skoku" : raz.l + " skokach"}`]].filter(Boolean);
@@ -1090,11 +1299,16 @@ const MAPA = (() => {
     $("szLista").innerHTML = S.slice().reverse().map((h) => `<li><span>${h.name}<small>K${h.k}</small></span><span class="kto">${h.wl ? av(h.wl) + E(h.wl.nick) : "niczyja"}</span><span>${h.wl ? p1(h.wl.p) : "–"}</span><button type="button" data-id="${h.id}">Skacz</button></li>`).join("");
   }
 
+  let zasady = "";
+  // mała oświetlona skocznia przy zasadach, rysowana tak samo jak na mapie
+  function obrazek(c) {
+    const g = c.getContext("2d"), put = (x, y, k) => { g.fillStyle = `rgb(${k.map(Math.round)})`; g.fillRect(x, y, 1, 1); }, b = MAPA.skocznia(put, 19, 26, 34, WYG["own-27"], true, () => 28);
+    for (const [x, y] of b.lampy) { for (const [r, a] of [[7, 0.12], [5, 0.2], [3, 0.35]]) { g.fillStyle = `rgba(255,222,120,${a})`; for (let q = -r; q <= r; q++) { const w = Math.floor(Math.sqrt(r * r - q * q)); g.fillRect(x - w, y - 6 + q, 2 * w + 1, 1); } } g.fillStyle = "#fffff0"; g.fillRect(x - 1, y - 7, 3, 1); }
+  }
   function napisy() {
     const st = ST.zamkniety, mi = +ST.key.slice(6, 8) - 1, L = st ? kolej() : [];
     $("szTyt").textContent = st ? `${MIES[mi]}, koniec` : "Kto wygrywa";
     $("szMies").hidden = !przeszly() && !ST.poprzedni; $("szPop").disabled = !ST.poprzedni; $("szNas").disabled = !przeszly();
-    $("szOd").hidden = true;
     if (st) {
       $("szKoniec").textContent = `${MIES[mi]}, koniec`;
       $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span>Szczyt ${MIES_D[mi]}: <b>${L[0] && L[0].pkt > 0 ? E(L[0].nick) : "nikt"}</b></span>`;
@@ -1102,20 +1316,12 @@ const MAPA = (() => {
     }
     const z = ST.sezon, d = waw(z.do - 1)[0], koniec = `${+d.slice(8)} ${MIES_D[+d.slice(5, 7) - 1]}`, szczyt = `szczyt ${MIES_D[+d.slice(5, 7) - 1]}`;
     const zost = z.do - teraz(), dni = Math.floor(zost / 86400), godz = Math.max(0, Math.floor(zost / 3600));
-    const przed = przed12();
-    $("szKoniec").textContent = przed ? `Punkty ${odGodz()}` : z.proba ? "Miesiąc próbny, widzisz go tylko Ty" : dni >= 1 ? `Koniec za ${dni} ${dni === 1 ? "dzień" : "dni"}` : `Koniec za ${godz} h`;
+    $("szKoniec").textContent = z.proba ? "Miesiąc próbny, widzisz go tylko Ty" : przed() ? `Skakać można ${odKtorej()}` : dni >= 1 ? `Koniec za ${dni} ${dni === 1 ? "dzień" : "dni"}` : `Koniec za ${godz} h`;
     $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span><b>${szczyt[0].toUpperCase() + szczyt.slice(1)}</b>, gramy do ${koniec}</span>`;
-    if (przed) {
-      const min = Math.max(1, Math.ceil((z.zarabiaOd - teraz()) / 60)), g = Math.floor(min / 60);
-      $("szOd").innerHTML = `<b>Naliczanie punktów zaczyna się o ${waw(z.zarabiaOd)[1]}</b>, za ${g ? g + "&nbsp;h&nbsp;" : ""}${min % 60}&nbsp;min. Skocznie można zajmować już teraz.`;
-    }
-    $("szOd").hidden = !przed;
-    $("szZas").innerHTML = [
-      `<b>Każda skocznia daje ${z.naGodzine} punktów na godzinę</b> temu, kto ma na niej najlepszy skok${przed ? `, ${odGodz()}` : ""}.`,
-      "<b>O północy wyniki słabną</b> o 2 punkty, na mamucich o 4, więc każdą skocznię da się odebrać.",
-      `<b>Masz ${z.limit} skoków dziennie</b> na dowolne skocznie, osobno od Skoczni dnia.`,
-      `<b>Gramy do ${koniec}.</b> Kto ma wtedy najwięcej punktów, zdobywa ${szczyt}.`,
-    ].map((t) => `<li>${t}</li>`).join("");
+    const zas = [[kupka(130), `<b>Przejmij skocznię, dostaniesz nagrodę</b> od razu, co najmniej ${z.start} punktów.`], [kupka(300), `<b>Każdy nieudany skok</b> dorzuca do nagrody ${z.dorzut} punktów.`],
+      ['<canvas class="obr" width="39" height="30"></canvas>', `<b>Oświetlona skocznia</b> zarabia właścicielowi ${z.naGodzine} punktów na godzinę. Każda świeci 4 godziny dziennie, codziennie o innej porze. W nocy nie świeci żadna.`],
+      ['<svg class="lam" viewBox="0 0 13 13" shape-rendering="crispEdges"><path d="M5 1h3v6h3v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7h3z" fill="#ff8b7a"/></svg>', "<b>Wynik do pobicia powoli słabnie</b>, więc każdą skocznię da się odebrać."]].map(([i, t]) => `<li>${i}<span>${t}</span></li>`).join("");
+    if (zas !== zasady) { zasady = zas; $("szZas").innerHTML = zas; obrazek($("szZas").querySelector(".obr")); }
   }
 
   // --- stan z serwera ---
@@ -1146,6 +1352,11 @@ const MAPA = (() => {
     if (A && sez(A.key) && sez(j.key) && j.key < A.key) return; // skok dosłany po końcu miesiąca: nowy miesiąc zostaje
     if (poSkoku) zapamietajSwoje(j); else dolozSwoje(j);
     const stary = przeszly(), nowy = !A || A.key !== j.key;
+    // świeże dorzuty (cudze i własne) spadną na mapę przy najbliższym rysowaniu; te sprzed przejęcia skoczni już nie
+    const bylNr = nowy ? Infinity : Math.max(0, ...A.dorzuty.map((x) => x.nr)), wziete = (id) => Math.max(0, ...j.zywo.filter((x) => x.hill === id).map((x) => x.nr));
+    if (nowy) WPAD.clear();
+    for (const [id] of WPAD) if (wziete(id) > (A ? A.nr : 0)) WPAD.delete(id);
+    for (const x of j.dorzuty.slice().reverse()) if (x.nr > bylNr && x.nr > wziete(x.hill)) { const w = WPAD.get(x.hill); WPAD.set(x.hill, { uid: x.uid, nick: x.nick, ile: x.ile + (w ? w.ile : 0) }); }
     AKT = { j, t: performance.now() };
     SEKCJA.hidden = false;
     try { localStorage.setItem("szczyt.byl", "1"); } catch (e) {}
@@ -1161,7 +1372,7 @@ const MAPA = (() => {
       const h = sk(x.id); if (!h) continue;
       const byl = h.wl && h.wl.uid, jest = x.wl && x.wl.uid;
       if (!nowy && byl !== jest && !zmienione.has(h.id)) zmienione.set(h.id, byl);
-      Object.assign(h, { wiatr: Math.abs(x.wiatr), pod: x.wiatr < 0, tab: x.tab, wl: x.wl });
+      Object.assign(h, { wiatr: Math.abs(x.wiatr), pod: x.wiatr < 0, tab: x.tab, wl: x.wl, pula: x.pula, swieci: x.swieci });
     }
   }
   // --- poprzednie miesiące ---
@@ -1183,8 +1394,8 @@ const MAPA = (() => {
 
   function rysuj() {
     if (!ST) return;
-    if (M) $("szMap").classList.toggle("lad-ob", zarabia());
-    if (!M) mapa(); else { S.forEach(znak); koloryMapy(); if (wyb) { wskaz(wyb); trescKarty(); } }
+    $("szMap").classList.toggle("kon", !!ST.zamkniety);
+    if (!M) mapa(); else { S.forEach(znak); swiatla(); koloryMapy(); if (wyb) { wskaz(wyb); trescKarty(); } }
     const zm = {};
     for (const [id, byl] of zmienione) { // przejęte skocznie błyskają, gracze w tabeli na zielono i czerwono
       const h = sk(id), b = guzik(id), jest = h.wl && h.wl.uid;
@@ -1194,12 +1405,13 @@ const MAPA = (() => {
       if (byl && !(zm[byl] > 0)) zm[byl] = -1;
     }
     zmienione.clear();
+    if (!przeszly()) { for (const [id, x] of WPAD) wpada(id, x); WPAD.clear(); }
     napisy(); tabela(zm); pasek(); fakty(); lista();
   }
   async function pytaj(body) {
     const headers = { "Content-Type": "application/json" };
     if (!PROD && zapis("lotnik.haslo")) headers["X-Lotnik-Haslo"] = zapis("lotnik.haslo");
-    const r = await fetch(API + "/tm/mapa", { method: "POST", headers, body: JSON.stringify(body) });
+    const r = await fetch(API + "/tm/mapa", { method: "POST", headers, body: JSON.stringify({ v: WERSJA, ...body }) });
     if (!r.ok) throw Object.assign(new Error(), { status: r.status });
     return r.json();
   }
@@ -1227,24 +1439,35 @@ const MAPA = (() => {
     const me = ja(), g = me && AKT && AKT.j.gracze.find((x) => x.uid === me);
     if (g) { g.dzis = Math.max(g.dzis, n); if (swoje) swoje.dzis = Math.max(swoje.dzis, n); }
   };
-  window.tmPoGrze = () => { rysuj(); if (Date.now() - ostatnio > 10000 || !ST) pobierz(); };
+  window.tmPoGrze = () => {
+    const pokaz = WPAD.size || zmienione.size;
+    rysuj();
+    // Stan po skoku jest świeży: nowy odczyt narysowałby mapę od nowa i zgasił spadające monety i błysk przejęcia.
+    if (pokaz) { clearTimeout(timer); timer = setTimeout(pobierz, 4000); } else if (Date.now() - ostatnio > 10000 || !ST) pobierz();
+  };
   document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - ostatnio > ODSWIEZ_MS) pobierz(); });
 
-  // --- zegar: rosnące punkty, śnieg, chorągiewka ---
+  // --- zegar: rosnące punkty, odliczanie, zapalanie i gaszenie skoczni, śnieg, chorągiewka ---
+  const wpisz = (el, t) => { if (el && el.textContent !== t) { el.textContent = t; return true; } return false; };
   setInterval(() => {
-    if (!ST || ST.zamkniety || document.hidden || graOtwarta()) return;
-    if (wyb && $("szZar")) $("szZar").textContent = cal(zarS(sk(wyb)));
+    if (!ST || !M || ST.zamkniety || document.hidden || graOtwarta()) return;
+    if (ktorePala() !== palaSie || przed() !== czekal) return rysuj();   // zaczęły się albo skończyły czyjeś godziny albo ruszył sezon
+    if (czekal) wpisz($("szStart"), `za ${Z.zaIle(ST.sezon.od - teraz())}`);
+    if (wyb) { const h = sk(wyb); if (h.wl) wpisz($("szZar"), licz(zarS(h), swieci(h))); wpisz($("szKiedy"), Z.godziny(h.swieci, teraz())); }
+    for (const h of S) {
+      const x = guzik(h.id).querySelector(".czas"), q = Z.zegar(h.swieci, teraz());
+      if (!x) continue;
+      if (!x.classList.contains(q.k)) x.outerHTML = zegHTML(h); else if (wpisz(x.querySelector("b"), q.tekst)) x.style.setProperty("--w", q.w.toFixed(1) + "%");
+    }
     if (kolej().map((g) => g.uid).join() !== kolejnosc) tabela();
     $("szTz").querySelectorAll("li[data-u]").forEach((l) => {
-      const p = pktG(gracz(l.dataset.u)), s = l.querySelector(".pk span"), n = cal(p);
-      if (s.textContent !== n) { s.textContent = n; s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); }
+      const g = gracz(l.dataset.u), p = pktG(g), s = l.querySelector(".pk span"), d = dzisG(g);
+      if (wpisz(l.querySelector(".gd"), licz(d.zar, naGodz(g) > 0))) wpisz(l.querySelector(".ra"), dzisRazem(d));
+      if (wpisz(s, cal(p))) { s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); }
       l.querySelector(".pas3").style.width = `calc(${(p % 1) * 100}% - ${(p % 1) * 16}px)`;
     });
-  }, 200);
+  }, 100);
   setInterval(() => { if (ST && !document.hidden && !graOtwarta()) napisy(); }, 60000);
-  // W południe mapa i tabela same przechodzą na liczenie punktów.
-  let czekal = false;
-  setInterval(() => { if (!ST || document.hidden || graOtwarta()) return; const p = przed12(); if (czekal && !p) rysuj(); czekal = p; }, 1000);
   const spokojnie = matchMedia("(prefers-reduced-motion:reduce)");
   let klatka = 0;
   requestAnimationFrame(function k(t) {
@@ -1261,6 +1484,6 @@ const MAPA = (() => {
 })();
 
 </script>
-<script src="telemark/strona.js?v=43b5964"></script>
+<script src="telemark/strona.js?v=2e53790"></script>
 </body>
 </html>
