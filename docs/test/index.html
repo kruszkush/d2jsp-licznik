@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Telemark · d2jsp 24.7-test</title>
+<title>Telemark · d2jsp 24.9-test</title>
 <style>
 /* CSS strony licznika postów (d2jsp-licznik docs/index.html, wersja 15.8), skopiowany raz 16.12.2026 */
 /* Strona zawsze ciemna, niezależnie od ustawień przeglądarki (Mateusz 23.12.2026) */
@@ -655,7 +655,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="szczyt-znak" viewBox="0 0 64 64"><path d="M4 56 27 20l9 13 5-6 19 29z" fill="#2f9e6e"/><path d="m27 20 9 13-5 4-4-4-5 5-3-5z" fill="#eafff5"/><path d="M27 21V3" stroke="#1d5f43" stroke-width="3"/><path d="M28 3h17l-5 5.500 5 5.500H28z" fill="#f5c542"/></symbol></svg>
 <div class="wrap">
 <header class="top">
-<h1>Telemark — d2jsp Polska <span class="ver">24.7-test</span></h1>
+<h1>Telemark — d2jsp Polska <span class="ver">24.9-test</span></h1>
 <p class="sub">Skoki narciarskie forum</p>
 </header>
 <section id="cta" class="sd" aria-label="Skocznie dnia"></section>
@@ -1078,6 +1078,9 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
   const teraz = () => (ST ? ST.czas + (performance.now() - odebrano) / 1000 : 0);
   // punkty skoczni od chwili odczytu: tylko w jej godzinach świecenia
   const przybylo = (h) => Z.przyrost(h.swieci, ST.czas, teraz());
+  // sezon z godziną startu: mapę już widać, ale do tej chwili nie da się skakać
+  const przed = () => !!ST && !ST.zamkniety && teraz() < ST.sezon.od;
+  const odKtorej = () => `${Z.waw(ST.sezon.od)[0] === Z.waw(teraz())[0] ? "" : "jutro "}od ${Z.waw(ST.sezon.od)[1]}`;
   const swieci = (h) => !!Z.teraz(h.swieci, teraz());
   const jego = (uid) => S.filter((h) => h.wl && h.wl.uid === uid);
   const biezace = (g) => jego(g.uid).reduce((s, h) => s + przybylo(h), 0), naGodz = (g) => jego(g.uid).reduce((s, h) => s + Z.tempo(h.swieci, teraz()), 0);
@@ -1125,9 +1128,9 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     if (ST) koloryMapy();
   }
   // zapalone reflektory tylko na skoczniach, które teraz zarabiają; pozostałe są przygaszone
-  let palaSie = "";
+  let palaSie = "", czekal = false;
   const ktorePala = () => (ST ? S.map((h) => +swieci(h)).join("") : "");
-  function swiatla() { palaSie = ktorePala(); M.swiatla($("szC4"), (id) => !!ST && swieci(sk(id))); }
+  function swiatla() { palaSie = ktorePala(); czekal = przed(); M.swiatla($("szC4"), (id) => !!ST && swieci(sk(id))); }
   function zegHTML(h) { if (!ST || ST.zamkniety) return ""; const q = Z.zegar(h.swieci, teraz()); return `<i class="czas ${q.k}" style="--w:${q.w.toFixed(1)}%"><small>${q.podpis}</small>${q.tekst ? ` <b>${q.tekst}</b>` : ""}</i>`; }
   function znak(h) {
     const b = guzik(h.id), w = h.wl, on = !!ST && swieci(h);
@@ -1205,7 +1208,7 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
       : `<div class="wl"><span class="pix2 nicz"></span><span><b>Niczyja</b>${reszta.length ? "nikt jej jeszcze nie zdobył" : "nikt tu jeszcze nie skakał"}</span></div>`}
     <ol class="nast${ST.zamkniety ? " og" : ""}" aria-label="Kolejne miejsca na tej skoczni">${reszta.map((t, q) => `<li class="${me && t.uid === me ? "ja" : ""}"><span>${q + (w ? 2 : 1)}.</span>${av(t)}<b>${E(t.nick)}</b><span class="n">${t.m == null ? "–" : p1(t.m) + " m"}</span><span class="n">${t.m == null ? "–" : p1(t.p) + " pkt"}</span>${ST.zamkniety ? (t.gid ? `<button type="button" class="ogl" data-gid="${E(t.gid)}" aria-label="Obejrzyj skok ${E(t.nick)}" title="Obejrzyj skok">▶</button>` : "<span></span>") : ""}</li>`).join("")}</ol>
     ${ST.zamkniety ? "" : linie(h, moja)}
-    ${ST.zamkniety ? (w && w.gid ? `<button type="button" class="playbtn px" data-gid="${E(w.gid)}">Obejrzyj skok</button>` : "") : n < L ? `<button type="button" class="playbtn px" data-skacz="${h.id}">${moja ? "Popraw" : "Skacz"}${me ? `<small>skok ${n + 1} z ${L}</small>` : ""}</button>` : `<button type="button" class="playbtn px" disabled>Wróć jutro<small>${L} z ${L} skoków</small></button>`}`;
+    ${ST.zamkniety ? (w && w.gid ? `<button type="button" class="playbtn px" data-gid="${E(w.gid)}">Obejrzyj skok</button>` : "") : przed() ? `<button type="button" class="playbtn px" disabled>Można ${odKtorej()}<small id="szStart">za ${Z.zaIle(ST.sezon.od - teraz())}</small></button>` : n < L ? `<button type="button" class="playbtn px" data-skacz="${h.id}">${moja ? "Popraw" : "Skacz"}${me ? `<small>skok ${n + 1} z ${L}</small>` : ""}</button>` : `<button type="button" class="playbtn px" disabled>Wróć jutro<small>${L} z ${L} skoków</small></button>`}`;
     if (w) pikseluj(k.querySelector(".pix2"), w);
     k.querySelector(".nast").scrollTop = przew; rekaw($("szRek"), h, performance.now() / 1000);
   }
@@ -1313,9 +1316,9 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     }
     const z = ST.sezon, d = waw(z.do - 1)[0], koniec = `${+d.slice(8)} ${MIES_D[+d.slice(5, 7) - 1]}`, szczyt = `szczyt ${MIES_D[+d.slice(5, 7) - 1]}`;
     const zost = z.do - teraz(), dni = Math.floor(zost / 86400), godz = Math.max(0, Math.floor(zost / 3600));
-    $("szKoniec").textContent = z.proba ? "Miesiąc próbny, widzisz go tylko Ty" : dni >= 1 ? `Koniec za ${dni} ${dni === 1 ? "dzień" : "dni"}` : `Koniec za ${godz} h`;
+    $("szKoniec").textContent = z.proba ? "Miesiąc próbny, widzisz go tylko Ty" : przed() ? `Skakać można ${odKtorej()}` : dni >= 1 ? `Koniec za ${dni} ${dni === 1 ? "dzień" : "dni"}` : `Koniec za ${godz} h`;
     $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span><b>${szczyt[0].toUpperCase() + szczyt.slice(1)}</b>, gramy do ${koniec}</span>`;
-    const zas = [[kupka(130), `<b>Przejmij skocznię, dostaniesz nagrodę</b> od razu, co najmniej ${z.start} punktów.`], [kupka(300), `<b>Każdy nieudany skok</b> dorzuca do nagrody ${z.dorzut} punktów.`],
+    const zas = [[kupka(130), `<b>Odbierz komuś skocznię, dostaniesz nagrodę</b> od razu, co najmniej ${z.start} punktów.`], [kupka(300), `<b>Każdy nieudany skok</b> dorzuca do nagrody ${z.dorzut} punktów.`],
       ['<canvas class="obr" width="39" height="30"></canvas>', `<b>Oświetlona skocznia</b> zarabia właścicielowi ${z.naGodzine} punktów na godzinę. Każda świeci 4 godziny dziennie, codziennie o innej porze. W nocy nie świeci żadna.`],
       ['<svg class="lam" viewBox="0 0 13 13" shape-rendering="crispEdges"><path d="M5 1h3v6h3v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7h3z" fill="#ff8b7a"/></svg>', "<b>Wynik do pobicia powoli słabnie</b>, więc każdą skocznię da się odebrać."]].map(([i, t]) => `<li>${i}<span>${t}</span></li>`).join("");
     if (zas !== zasady) { zasady = zas; $("szZas").innerHTML = zas; obrazek($("szZas").querySelector(".obr")); }
@@ -1436,14 +1439,20 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     const me = ja(), g = me && AKT && AKT.j.gracze.find((x) => x.uid === me);
     if (g) { g.dzis = Math.max(g.dzis, n); if (swoje) swoje.dzis = Math.max(swoje.dzis, n); }
   };
-  window.tmPoGrze = () => { rysuj(); if (Date.now() - ostatnio > 10000 || !ST) pobierz(); };
+  window.tmPoGrze = () => {
+    const pokaz = WPAD.size || zmienione.size;
+    rysuj();
+    // Stan po skoku jest świeży: nowy odczyt narysowałby mapę od nowa i zgasił spadające monety i błysk przejęcia.
+    if (pokaz) { clearTimeout(timer); timer = setTimeout(pobierz, 4000); } else if (Date.now() - ostatnio > 10000 || !ST) pobierz();
+  };
   document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - ostatnio > ODSWIEZ_MS) pobierz(); });
 
   // --- zegar: rosnące punkty, odliczanie, zapalanie i gaszenie skoczni, śnieg, chorągiewka ---
   const wpisz = (el, t) => { if (el && el.textContent !== t) { el.textContent = t; return true; } return false; };
   setInterval(() => {
     if (!ST || !M || ST.zamkniety || document.hidden || graOtwarta()) return;
-    if (ktorePala() !== palaSie) return rysuj();   // zaczęły się albo skończyły czyjeś godziny
+    if (ktorePala() !== palaSie || przed() !== czekal) return rysuj();   // zaczęły się albo skończyły czyjeś godziny albo ruszył sezon
+    if (czekal) wpisz($("szStart"), `za ${Z.zaIle(ST.sezon.od - teraz())}`);
     if (wyb) { const h = sk(wyb); if (h.wl) wpisz($("szZar"), licz(zarS(h), swieci(h))); wpisz($("szKiedy"), Z.godziny(h.swieci, teraz())); }
     for (const h of S) {
       const x = guzik(h.id).querySelector(".czas"), q = Z.zegar(h.swieci, teraz());
@@ -1475,6 +1484,6 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
 })();
 
 </script>
-<script src="telemark/strona.js?v=cfcea51"></script>
+<script src="telemark/strona.js?v=20d02cb"></script>
 </body>
 </html>
