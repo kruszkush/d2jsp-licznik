@@ -81,7 +81,7 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
     if (last && last.focus) last.focus({ preventScroll: true });
     load(true);
     dosylaj();
-    if (typeof window.tmPoGrze === "function") window.tmPoGrze(); // mapa „Szczytowanie miesiąca” (strona-glowna/szczyt.js)
+    if (typeof window.tmPoGrze === "function") window.tmPoGrze(); // mapa „Szczytowanie tygodnia” (strona-glowna/szczyt.js)
   }
   // Skok z mapy (strona-glowna/szczyt.js); gra w oknie sama wraca na mapę przez tmZamknij (src/d2jsp/map-jump.tsx).
   window.tmSkacz = (hill) => open("?mapa=" + encodeURIComponent(hill));
@@ -133,7 +133,7 @@ body.tm-on *,body.tm-on ::before,body.tm-on ::after{animation-play-state:paused!
   window.tmAvatars = avatars; // dla gry w oknie (src/d2jsp/week-table.tsx czyta parent.tmAvatars)
   window.tmGraj = () => open("");
   window.tmTabela = (k) => open("?tab=" + encodeURIComponent(k)); // klik w lidera: pełna tabela w grze
-  window.tmOgladaj = (gid) => open("?ogladaj=" + encodeURIComponent(gid)); // ▶ przy rekordach skoczni i skokach zamkniętego miesiąca
+  window.tmOgladaj = (gid) => open("?ogladaj=" + encodeURIComponent(gid)); // ▶ przy rekordach skoczni i skokach zamkniętego tygodnia
 
   let timer = 0;
   async function load(fresh) {
