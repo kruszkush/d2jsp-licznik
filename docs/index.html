@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Telemark · d2jsp 16.6</title>
+<title>Telemark · d2jsp 16.7</title>
 <style>
 /* CSS strony licznika postów (d2jsp-licznik docs/index.html, wersja 15.8), skopiowany raz 16.12.2026 */
 /* Strona zawsze ciemna, niezależnie od ustawień przeglądarki (Mateusz 23.12.2026) */
@@ -655,7 +655,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="szczyt-znak" viewBox="0 0 64 64"><path d="M4 56 27 20l9 13 5-6 19 29z" fill="#2f9e6e"/><path d="m27 20 9 13-5 4-4-4-5 5-3-5z" fill="#eafff5"/><path d="M27 21V3" stroke="#1d5f43" stroke-width="3"/><path d="M28 3h17l-5 5.500 5 5.500H28z" fill="#f5c542"/></symbol></svg>
 <div class="wrap">
 <header class="top">
-<h1>Telemark — d2jsp Polska <span class="ver">16.6</span></h1>
+<h1>Telemark — d2jsp Polska <span class="ver">16.7</span></h1>
 <p class="sub">Skoki narciarskie forum</p>
 </header>
 <section id="cta" class="sd" aria-label="Skocznie dnia"></section>
@@ -1055,7 +1055,8 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
   const bier = (h) => BIERNIK[h.name] || h.name;
   const p1 = (x) => x.toFixed(1).replace(".", ",");
   const zapis = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const sesja = () => { try { const s = JSON.parse(zapis((PROD ? "p." : "") + "lotnik.konto") || "null"); return s && s.token ? s : null; } catch (e) { return null; } };
+  const KONTO = (PROD ? "p." : "") + "lotnik.konto";
+  const sesja = () => { try { const s = JSON.parse(zapis(KONTO) || "null"); return s && s.token ? s : null; } catch (e) { return null; } };
   const ja = () => { const s = sesja(); return (s && s.konto && s.konto.uid) || null; };
   const graOtwarta = () => document.body.classList.contains("tm-on");
 
@@ -1415,12 +1416,27 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     if (!r.ok) throw Object.assign(new Error(), { status: r.status });
     return r.json();
   }
+  // Konto zapisuje się w przeglądarce przy zakładaniu, jeszcze bez numeru uid; po weryfikacji na forum trzeba je wziąć od nowa,
+  // bo bez numeru strona nie wie, które skoki i skocznie są gracza (osk4rr 25.12: „zostało 30 z 30” po 25 skokach).
+  async function odswiezKonto() {
+    const s = sesja();
+    if (!s || ja()) return;
+    const headers = { "Content-Type": "application/json" };
+    if (!PROD && zapis("lotnik.haslo")) headers["X-Lotnik-Haslo"] = zapis("lotnik.haslo");
+    try {
+      const r = await fetch(API + "/sessions", { method: "POST", headers, body: JSON.stringify({ token: s.token }) }), j = await r.json(), t = sesja();
+      if (!r.ok || !j.konto || !j.konto.uid || !t || t.token !== s.token) return; // w tym czasie mógł się wylogować
+      localStorage.setItem(KONTO, JSON.stringify({ ...t, konto: j.konto }));
+      if (!graOtwarta()) rysuj();
+    } catch (e) {} // brak sieci: następna próba przy kolejnym odczycie mapy
+  }
   let timer = 0, ostatnio = 0;
   async function pobierz() {
     clearTimeout(timer);
     timer = setTimeout(pobierz, ODSWIEZ_MS);
     if (document.hidden || graOtwarta()) return;
     ostatnio = Date.now();
+    odswiezKonto();
     try {
       const s = sesja(), proba = AKT && AKT.j.sezon.proba;
       // Token idzie tylko przed startem sezonu: miesiąc próbny widzi jedynie swoje konto.
@@ -1484,6 +1500,6 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
 })();
 
 </script>
-<script src="telemark/strona.js?v=5a07991"></script>
+<script src="telemark/strona.js?v=f20df40"></script>
 </body>
 </html>
