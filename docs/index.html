@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Telemark · d2jsp 16.7</title>
+<title>Telemark · d2jsp 16.8</title>
 <style>
 /* CSS strony licznika postów (d2jsp-licznik docs/index.html, wersja 15.8), skopiowany raz 16.12.2026 */
 /* Strona zawsze ciemna, niezależnie od ustawień przeglądarki (Mateusz 23.12.2026) */
@@ -204,7 +204,7 @@ aside{position:sticky;top:16px}
 .playbtn{font-size:22px;font-weight:800;letter-spacing:.06em;padding:16px 40px;border-radius:12px;border:0;background:#f5e050;color:#1b1840;box-shadow:0 4px 0 #b59f1c,0 10px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
 .playbtn:hover{filter:brightness(1.06)}.playbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #b59f1c}
 .playbtn small{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;opacity:.75;margin-top:2px}
-/* historia: rok i miesiąc w plakietkach (niebieska, fioletowa), tygodnie złote plakietki obok, zawsze jedna linia */
+/* historia: rok i miesiąc w plakietkach (niebieska, fioletowa), obok tygodnie: złote plakietki nart, pod nimi zielone szczyty */
 #histCard .head h2{font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink)}
 .hm{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .hm .ml{display:flex;align-items:center;gap:8px;width:300px;flex:none;font-size:14px;overflow:hidden;white-space:nowrap}
@@ -285,10 +285,10 @@ aside{position:sticky;top:16px}
 .chip.chg{background:rgba(47,158,110,.12);border-color:rgba(47,158,110,.5);font-weight:600}
 .hm{gap:7px}.hm:last-child{border:0}.hm .ml{width:auto;gap:7px;font-size:13.5px}.hm .ml b{width:98px}.hm .ml .chip,.hm .ml .e{width:132px;flex:none;max-width:none}
 .hm .chip,.hy .chip{font-size:12px!important;padding:3px 7px 3px 4px;gap:2px}.hm .chip .cup,.hy .chip .cup{font-size:16px}.hm .chips{gap:4px}
-.hm .mg{width:132px;flex:none;display:flex;overflow:hidden}.hm .mg .chip{width:132px}.hm .e{color:var(--mute);padding-left:8px}
+.hm .tyg{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.hm .e{color:var(--mute);padding-left:8px}
 .hy{padding:6px 0;background:none;border-radius:0;margin-bottom:0}.hy b{width:98px;font-size:13.5px}
 .hm.gl{padding:4px 0 2px;border:0;font-size:12px;color:var(--mute)}.hm.gl i{font-style:normal}.hm.gl .ml i{width:132px;font-size:12px}
-.hm .mg .rav,.hm .chip .rav,#cupTab .rav{box-shadow:0 0 0 1px var(--line)}
+.hm .chip .rav,#cupTab .rav{box-shadow:0 0 0 1px var(--line)}
 #cupTab th:first-child,#cupTab td:first-child{width:44px}#cupTab td:nth-child(2){width:230px}#cupTab tr.lead td{background:var(--goldbg)}#cupTab .shelf .cup{font-size:22px}
 .leg{margin:0;padding:0;list-style:none}.leg li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 .leg li:last-child{border:0}.leg b{color:var(--ink)}.leg .cup{font-size:20px}
@@ -300,13 +300,12 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
  .sd .pas{flex-wrap:wrap;gap:8px;padding:14px}.sd .kiedy{margin:0}.sd .playbtn{width:100%;font-size:19px}
  .lid{grid-template-columns:1fr}.lid button{border-left:0}.lid button:nth-child(n+2){border-top:1px solid var(--line)}
  .rk3{grid-template-columns:minmax(0,1fr)}
- .hm .ml .chip,.hm .mg,.hm .mg .chip,.hm .ml .e{width:auto}.hm.gl{display:none}#cupTab td:nth-child(2){width:auto}
- .hm .mg:has(.e),.hm .mg:empty{display:none}
+ .hm .ml .chip,.hm .ml .e{width:auto}.hm.gl{display:none}#cupTab td:nth-child(2){width:auto}
 }
 
 @font-face{font-family:"Silkscreen";font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAACDUABEAAAAAc1wAACBxAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGlIbhAAcbAZgAIQ+CFIJnAwRCAqBpxSBkiMLgzYAATYCJAOGaAQgBYRGB4RMDIEyGwpmRQdixjgAMHx2yMhAsHHANtNLxf/HA02GJOR7JKprV5NUnRSjxHppZpqxPWeO2JpuP0Isn3Ov4hHC4zgO9qdWap45dxcvUZxGXXw/8Nxb3aV/w6i27p5poYiio1hQTiyOIYq3OJ9tR+9p4zYLR5R3f208FD8D20b+JCev/4CnvZ9U2MkZjQ7u4J7o7SzUVNVI6WwIJOW0uo52Sqs/fYh/f2+bc9/fTpMEh7Kb1TTXFbYVR9AEiTKlKSzGo4jHYzBd/Q+EJMSMdcuq80ykKr90zV3RXfY3/0NBa9t5xEoiUaqEhj+mHko5eD5t6TpQVEAKfOWHb3YDZEAdGUEKSr71FbWLervqaY2x/5Z+flXd2D0jaZ+DHBLaRchcZgPHuR9cv8N95J8g/qbZ0vsBIkuW98HTVBltFaZD9UlTBkImywPyEPAXpbZ1WaksC7Z0eA8kIAHRej2HDmOnmSDMsT4kRFxZZaPdY2avJsdX3SI7V/XTmIYWUjkRYUjoh+wiM8j/2fTf9t7Ryk+2P9hBhdgBKjp94Cq/aINFubqzM+Od2bWeViaB/UD2y3u2P1j+4NgBzUrWW8uBhwGG7hNBlxQN9/lFnaohKpr0qcqcNEWXx9H7S064bLOOjnhfc75fophbX9tkyWGC6uq0g+Ia4Rrf+9t9X0tNVZfKWSNjQRdlgVW5JK/2zDG2agP0ov/bWAWDg50ZaN2PM4IwFPbH3wNDiPARIRmi4IX4iEYS1SFnnce66BIWIYAI4TvrnPPZ204ACY4bmgVFJECEB4BWywEIc86t6HpUVrk9R/HkZ4FhQkBAB5EAKKtpNSgtkOHHjazIiobTWPAARIQymlxASYNMWUqpgErjkwrIiBNyu3pTV1IAsb6o3cXgr+9E+QUjfPRaG+Gp3kuExi9FSwBGRdyXhsuxUorKvruRqW2kpIrkqiTK6jy9djO9QdnOlqW9jNo0MpWv/iURH9GAa4r2DqnlDW/Y70xcecMbanqzfTWDj/Ah1yk+Sp8cxcOEc/gmIq2HfU13J/Bl0Ginr9T7Z96j4OT7s2Dc/D87zEAEtD3wcrqKBUZ3kqmlI7FmacVoVWB4O9VsRHPDCaNJC14d5GTwgblnUgCEj749HcDOb+T5g6HIoRLXI3EtPAoHyVf1eAKtAGB/pRhdLv25vQA4LICB5kVdsajKKzOIHk8Oj4icNVcDaekFc1x3jVgeK+K6cr25/pweZ8S5ceuDetoR5Dg23CxOHP8g2PaiLlxPrm/a9dL/AcEAAP+X/FG9nUfNaAB4eG5O5msqD6aDAEYAP6fDIeu3Sbc0FPg/DkebZKOZ9jqj3SYLLTLDQePMMdYs401wzBFHTbEZEZOQUeiiq26666OvfvobQJcpcxYsWbHmwJETZ66Wmm2ZUxa4yo0ff4GCRYgUJVqCREmSpUiTp4BKoWIlKlWpplZnsZ2WOGGMyXbbb48Ddtniiq3qrXXSXNvctMNxQw1zzWkdprlliAbrjDDcSFPxMVhCPAIiUp0p6eiktx566kWOY0iPPmMGDjFiz4YtOy7MFPHizoMPT958BQgXIlSYeDFixQmSKku6DDkyHZatQqky5Wrkq2Ui12prLLfSKit0vgae/5uXocvSiMxSA0THvQDKKHq2+aI19yyKQSr/RV/5fhBZu4Z7t4b28NOzOKL7FsfSvHqFevrPZV7akR4ba8E7cEN7LYgwuhICqtW4hEKt2hIFUp8p2/cK1yWixOgy3e663Jq6AeX+qWAblN1Uw25PWzoYMDpq/RMLZbd1dyauPxEo1bVRirrRKXjqT0IrEjULbJESJPTe3QQh2G6tkVq4egrLP9tuctgf9dGKtygedn/5ldOZ5q3y1JctkiI244XNW5Bcb0s13RtBc01soif8cHU6GUvzX+qA6UddVzm0OWYrWE3GEBYuA+rYHIHnHjw4+lYdNsjKjeWLdO3LiO9KrlVpQqhTgEQIYUC4HxFUF0pUSF9gnmpB57ZHNwc3Z6wNkKpEi7rrIeay3jhhIa8D4wUNJ6FV2oY6sTP3DaWp/l9MRJ7MtGB5x8dtk3aD12CDIB88JAw4YkYXVKIDg50WNNnAT2+YUwH8egnajCHtJPokVQyIyytcjq6ZNKJnO7IKjKXYay7ORGusCvvuvS0fsOxyCmxdV05CwQ2YR+k3jVrqmEcopOU0qkfIuE2iuC3oGXpvHCVFmruIlh245NclnTnLMlW2vTVqw3t7LPOQ6aDw0/w6JT4glVQ8rqrJX+fMBXwaPjd+1iBwWx6bS5RrJm3TqAkYpfmq7M6BXmKItX2fWdcLL3F6PdUhmtnxa3vnorEpFQ2NkRF2D4ZDuQJSO4IIns1Rd9m7oL8MsquC4qxzFBth7pr/xPg2f2J1WVICwwU0L/htZ8DjMLouP4pJWTuJvNwMRNqDEJxaktL1PktQZGjZ94TmpI9rDseglZN4ld2fwEZxp3DOwQDxOUPqHM8P+L9z9CLgcoGMpFOSaRiBLKOQYwrkGYMCU6HINCgxHcqMQ4UZ0wNoFs4TrVrb9yoV5GvNuDGZsmwSzm/ucFPb+fu+VVHQI9gZSH1xptoKEmtYxToqNlCxiYotVGyjYgcVu6jYQ8U+an0EmS1bGC+OZCvpatd0EztMih4hd9kEjIPxJDx/CpFhGzndrmlSt/f2+bSBAGbeaXt2Zwvuzo/pJKtpp+8/hlDNPEpr4KwvIN/cn1qiqDcolqch4VD85GVCnAMAbs7rZF6kJODvywoyK8MgJsEN+g0qWaN6MFuyEdgMGeeXlm+Rqey+kipUQGPN7Fxp/htanUvij83eu9xcu0lk5+57XLwDEGSeReYfnPmSsy3nWOycNCMTmW02jyPZj0qldQeaOZmK8HVnWS7v/BnT21Uj5/LtfHD77bxJaRpykzqI1JWLVsc9z/vRdC6MsVZUpjpPMiaqqIyPWMlyUtm5/KyDNGkUkwOoY9LWfqN0WmtfxzqmpKx6ErGsFVieC3NfkWI/bbK4I5QcAPFlNKbmelJnJyc2HUuYXMMDINOUy5ETB/fJg9vVX+elr2RWrVFnLc6FjK2oubZu5RcYL5UtMS9ypq3wR85PyoG86fhzTqznMtFzEioVlK645Az9ttkNXmZDlScp7liOeO0Nd832xtc1tC33dd8AuzB7+ptgH031JKQdYLMRWITGiske3CpBoDTI8E8m7OxFgO7DujgrlU5aabyNbE67qztd2H8XQyxTYLSbffmsThqLmjEbnIU709h1oPHvau45ZrUXIalI4L0gWfxRi3U+fGeYWU2Ozv2dD5BBekXWfttDsL3Ao4uC6KtUMmgaNWTRY5R1kUedRU/QArcDPmVFE8T6AMYZQWJQCMYkI0j1AUwzWpxJtwjwP9BOEWT7AeZSBPknCYSFFEGxH2ApRbpsGQNZhRqo9gGsMYL6oBCCDUbQ7APYYmTazmEA6/AWuv0AeymC/pMEwkGKYNgPcJSi08ZpuzzSaCa04uZwdKYY0bPY8wajs/O0nSYKYZEmtUwDqwl5onHteOLG8TRb4lfciSvs08AhDRwn5HXFk+OFZ8cLL44XXgXBLQ3c08BjQt6ET8cbX443vh1v/AiCbxr4pan/047A+9ubvlnQp8PJsIEp+rp9dFNT/cw3e1WbWYOYppfse9/y7Qn+n0IAbgPQK3TwkDwgWyHMmIgeMV+juI0yg6TLPPH8NuCwt35bAJglacCyPaAcJerCgxJoNor4Y8dsBW6dIwVpSUmWqM2Lng3PFZhBZ9iynvB2ZS2igCsbKlFdEswoVh24DbdS1gWOio0RqU3AlZdqHyowmCEvIJSrCI0fwlILJkCa9cuvioW6fLIMQYAu60ohfFMdoR5u84mlSJH8kQD75kTxFrp9p4Mi3krLtgsSkBp1pitndci5tGxV7BnByVQFYfg800YfhRqcslgug9pTRqDhYIZM98+eT9gkI90+D51U183V7YZNmbbUaiwFu14rTSIGw6JeWUlLWIiqssQy3WYCuA6QJTa79HegK67udlrIZD6S0GTEclEShUWaBN9heERM7jiB08wJIS+VRAlmK6RACt7E+FOr3gWONSsYaDmK/0VMEVtLaiUuoao1I2qLcqV2qRLMueiFUUpXbYrofR+idlVyj/c3txC6hfyiSncNAfsBpDuggkX+8DU3sHWqcFJT7VMjXhttkMUmUpQIzmdIRKGqWIpwGOaMKYmVgj+YSX9MiZV6IjbRSAHhGHFcPfy/WHosXHrlz5RkUnMAVlM0MzE66O99X9rud4FA0T8j9DJXM+IclGzoejyuVpVVdf6hjoMeypCLBtzEGYktnkeoykgdDII74iWFyOscJLzSETJC2OGtDfy4kUiLvYQtPRDOFxDeJtlxNUJa8zIGtZphiaWhRSmJdaRUpQUtHEb976pwpTQMxCE0no26R770NaxNOB4KUYwqUeumB5FgCbNQraTIHynKUdkopTburx4q6Sh/4AVMdhaR7Zfdn17HJ48FWZ02NZTJQlEhC1Nd5zlXyE041gvCaRWjnvZ+SH0yDjUUnd7teAinSeEJp2wTk9y2MWmUHApzhjbc30JfJLOqZzrSZORDXrk2sEZSIgTFiIZrdBFUnyljuxezBU/Ov0TaCT3+kY0jJfFZgahM+Rrk1UImsYNXL2qlrRDjb7XU/y4Efz4zymgpWP42nG765IPVrwRoes2xx8ow0G4yNyNQWuVzazLq/WPH7FYR1GtDmCNgctRhq4Td8j5POkGhKGSTjqxYk+cQ4OR0KxXpwr4Mnz1xgrvw1xnylU2+ElrPyt1+VlR6aEe5JV6qRk1GGIRz8IBCnp+qksaazZ/Bc3KB9eKY+voc+niGbPfp7WVTsKLhyG0Jnia+fEqnJ8S4D0M+eJHYH/hBR6XYWT5SCVYTP5FC88XnEKXrVFLpxInlys5E6lraNj0rrow5q3ObqmWotMO46A3908cys3etYw9vEaHo3FsCJKvioOXpd09s84rDrzSGCRkmTMmnBI0zhQrkDRvltlZo9tqneFAES7F6k2/0y2kLtCUJYopLT9wPeiSzHfhJ0BhxvmPYcqnX/g9LhGU4XIW5GRnNgEsO7ZDR261I5mgOAz98e9pa0tzyu3ksinwG1UwEjOvA87RlgRoTT0piWwpXxvLDFoggLDDA1WprC4W/I2v/WULxGLEcBAM/890Py0pA/KT05Glh6pYt84eDdjtfXZNW1S0Y/ul0LxMEaBz5ONTXr5/YGKjpQnvw1tQ/Tsty23Bt7zZNvm3m+K3T3qt6gG5f3SAj1QYUAqJ22lkXDQq4ZIW58HSql0WBOttJqiuA7Oqznz6NPIjPlGlRV252oVarVPFnvHRiLjFN46IszfuLotCqQjpO09Uq4cv4YV4OUoEf6k1CwTTUr0aKGxLUct5oSAZZKl9m6bpPytqMharYeCRc0XyUUIJcaRcwKxF9tR7fqxmqnWUL2CyQKm8Egy50SubfpNrnLOZCfovs1C4XMsHzWKq16Q+l5TE09eLBoWGB4LNjYtSdj7NJQYwaIU8VniItViqTO5DKwq0ZP8TEZ2X0lMxcoFrn5YW7x7UFORtok/2c2GOoxTBpDU+icA9zEkafHA30Cfdix4yDvcM9Iw4o6SkfV4Nbmj6+8N4ZfI+1JRaCWJnkMe0vszHi1o3YIt6SQBp5lZbIm4P2ctp3Uamk1sK9RXPN27/i65iTgXkhVJ9h1sySIwsbDnP0KUBLVnuDtam+NsjdCpaWMYcID3nKXwsXnsKpwfTPbiKKPq7DuBF8G4t4hgMvQmEEgbWU93wdfdNaxGvD0TOowYvJNIw2viuWklW2tFXFa54FCmWlOBQV82rSluqnyiYyLnwZb7e7qhVghO6NRNrk4+hCxL7O6aLvJdrHTM36lfXSbOYEXm/bPHxBh9TwoZHdhC6z1buvhrmMxzPkNX7PND5aN6Z3PrFniNiNYWF5PRefu+yUlAAQBOc1AZN7ru8iUuv6Ln8vbFJJOvQCgJ50FsM8GEOwa2FwdrFhzi42zNnFs8Fhc6ZJHjV0jjIv5yjzco7KoApPpgJyU3NTc1Mxd14YnMfe2FOgmJ5zyiZZ6U1ubW5tbm1ubbKvVmdABmWYO5CcF+bOh6b01O/AWK7S3A1WB3P+n4zBWY0HkeURnKepS3D5d4Jh8OjtPl+nPvqKuMEnJggADgEADLgKNAgYw76LGe2sS8T2kbeX9VfyCY4IFo7hN5Qlrc26hGFtYhV2d/E2bO2HTckFh9pCsZcIYMPghn2gRWa9UCIv49xP+UOtYyD9A+sb4ARbiNSBxFNQfICQ4TDYy5hf/OWMhFv6ooon5OdNAe7UlNmdN+jXy44N2wuZNPSb1YFXYAbcZuFq1mXvIdwxxz4Xl0udVH3eXOY4+2iM+7HLBWY+l7Xf+KeuLd550c78zHN6X19sNwa4mOiavdi2OIn4vDXudbZW1V23bndA4xR/7Hw++zaHl1dGmL2l0SvF/99cOLHwK6M85nwS7oO+eV6h+sY9uKievpWjCCt6mK9EgvGcAPyZtzLv7rCIn2vuuRZMmOab9PtIN7dlAmazAy94IZds6/d/ucNR8loQOEitK8EJuD5Cpp0qlSJG841C3eGrm3xfpUlr2aL3Ic/2BZjVQGYZMaffem4FRlSzYcDL0yk65uiRG0fiGfce3+wC0085KTiyM2/wNCSCSpID7xBnEnEfLHOsMMOshhTB3Ic9SLsQUlgJob7skvV/7b9ZnkfRblC530XwSRFjUtOv51/nMQJu4Yu15TSrE6LsrwBVfRbdd9vtK8rN7aVmL88ucQXJckkTwm31kJqCttBsdytSwNNAkXd0pAW42ZNfwgIj7bCvIuAEcqcim8MunWBWf455/X3R9V4QKeZCCFOsagycOrtVMPOzlCKz7HLxfeCSqaMiKYJZ3HArxAFPvwuKs7hkUj870p024ICYGmD65cp9AJMuRrMMi+gZq1s9zeVMuR+1fBr7ArMzG4b7G1hfTplqYciwXKJp2mxl/ElnfCqKBH74Jc4c6EQQ6Epp/P5GpZIW/7v737pc0dvc+o0cVfnGxMg5lvrDtu3FVfFzqc21cWf7aD75F2VkPXltyzyxxWs+c17vgCPgUQY8z0ZmvUUcaFNJAKdZYczSM6Cm4l1hHrbI1KIRHQakvxIKjK9aQZRYSsQkt4HBO7e5ordI7gUKEuIiJyvrN8awEzOoonv8/d8gsVDDihGRlvEmPeshjYxOMtkCLJ1qc43bfTDsyT+OLeMFKz+HI3genqEM/diN1Vkr0cBg9+CWIzOGpMmnsvL1TQJbyhYUO8LIURAjU7cPw1CzSPAtkEj02+kGdGvsRa609kbL65ztQ3DDyiVSpyehg5N2jGGHoIN27TEm9vPcQAHh8BMmSsTxeulpdVRu3XTV2pKh8y7yjyk+TVo6wGUmV1OfFaELq/gUVmTun7dvlrF+PYZKfQ5fX8ViHANfjZqt14qVuXIpLsT2OB9tmIPY/VOXxnaeCsGgN8LT6MZs2GjbJfb/nPIYTtpF9uRfiEc++fluWUqeCaTbNJByjiQPL8H6C9pwLJJTJ8OwEp7msAWuiSCsNWZ/mFwCWGyWmzN3AwMpiKziaArNC5YzC5Sl0cHBenjJvY4B3MghZgT7pHU8hvozRWgZnzRjr4xqMrfKGjrTvRX7vvlvom27rxPmyiCaPsJPkJnMrZhzOO6ndOL8lwjhL7t9hW7AFgPtoxeOjMz4nF7TGaryLGNvZwD3eEg9/Zs5+oMnvad8DFDcsabbKKESE3bqjsvFjpS4VeTKvMwDWtts5rIWasudIEReJafs6V63gCScf5L79xTRO/bHIsxfGDoQFkRHDrDovzO3JPt8P9NvtOSYOBdnMzJ+C1677mpv0DrvoqAZssX3qADkLImJxayPyciIjGuEFtsnI8HcD7ziWP/PmVaTun1RIuvJXReWDXI/L1Exe9VTaNJCRAWe4+rC9sMafWfTzlk0IoVXp5dxHRnVKi4GOsD12/oRw90U3pPZSyqbriWku/nXQAcPHKN9LCKJCizyOR8/uplQyNAWLsrniQCFkQWWWeDPWdTmajc+CD75R9/Sm/EdeKiypGhaTFz2eVkBmxh5LPBedxdUqDEGoL0+5syLrqHHyz1oMJvrwJCwAo18OBiQyRopqjl63yXH3A9g3voMbcMADPjx6O7ieWmA8LOq+gB03fn9LySIJ//yLX0gz7hhqkg2l3ha/Fix9145Gj585Fyt3z4A/M0/Yks3DgFruMzDf/kNPANpx22GwvWaxUtcLsnIVRHNI0A3vrpm0J9PrazRP71eQoQh8CrVbLEgctlsJkz2iqPdBIzql+nHEfXnMLVCC3ZflOKdpzGDK0t4p79mmf3zsZR19k+jeM7MevqY/LYQEz9quPv0L6IQB8VZhwd/R2hwtavGsB6rso2aptdfnH/P89Rv9p6P223Y8Yr4/4CzGfaVMDkuAAmfgXk8d1LmXN1GQZP99nuO0CjN4uO8fJkCIQUuZKZDkbyHDR+tYNPjCxWHHWycEVw1FQpjlmiWZYjVdqs9euKdSdHIrsc+drTDjptQi9994HZzwVm87PO2V8yC20cyCiqJ1ZucactwiK2zFoAhDnVOgw+2xiZL79n8dlFe94YEMQkFltIgNzEaD9z4K/N4lB+FbIoPQ5m/6qaeslsLHbOtxTMKG7G8B1Sq1FsEtLSKb3Bvn1hQ2BlHwq9KZzRF2SJlwdvcAFv7Ana+CSepNTUDq5YY5KYJd2rXqjDPYSjzszq3DusFPkO6ymj+RsDrk/6XcrXcg3O0NteoVcQn/wIQ+eTxdgFUjv58WZjmmYARosLIY5Ols4+8VRRP/rmTePL2zx9F1gF26+goWTeX/YPf7RQmBrVU7PM8hFtDr0kJZ6ZtN50mhNUdC8Hb/XnlDkc8SL4FeTvgxEo8wo/EPc46u4XHo2ojz4Iuv9zOIk2cjWxmYJMe4NVweMAxRH2MIFcVojIwAV16sR5kNz5+FUNlYFXA+UixO9f0Mh7ChuxgbPQYc31XIUqxEgDG7HtvTweY8ZR5u/OVKcMmBw+XG/mxuQD1Lxw2vAyQnRpzVMDgqBvWPE0e3DbwzcGdc+3I78D/uv7Y/B8vKbXGYObpQy9YVxJVEF5YSbd3PGW9ioOkSpuCY2Zf4SckKrIWjZv1TUcuU1fT4gpuVy4wpDe/qTlEyB/UfrLv93AQnFr1831vxitrjNljMS/cMLedZEy+yOZI8qC48l0eYwAj45sifTb2UYVgaghaVNa6j8dpv+taOHBUWAb6iXLXgeRnPp3u8gfgimkfak+2xOQ4nDzSWRIkpS037g84WaKOhj4XM3IgPOiv6RnHToHDragfq/PvBsTOqZirhw9X8UuwuQB3SxrnqKsc8mFznVvs6bAPw+32g4nrteNHNHcZipIjES06OfaTwTDwBQBf5wgB87H3ur9Co0ZXNufIC5rYYm6rMSON/DkY4WI/vWEPwf/24rqOPrinaVro6Bt7VsRopd59gZ/5qA9caU+oLZWDsWcs9ndJPvd8SzRneVz4aePc6o+DvzYICyYm3IYw5n6Nf580QDiVeiHyQDXdyoGNW+ngVWOBLclXkeVfiALQGZdN7RXa045fdspGQPvthkArmnS3Vem4DFWdqVXf5iHLP5VxPsBW8NjBWCbxuOCRmqrYovxP+7i2fOTMc2hT+hyJqOr7UvAuLzDLKbW1bRHmVS6VvdJDs1C/K7w7K9nDm9LI+QaoAaEhOoTUoKVQLP3UzW+V13bUj8C6ooyDAPsXBMyB3A0Gj7nEr/ep/7GP2NK6JYoLkeznnWfMcNx0iX5vmGWXGLdzHRBRmIw8Wv3qvbVrkElbBe7PcR2GXGrEccr/rv2ZJM907KeTOLy//YKao9xMorULqfQtJbbnad+kygoUzAcA+oGjQue93D3tX9sHHSXt5IjRo+9HBCB+X3WPhmV7Ht9ESvYlAOxa/q0EgPvfC1Vt4MlU2XkBBnQBZkRv5v1YMibRZu/fz9ulhqbeJwfSyjIbq0kJJ9JIPVAgplbUvrkS9ahVaEsdn/yxrbTz1cYXriBrSPbI1zDWqcg8zhZAwY1YHMhQuRDnSuuC6qANLL7w0tgyl6zKqKwNtoRqsZy0qrAgxMQrWjuXVJPdCI8ODJLEqGoo2C5XRqGRqzPATx4MhoU0EwAjFmRgEECkEIs6MYCOWDEvIV3T+yUMRWQvYbm5/BIeAxtfwpcgzRcM006+gncBxerq0Gq13FjneXG+GiWqcbCWVblEOfhV7BeZlkYLEiGewjLNpamoVLIUR6VIPfm54CehqYH4VZbL49iyYsOGLXectV9o9uubsGqG+tI6HBMNct9FoMPLO7PkqOBj5zE1PxLONtuVKEq4e9/dy7a51jrjP+fdNPtkihyc4thZljkJOqjaKdWPUcpVSsnkq42vA6bYX127xjekWqREVq6Xx3P5qlTk8ohVc+VUCh3m7QLrVtZ1U4z9jWrnF3Ye7NsAA6eckGeDfBtNZshIAWOvmFA56bQzTJkxZ/GrEcILc/Op+mohu1+VcPFFrphik83svZuof/4urrqm2HWu3GbS45vbF6BEmXKlKlVYLFCQKsFeC1HtilFPqy+HiygLDRrVT+Dn0+v9JrryZq3atFhCo12897P5zZh4fgMNNsQgqdJm3Jff2k3TCyz8RQBiiv7/+t766BuGWOLhq2++hw82AnSi1E9/6/Aso2epI0aRE+jMm06E6LCFHymZLDm8+DjqmK222W6HNdba7wA+CX1io400zljjDZPtpeH2EUaEEWZS+Ggnjq4Bpsm1nG/EEEVCUpKRnBSkJB1M5G+Cm2657f6gvrLExsbP9ZC2m7Fn/OM+jfnaUBTA+6tfhMg40mfa27iI/6XN9ar/r3JenJtfXxeF4DvYietKygv4wCFcoZ0zwj9xcstuJ5qYekE/2/a8TtshnG5B/4LZdsZt+rxOEkYSn2XM9BGcm3i6RwzeHRhSAumz4OPgZe4SCwFPBjQ69u1mn39SIhQwk9pOEe4aELDdpz0UT7dbNBjUmcfzX36d9kveZsh0EzAKs51oR8AmtNPc+MIvECBgBgAAAA==) format("woff2");unicode-range:U+0000-00FF,U+2013-2014}
 @font-face{font-family:"Telemark Polish";font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAANoAAoAAAAAB+gAAAMeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAdAqEUINmATYCJAMiCxQABCAFhgAHZBu5BhFVlI0UXx3Yhkju2JtqKeuPqZRyF3oY1rgidTStXHKIozTp834XD//t9799ZuaKfhM0RBLJQoEmYulFtGRCYnWiREL+oaCJ9Kk8+MafFxh/2CY16AHiqEkXABataYCNWhlgGQdcAhucg6f9o5JQTUFI2n4Q2Yxn0b2v/latamsAcvNe3/u9pXasHSRAEU08FG3gAatAIQuBZoluETtwfUvCT5PTt6hSwCFI7Ty8a6LE21Iva/IfFhCH6SsnQULGpiywqbhHRq2kRBN7sYqb8Xa5jBK7MY8b8cqkwN8ojNZt2ncUISRJlhVFpVKrNRqtFnRgHUfxGQfNguCgMSSw0lig1LZJpszXpWy2erXN6rVwfxnyEIMh9dHLP9jfjoEYPI3e6fAoLQ9pEIYXLLnQG6pJFAR+KRBzAGt8wK+aCIvmofRRT3cpHDeDrjkEXMk9Y90dBKpNE7Hp0rGd6707BCOqhtzy6z3MaxKzVMiEYhokCzeqy6LiYI1uV8gP/9QsxPpi4XGuVG9/be049a4eohDL0+bi+umJ6JSXsLwbual93i5BIDh1sa0jZ/61Of8hfi1l8d2yTn+d/SwFzetr1ZcYB90iQLdNCych8IWCILLxN0Cgc1QBCeT03gv962SIhxXX40njWXxywfX47IgvsigdPjkIxcPx+I8nc3yMTz7Ed2an0/3QjVnkbZcwCvSmk3gkIM8/SntsXWjfh+0Wqb0Kl3+4CCPPoRu5Mix03pFgHkN54wN1p850JoyasaJVfuQBeeZy32i387a/PwGBUIo08yFdEq00GTK5jjCiQk1IVJjA/nMVlpz/Wi2Vp+l4PKF3BXrTSeyuFsjo2XKEq6d58Iqto7byPnez0Uhqr8JleOV0JJllAsGZdyNX7fnOO6JhpGeK6+YpnGinXiFDgkFTkI7yDTlTjW9GQd84H0igoWuV5h1u5nDIbquWfPv4+P6ennJk9BfvaYx9+qRA0wC5QJOhcHjb4Uwpt4PD6ugHDNnKEnheRyT/I/seJaqoo2nus+QMcR3K9lp2vgaPmouZ/+Zafzf2KmZOAAA=) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
-/* „Szczytowanie miesiąca” (szczyt.js): styl z przyjętej makiety proto/walka-o-skocznie/szablon.html, wszystko pod #szczyt. */
+/* „Szczytowanie tygodnia” (szczyt.js): styl z przyjętej makiety proto/walka-o-skocznie/szablon.html, wszystko pod #szczyt. */
 #szczyt .px{font-family:"Telemark Polish","Silkscreen",monospace;text-transform:uppercase;font-weight:400}
 #szczyt .zyb{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
 #szczyt .zywo{display:flex;align-items:center;height:36px}
@@ -481,7 +480,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 @media (max-width:640px){#szczyt{margin-bottom:12px}#szczyt .zyb .l{width:auto}#szczyt .kar .playbtn{width:calc(100% + 32px);padding:4px 6px;font-size:20px}}
 @media (prefers-reduced-motion:reduce){#szczyt .sk .kol,#szczyt .plus1,#szczyt .zywo .l i{animation:none!important}}
 
-/* ciekawostki, poprzednie miesiące, lista skoczni na telefonie (makieta) i oglądanie skoków zamkniętego miesiąca */
+/* ciekawostki, poprzednie tygodnie, lista skoczni na telefonie (makieta) i oglądanie skoków zamkniętego tygodnia */
 #szczyt .cie{display:flex;border-top:1px solid var(--line);min-height:32px}#szczyt .cie .l{color:var(--mute)}
 #szczyt .cie button{border:0;background:none;border-left:1px solid var(--line);border-radius:0;padding:5px 14px;font-size:13.5px;text-align:left;animation:sz-wjc .5s}#szczyt .cie button:hover{color:var(--acc)}
 @keyframes sz-wjc{from{opacity:0;transform:translateY(6px)}}
@@ -582,7 +581,7 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 #szczyt .zas .obr{width:39px;height:30px;flex:none;image-rendering:pixelated}
 #szczyt .bz .kup,#szczyt .zywo .kup,#szczyt .dop .kup{width:auto}
 #szczyt .pol[hidden]{display:none}
-/* poza makietą: skocznia niczyja, zamknięty miesiąc, ostatni dzień */
+/* poza makietą: skocznia niczyja, zamknięty tydzień, ostatni dzień */
 #szczyt .sk .czas.z4{color:#7f86ab}
 #szczyt .sk.moja .czas.z4,#szczyt .sk.wyb .czas.z4{color:#3c4068}
 #szczyt .kon .sk .kol{filter:none!important}
@@ -655,11 +654,11 @@ details.card summary{cursor:pointer;font-weight:700;font-size:15px}.side summary
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="szczyt-znak" viewBox="0 0 64 64"><path d="M4 56 27 20l9 13 5-6 19 29z" fill="#2f9e6e"/><path d="m27 20 9 13-5 4-4-4-5 5-3-5z" fill="#eafff5"/><path d="M27 21V3" stroke="#1d5f43" stroke-width="3"/><path d="M28 3h17l-5 5.500 5 5.500H28z" fill="#f5c542"/></symbol></svg>
 <div class="wrap">
 <header class="top">
-<h1>Telemark — d2jsp Polska <span class="ver">16.7</span></h1>
+<h1>Telemark — d2jsp Polska <span class="ver">16.8</span></h1>
 <p class="sub">Skoki narciarskie forum</p>
 </header>
 <section id="cta" class="sd" aria-label="Skocznie dnia"></section>
-<section id="szczyt" aria-label="Szczytowanie miesiąca" hidden></section>
+<section id="szczyt" aria-label="Szczytowanie tygodnia" hidden></section>
 <div class="card" id="cupCard"><div class="head"><h2>Tabela pucharów</h2></div><table id="cupTab"></table></div>
 <div class="dol"><div class="card" id="histCard"><div class="head"><h2>Historia mistrzów</h2></div><div id="hist"><p class="note">Ładowanie…</p></div></div>
 <div class="card"><div class="head"><h2>Za co są puchary</h2></div><ul class="leg" id="leg"></ul></div></div>
@@ -889,7 +888,7 @@ const MAPA = (() => {
   // Brak odczytu: napis zostaje tylko, gdy nie ma jeszcze żadnych liderów.
   window.tmBrak = (msg) => { if (!$("lid").querySelector("button")) $("lid").innerHTML = `<p class="note">${E(msg)}</p>`; };
 
-  // --- tabela pucharów: rok, miesiąc, szczyt miesiąca, tydzień; obok siebie ---
+  // --- tabela pucharów: rok, miesiąc, szczyt tygodnia, tydzień; obok siebie ---
   function drawCups(titles) {
     const by = new Map();
     for (const t of titles) (by.get(t.p.uid) || by.set(t.p.uid, { p: t.p, y: 0, m: 0, s: 0, w: 0 }).get(t.p.uid))[t.key[0]]++;
@@ -910,21 +909,21 @@ const MAPA = (() => {
     const months = new Map();
     for (const t of titles) {
       if (t.key[0] === "y") continue;
-      const mk = t.key[0] === "m" ? t.key : t.key[0] === "s" ? "m" + t.key.slice(1) : weekMonth(t.key);
+      const mk = t.key[0] === "m" ? t.key : weekMonth("w" + t.key.slice(1));
       const e = months.get(mk) || months.set(mk, { m: [], s: [], w: [] }).get(mk);
       e[t.key[0]].push(t);
     }
     const keys = [...months.keys()].sort().reverse();
     const yrs = titles.filter((t) => t.key[0] === "y").sort((a, b) => (a.key < b.key ? 1 : -1))
       .map((t) => `<div class="hy"><b>Rok ${t.key.slice(1)}</b><span class="chip chy">${ski("y")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span></div>`).join("");
-    const chip = (t) => { const mon = isoMonday(t.key);
-      return `<span class="chip" title="${E(`tydzień ${dm2(mon)}–${dm2(plus(mon, 6))}: ${t.p.nick}`)}">${ski("w")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span>`; };
+    const chip = (t) => { const mon = isoMonday("w" + t.key.slice(1)), s = t.key[0] === "s";
+      return `<span class="chip${s ? " chg" : ""}" title="${E(`${s ? "szczyt tygodnia" : "tydzień"} ${dm2(mon)}–${dm2(plus(mon, 6))}: ${t.p.nick}`)}">${ski(t.key[0])}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span>`; };
     const mchip = (t) => `<span class="chip chm">${ski("m")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span>`;
-    const gchip = (t) => `<span class="chip chg" title="szczyt miesiąca: ${E(t.p.nick)}">${ski("s")}${av(t.p)}<span class="n">${E(t.p.nick)}</span></span>`;
+    const rzad = (l) => (l.length ? `<span class="chips">${l.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)).map(chip).join("")}</span>` : "");
     const h = keys.map((mk) => { const e = months.get(mk);
       return `<div class="hm"><span class="ml"><b>${mname(mk)}</b>${e.m.length ? e.m.map(mchip).join("") : '<span class="e">–</span>'}</span>` +
-        `<span class="mg">${e.s.length ? e.s.map(gchip).join("") : '<span class="e">–</span>'}</span><span class="chips">${e.w.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)).map(chip).join("")}</span></div>`; }).join("");
-    $("hist").innerHTML = yrs + (keys.length ? '<div class="hm gl"><span class="ml"><b></b><i>miesiąc</i></span><span class="mg"><i>szczyt miesiąca</i></span><span class="chips"><i>tygodnie</i></span></div>' + h : '<p class="note">Jeszcze nikt nie zdobył pucharu.</p>');
+        `<span class="tyg">${rzad(e.w)}${rzad(e.s)}</span></div>`; }).join("");
+    $("hist").innerHTML = yrs + (keys.length ? '<div class="hm gl"><span class="ml"><b></b><i>miesiąc</i></span><span class="tyg"><i>tygodnie: narty i szczyty</i></span></div>' + h : '<p class="note">Jeszcze nikt nie zdobył pucharu.</p>');
   }
 
   // --- rekordy 23 skoczni: najdłuższy ustany skok ze wszystkich dni; ▶ ogląda go w grze ---
@@ -939,7 +938,7 @@ const MAPA = (() => {
         if (!r) return `<li${dz}><span class="hn">${E(h.name)}<small>K${h.k}</small></span><span class="by"></span><span class="mm none">–</span><span></span></li>`;
         return `<li${dz} title="${E(`${h.name} K${h.k}: ${mm1(r.m)} m, ${r.nick}, ${dayWords(r.day)}`)}">` +
           `<span class="hn">${E(h.name)}<small>K${h.k}</small></span><span class="by">${who(r)}</span><span class="mm">${mm1(r.m)} m</span>` +
-          (r.gid && r.odblok && r.odblok > (T.day || "") ? `<button type="button" class="rpl" disabled title="Skok ze Szczytowania miesiąca, można go obejrzeć od ${dayWords(r.odblok)}" aria-label="Skok można obejrzeć od ${dayWords(r.odblok)}">▶</button>` :
+          (r.gid && r.odblok && r.odblok > (T.day || "") ? `<button type="button" class="rpl" disabled title="Skok ze Szczytowania tygodnia, można go obejrzeć od ${dayWords(r.odblok)}" aria-label="Skok można obejrzeć od ${dayWords(r.odblok)}">▶</button>` :
             r.gid ? `<button type="button" class="rpl" data-gid="${E(r.gid)}" title="Obejrzyj skok: ${E(r.nick)}, ${mm1(r.m)} m" aria-label="Obejrzyj rekordowy skok">▶</button>` : "<span></span>") + "</li>";
       }).join("") + "</ul></div>").join("");
   }
@@ -951,7 +950,7 @@ const MAPA = (() => {
 
   // --- za co są puchary ---
   $("leg").innerHTML = [["y", "Narty roku", "najwięcej punktów w roku, Skocznie dnia"], ["m", "Narty miesiąca", "najwięcej punktów w miesiącu, Skocznie dnia"],
-    ["w", "Narty tygodnia", "najwięcej punktów w tygodniu, Skocznie dnia"], ["s", "Szczyt miesiąca", "najwięcej punktów w miesiącu, Szczytowanie miesiąca"]]
+    ["w", "Narty tygodnia", "najwięcej punktów w tygodniu, Skocznie dnia"], ["s", "Szczyt tygodnia", "najwięcej punktów w tygodniu, Szczytowanie tygodnia"]]
     .map(([t, b, o]) => `<li>${ski(t)}<span><b>${b}</b><br>${o}</span></li>`).join("");
 
   // --- wejście: telemark/strona.js po każdym odczycie ---
@@ -969,7 +968,7 @@ const MAPA = (() => {
 
 </script>
 <script>
-// Zarabianie skoczni „Szczytowania miesiąca” jako czyste funkcje (bez strony, bazy i zegara): zegar skoczni, biegnące liczniki,
+// Zarabianie skoczni „Szczytowania tygodnia” jako czyste funkcje (bez strony, bazy i zegara): zegar skoczni, biegnące liczniki,
 // stosik monet i rozpiska nagrody. Używa ich szczyt.js; test: scripts/zarobek.test.mjs. Wzór wyglądu: proto/szczyt-nowe-zasady/makieta.js.
 // `odc`: odcinki świecenia skoczni z serwera [{ od, do, naGodzine }] na dziś, jutro i pojutrze, chwile w sekundach.
 // Strona nie zna pór ani wspólnej stawki: wszystko wynika z odcinków.
@@ -983,7 +982,7 @@ const ZAROBEK = (function () {
   const zaIle = (sek) => { const q = Math.max(1, Math.ceil(sek / 60)), g = Math.floor(q / 60); return `${g ? g + " h " : ""}${q % 60 || !g ? (q % 60) + " min" : ""}`.trim(); };
 
   // Zegar pod skocznią: świeci (z0) → sekundy do końca, `w` to procent pozostałego czasu; nie świeci → za ile się zapali
-  // (z1 do godziny, z2 do 4 godzin, z3 dalej); k4: w tym miesiącu już nie zarabia.
+  // (z1 do godziny, z2 do 4 godzin, z3 dalej); k4: w tym tygodniu już nie zarabia.
   function zegar(odc, t) {
     const o = teraz(odc, t), n = nastepny(odc, t), dd = (x) => String(x).padStart(2, "0");
     if (o) { const s = Math.max(0, Math.ceil(o.do - t)); return { k: "z0", podpis: "zarabia jeszcze", tekst: `${Math.floor(s / 3600)}:${dd(Math.floor(s / 60) % 60)}:${dd(s % 60)}`, w: (s / (o.do - o.od)) * 100 }; }
@@ -997,7 +996,7 @@ const ZAROBEK = (function () {
   // Godziny na kartę: „dziś od 16:00 do 20:00, za 2 h 5 min”, a gdy świeci: „od 16:00 do 20:00, jeszcze 1 h 3 min”.
   function godziny(odc, t) {
     const o = teraz(odc, t), n = o || nastepny(odc, t);
-    if (!n) return "w tym miesiącu już nie zarabia";
+    if (!n) return "w tym tygodniu już nie zarabia";
     const nbsp = (s) => s.replaceAll(" ", "\u00a0"), kon = waw(n.do)[1], zakres = `od ${waw(n.od)[1]} do ${kon === "0:00" ? "24:00" : kon}`;
     if (o) return `${zakres}, ${nbsp("jeszcze " + zaIle(o.do - t))}`;
     const d = waw(n.od)[0], dzien = d === waw(t)[0] ? "dziś" : d === waw(t + 86400)[0] ? "jutro" : "pojutrze";
@@ -1032,11 +1031,11 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
 
 </script>
 <script>
-// „Szczytowanie miesiąca” na stronie Telemarka: mapa 23 skoczni, karta skoczni, tabela na żywo, pasek „Na żywo”.
+// „Szczytowanie tygodnia” na stronie Telemarka: mapa 23 skoczni, karta skoczni, tabela na żywo, pasek „Na żywo”.
 // Wygląd: przyjęte makiety proto/walka-o-skocznie i proto/szczyt-nowe-zasady (makieta.js); plany docs/plan_szczytowanie.md
 // i docs/plan_szczyt_nowe_zasady.md. Teren i reflektory rysuje mapa.js, zegary, liczniki i monety liczy zarobek.js.
 // Dane: /tm/mapa serwera (lotnik/serwer/telemark-mapa.js) co 60 s i nowy stan od gry po każdym skoku (tmSzczytStan).
-// Strzałka przy tabeli pokazuje zamknięty miesiąc: jego mapę, tabelę i skoki do obejrzenia (/tm/mapa z kluczem miesiąca).
+// Strzałka przy tabeli pokazuje zamknięty tydzień: jego mapę, tabelę i skoki do obejrzenia (/tm/mapa z kluczem tygodnia).
 // Skok otwiera telemark/strona.js (tmSkacz); po zamknięciu okna gry woła tmPoGrze. HILLS, WYG i D.avatars wpisuje skrypt strony.
 (function () {
   const PROD = location.hostname === "kruszkush.github.io" && !location.pathname.includes("/test/");
@@ -1050,7 +1049,6 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     "#1f9e8f", "#ffd9a0", "#6b5bd6", "#9be8b0", "#b03060", "#ffe34d", "#5c8a2e", "#c9a6ff", "#ff9d8a", "#2f6fb0", "#a89060", "#f4f4f4"];
   const BIERNIK = { Zajęcza: "Zajęczą", Polana: "Polanę", Wrzosowa: "Wrzosową", Mroźna: "Mroźną", Słoneczna: "Słoneczną", Ćwiczebna: "Ćwiczebną", Wieczorna: "Wieczorną", Lodowa: "Lodową", Halna: "Halną", Sokola: "Sokolą", Orla: "Orlą", Jodłowa: "Jodłową", Turnia: "Turnię", Kozica: "Kozicę", Smrekowa: "Smrekową", Lawina: "Lawinę", Wichura: "Wichurę", Olbrzym: "Olbrzyma" };
   const NA = { Zajęcza: "Zajęczej", Polana: "Polanie", Wrzosowa: "Wrzosowej", Mroźna: "Mroźnej", Słoneczna: "Słonecznej", Ćwiczebna: "Ćwiczebnej", Wieczorna: "Wieczornej", Lodowa: "Lodowej", Halna: "Halnej", Sokola: "Sokolej", Orla: "Orlej", Jodłowa: "Jodłowej", Grań: "Grani", Turnia: "Turni", Kozica: "Kozicy", Przełęcz: "Przełęczy", Smrekowa: "Smrekowej", Szczyt: "Szczycie", Lawina: "Lawinie", Wichura: "Wichurze", Lodowiec: "Lodowcu", Grzmot: "Grzmocie", Olbrzym: "Olbrzymie" };
-  const MIES = ["Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec", "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"];
   const MIES_D = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
   const bier = (h) => BIERNIK[h.name] || h.name;
   const p1 = (x) => x.toFixed(1).replace(".", ",");
@@ -1061,17 +1059,17 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
   const graOtwarta = () => document.body.classList.contains("tm-on");
 
   SEKCJA.innerHTML = `<div class="zyb"><div class="zywo"><span class="l"><i></i>NA ŻYWO</span><div class="w" id="szZywo"></div></div><div class="cie"><div class="pol dop"><span class="l">${kupka(100)}DORZUCILI</span><div class="w" id="szPula"></div></div><div class="pol cek" id="szCieR" hidden><span class="l">CIEKAWOSTKI</span><div id="szCie"></div></div></div></div>
-<div class="gram"><div class="ram"><div class="tyt px"><b>Szczytowanie miesiąca</b><span id="szKoniec"></span></div>
+<div class="gram"><div class="ram"><div class="tyt px"><b>Szczytowanie tygodnia</b><span id="szKoniec"></span></div>
 <div class="map flagi lad-ob" id="szMap"><canvas id="szC1"></canvas><canvas id="szC2"></canvas><canvas id="szC4"></canvas><canvas id="szC3"></canvas><div class="snop" id="szSnop" hidden></div></div><ul class="zas" id="szZas"></ul>
 <div class="kar" id="szKar" hidden></div></div>
-<div class="obok"><div class="obwn"><div class="card tz"><h2 class="mies"><span id="szTyt">Kto wygrywa</span><span id="szMies" hidden><button type="button" id="szPop" aria-label="Poprzedni miesiąc" title="Poprzedni miesiąc">‹</button><button type="button" id="szNas" aria-label="Następny miesiąc" title="Następny miesiąc">›</button></span></h2><p class="nagr" id="szNagr"></p><ol id="szTz"></ol></div><div class="card tw" id="szTw"></div></div></div></div>
+<div class="obok"><div class="obwn"><div class="card tz"><h2 class="mies"><span id="szTyt">Kto wygrywa</span><span id="szMies" hidden><button type="button" id="szPop" aria-label="Poprzedni tydzień" title="Poprzedni tydzień">‹</button><button type="button" id="szNas" aria-label="Następny tydzień" title="Następny tydzień">›</button></span></h2><p class="nagr" id="szNagr"></p><ol id="szTz"></ol></div><div class="card tw" id="szTw"></div></div></div></div>
 <details class="card lista"><summary>Lista wszystkich skoczni</summary><ul id="szLista"></ul></details>`;
   const $ = (i) => document.getElementById(i);
 
   const S = HILLS.slice().sort((a, b) => a.k - b.k).map((h) => ({ ...h, wiatr: 0, pod: true, tab: [], wl: null, pula: null, swieci: [] }));
   const sk = (id) => S.find((h) => h.id === id);
   let ST = null, odebrano = 0; // stan, który widać na mapie, i kiedy przyszedł (zegar strony)
-  let AKT = null; // { j, t }: ostatni stan trwającego miesiąca; przy oglądaniu poprzedniego ST to stary miesiąc
+  let AKT = null; // { j, t }: ostatni stan trwającego tygodnia; przy oglądaniu poprzedniego ST to stary tydzień
   const przeszly = () => !!ST && !!AKT && ST !== AKT.j;
   let M = null, ruch = null, wyb = null, swoje = null, zmienione = new Map();
 
@@ -1204,7 +1202,7 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     if (w) k.style.setProperty("--k", kol(w.uid));
     const reszta = h.tab.filter((t) => !w || t.uid !== w.uid);
     k.innerHTML = `<button type="button" class="x" aria-label="Zamknij">✕</button><div class="gk"><h3 class="px">${h.name} <small>K${h.k}</small></h3><div class="wia" title="Wiatr ${h.pod ? "pod narty" : "w plecy"}, przez cały sezon taki sam"><canvas id="szRek"></canvas><span><b><span class="px">${p1(h.wiatr)}</span> m/s</b>${h.pod ? "pod narty" : "w plecy"}</span></div></div>
-    ${w ? `<div class="wl"><canvas class="pix2"></canvas><span><b>${E(w.nick)}</b>${ST.zamkniety ? "na koniec miesiąca" : odKiedy(w.od)}<br><span id="szZar" class="${swieci(h) ? "biegnie" : ""}">${licz(zarS(h), swieci(h))}</span> pkt zarobku</span></div>
+    ${w ? `<div class="wl"><canvas class="pix2"></canvas><span><b>${E(w.nick)}</b>${ST.zamkniety ? "na koniec tygodnia" : odKiedy(w.od)}<br><span id="szZar" class="${swieci(h) ? "biegnie" : ""}">${licz(zarS(h), swieci(h))}</span> pkt zarobku</span></div>
     <div class="li2"><div><i>Odległość</i><b><span class="px">${p1(w.m)}</span> m</b></div><div><i>Punkty ${stary(w)}</i><b><span class="px">${p1(w.p)}</span> pkt</b></div></div>`
       : `<div class="wl"><span class="pix2 nicz"></span><span><b>Niczyja</b>${reszta.length ? "nikt jej jeszcze nie zdobył" : "nikt tu jeszcze nie skakał"}</span></div>`}
     <ol class="nast${ST.zamkniety ? " og" : ""}" aria-label="Kolejne miejsca na tej skoczni">${reszta.map((t, q) => `<li class="${me && t.uid === me ? "ja" : ""}"><span>${q + (w ? 2 : 1)}.</span>${av(t)}<b>${E(t.nick)}</b><span class="n">${t.m == null ? "–" : p1(t.m) + " m"}</span><span class="n">${t.m == null ? "–" : p1(t.p) + " pkt"}</span>${ST.zamkniety ? (t.gid ? `<button type="button" class="ogl" data-gid="${E(t.gid)}" aria-label="Obejrzyj skok ${E(t.nick)}" title="Obejrzyj skok">▶</button>` : "<span></span>") : ""}</li>`).join("")}</ol>
@@ -1240,8 +1238,7 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     const me = ja(), L = kolej(), ol = $("szTz"), przew = ol.scrollTop, szer = ol.clientWidth - (innerWidth > 900 ? 16 : 0) - 68;
     kolejnosc = L.map((g) => g.uid).join();
     ol.classList.toggle("kon", !!ST.zamkniety);
-    const m = `${MIES_D[+ST.key.slice(6, 8) - 1]}`;
-    ol.innerHTML = ST.zamkniety ? L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""}"><span class="m">${i + 1}</span>${av(g)}<span class="n">${E(g.nick)}<small>${i ? `${cal(pktG(L[0]) - pktG(g))} straty` : g.pkt > 0 ? `zdobywa szczyt ${m}` : ""}</small></span><span class="pk"><span>${cal(pktG(g))}</span></span></li>`).join("") : L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""} ${zm[g.uid] > 0 ? "plus" : zm[g.uid] < 0 ? "minus" : ""}"><span class="m">${i + 1}</span>${av(g)}${i ? "" : CZAPKA}<span class="n">${E(g.nick)}<small>${odmiana(g.ile, "skocznia", "skocznie", "skoczni")}</small></span><span class="pk"><span>${cal(pktG(g))}</span><small class="${naGodz(g) ? "" : "zero"}">+${naGodz(g)} na godz.</small></span>${dzisHTML(g)}${kwad(g.dzis, szer)}<i class="pas3"></i></li>`).join("") || '<li style="display:block;cursor:default" class="pusto">Jeszcze nikt nie skakał.</li>';
+    ol.innerHTML = ST.zamkniety ? L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""}"><span class="m">${i + 1}</span>${av(g)}<span class="n">${E(g.nick)}<small>${i ? `${cal(pktG(L[0]) - pktG(g))} straty` : g.pkt > 0 ? "zdobywa szczyt tygodnia" : ""}</small></span><span class="pk"><span>${cal(pktG(g))}</span></span></li>`).join("") : L.map((g, i) => `<li data-u="${E(g.uid)}" style="--k:${kol(g.uid)}" class="${g.uid === me ? "ja" : ""} ${zm[g.uid] > 0 ? "plus" : zm[g.uid] < 0 ? "minus" : ""}"><span class="m">${i + 1}</span>${av(g)}${i ? "" : CZAPKA}<span class="n">${E(g.nick)}<small>${odmiana(g.ile, "skocznia", "skocznie", "skoczni")}</small></span><span class="pk"><span>${cal(pktG(g))}</span><small class="${naGodz(g) ? "" : "zero"}">+${naGodz(g)} na godz.</small></span>${dzisHTML(g)}${kwad(g.dzis, szer)}<i class="pas3"></i></li>`).join("") || '<li style="display:block;cursor:default" class="pusto">Jeszcze nikt nie skakał.</li>';
     ol.scrollTop = przew;
     const L30 = ST.sezon.limit, n = dzis(), tw = $("szTw");
     const sl = !przeszly() && S.filter((h) => h.wl && me && h.wl.uid === me && slabsza(h.wl) > 0).sort((a, b) => slabsza(b.wl) - slabsza(a.wl))[0];
@@ -1255,6 +1252,11 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
   $("szTz").addEventListener("mouseleave", () => filtr(null));
 
   const waw = Z.waw;
+  // tydzień od poniedziałku do niedzieli, w której kończy się sezon: „28.12–3.01”, w jednym miesiącu „21–27.12”
+  function tydzien() {
+    const nd = waw(ST.sezon.do - 1)[0], pn = new Date(Date.parse(nd + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10), m = (d) => d.slice(5, 7);
+    return `${+pn.slice(8)}${m(pn) === m(nd) ? "" : "." + m(pn)}–${+nd.slice(8)}.${m(nd)}`;
+  }
   function kiedy(t) { const [d, g] = waw(t), dz = waw(teraz())[0]; return (d === dz ? "" : d === waw(teraz() - 86400)[0] ? "wczoraj " : `${+d.slice(8)}.${d.slice(5, 7)} `) + g; }
   let ostatniNr = 0, ostatniW = 0;
   function pasek() {
@@ -1265,12 +1267,12 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     ostatniW = W[0] ? W[0].nr : 0;
     $("szPula").innerHTML = W.map((x, i) => `<button type="button" data-id="${E(x.hill)}" class="${nowyW && !i ? "nowy" : ""}"><small>${kiedy(x.t)}</small>${av(x)}<b>${E(x.nick)}</b> <em>+${x.ile}</em> na ${NA[sk(x.hill).name]}<small class="jest">już ${x.pula}</small></button>`).join("") || '<p class="pusto">Nikt jeszcze nie dorzucił do nagrody.</p>';
   }
-  // Pasek, ciekawostki i lista mówią o trwającym miesiącu: klik wraca do niego ze starej mapy.
+  // Pasek, ciekawostki i lista mówią o trwającym tygodniu: klik wraca do niego ze starej mapy.
   for (const el of [$("szZywo"), $("szPula"), $("szCie")]) {
     el.addEventListener("mouseover", (e) => { const b = e.target.closest("button"); if (b && !wyb && !przeszly()) wskaz(b.dataset.id); });
     el.addEventListener("mouseleave", () => { if (!wyb) wskaz(null); });
   }
-  for (const el of [$("szZywo"), $("szPula"), $("szCie"), $("szLista")]) el.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) { terazMies(); karta(b.dataset.id); } });
+  for (const el of [$("szZywo"), $("szPula"), $("szCie"), $("szLista")]) el.addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (b) { terazTydz(); karta(b.dataset.id); } });
 
   // --- ciekawostki o próbach, liczone z tabel skoczni; jedna naraz ---
   const skokow = (n) => odmiana(n, "skok", "skoki", "skoków");
@@ -1307,18 +1309,18 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     for (const [x, y] of b.lampy) { for (const [r, a] of [[7, 0.12], [5, 0.2], [3, 0.35]]) { g.fillStyle = `rgba(255,222,120,${a})`; for (let q = -r; q <= r; q++) { const w = Math.floor(Math.sqrt(r * r - q * q)); g.fillRect(x - w, y - 6 + q, 2 * w + 1, 1); } } g.fillStyle = "#fffff0"; g.fillRect(x - 1, y - 7, 3, 1); }
   }
   function napisy() {
-    const st = ST.zamkniety, mi = +ST.key.slice(6, 8) - 1, L = st ? kolej() : [];
-    $("szTyt").textContent = st ? `${MIES[mi]}, koniec` : "Kto wygrywa";
+    const st = ST.zamkniety, L = st ? kolej() : [];
+    $("szTyt").textContent = st ? `Tydzień ${tydzien()}, koniec` : "Kto wygrywa";
     $("szMies").hidden = !przeszly() && !ST.poprzedni; $("szPop").disabled = !ST.poprzedni; $("szNas").disabled = !przeszly();
     if (st) {
-      $("szKoniec").textContent = `${MIES[mi]}, koniec`;
-      $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span>Szczyt ${MIES_D[mi]}: <b>${L[0] && L[0].pkt > 0 ? E(L[0].nick) : "nikt"}</b></span>`;
+      $("szKoniec").textContent = `Tydzień ${tydzien()}, koniec`;
+      $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span>Szczyt tygodnia: <b>${L[0] && L[0].pkt > 0 ? E(L[0].nick) : "nikt"}</b></span>`;
       return;
     }
-    const z = ST.sezon, d = waw(z.do - 1)[0], koniec = `${+d.slice(8)} ${MIES_D[+d.slice(5, 7) - 1]}`, szczyt = `szczyt ${MIES_D[+d.slice(5, 7) - 1]}`;
+    const z = ST.sezon, d = waw(z.do - 1)[0], koniec = `${+d.slice(8)} ${MIES_D[+d.slice(5, 7) - 1]}`;
     const zost = z.do - teraz(), dni = Math.floor(zost / 86400), godz = Math.max(0, Math.floor(zost / 3600));
-    $("szKoniec").textContent = z.proba ? "Miesiąc próbny, widzisz go tylko Ty" : przed() ? `Skakać można ${odKtorej()}` : dni >= 1 ? `Koniec za ${dni} ${dni === 1 ? "dzień" : "dni"}` : `Koniec za ${godz} h`;
-    $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span><b>${szczyt[0].toUpperCase() + szczyt.slice(1)}</b>, gramy do ${koniec}</span>`;
+    $("szKoniec").textContent = z.proba ? "Sezon próbny, widzisz go tylko Ty" : przed() ? `Skakać można ${odKtorej()}` : dni >= 1 ? `Koniec za ${dni} ${dni === 1 ? "dzień" : "dni"}` : `Koniec za ${godz} h`;
+    $("szNagr").innerHTML = `<svg class="cup"><use href="#szczyt-znak"/></svg><span><b>Szczyt tygodnia</b>, gramy do ${new Date(d + "T12:00:00Z").getUTCDay() ? "" : "niedzieli "}${koniec}</span>`;
     const zas = [[kupka(130), `<b>Odbierz komuś skocznię, dostaniesz nagrodę</b> od razu, co najmniej ${z.start} punktów. Tak samo za pobicie swojego wyniku na własnej skoczni.`], [kupka(300), `<b>Każdy nieudany skok</b> dorzuca do nagrody ${z.dorzut} punktów.`],
       ['<canvas class="obr" width="39" height="30"></canvas>', `<b>Oświetlona skocznia</b> zarabia właścicielowi ${z.naGodzine} punktów na godzinę. Każda świeci 4 godziny dziennie, codziennie o innej porze. W nocy nie świeci żadna.`],
       ['<svg class="lam" viewBox="0 0 13 13" shape-rendering="crispEdges"><path d="M5 1h3v6h3v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7h3z" fill="#ff8b7a"/></svg>', "<b>Wynik do pobicia powoli słabnie</b>, więc każdą skocznię da się odebrać."]].map(([i, t]) => `<li>${i}<span>${t}</span></li>`).join("");
@@ -1348,9 +1350,9 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
   }
   function przyjmij(j, poSkoku) {
     if (!j || !j.start) return;
-    const A = AKT && AKT.j, sez = (k) => /^m/.test(k);
+    const A = AKT && AKT.j, sez = (k) => /^[mw]/.test(k);
     if (A && A.key === j.key && (j.wersja < A.wersja || (j.wersja === A.wersja && j.nr < A.nr))) return; // starszy od tego, co już widać
-    if (A && sez(A.key) && sez(j.key) && j.key < A.key) return; // skok dosłany po końcu miesiąca: nowy miesiąc zostaje
+    if (A && sez(A.key) && sez(j.key) && j.key < A.key) return; // skok dosłany po końcu tygodnia: nowy tydzień zostaje
     if (poSkoku) zapamietajSwoje(j); else dolozSwoje(j);
     const stary = przeszly(), nowy = !A || A.key !== j.key;
     // świeże dorzuty (cudze i własne) spadną na mapę przy najbliższym rysowaniu; te sprzed przejęcia skoczni już nie
@@ -1365,7 +1367,7 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     wczytaj(AKT, nowy);
     if (!graOtwarta()) rysuj();
   }
-  // Stan na mapę i do tabeli; `nowy`: inny miesiąc niż widoczny, więc zmiany właścicieli nie błyskają.
+  // Stan na mapę i do tabeli; `nowy`: inny tydzień niż widoczny, więc zmiany właścicieli nie błyskają.
   function wczytaj({ j, t }, nowy) {
     ST = j; odebrano = t;
     if (nowy) zmienione.clear();
@@ -1376,12 +1378,12 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
       Object.assign(h, { wiatr: Math.abs(x.wiatr), pod: x.wiatr < 0, tab: x.tab, wl: x.wl, pula: x.pula, swieci: x.swieci });
     }
   }
-  // --- poprzednie miesiące ---
+  // --- poprzednie tygodnie ---
   const STARE = new Map();
   let prosba = 0;
-  function terazMies() { prosba++; if (przeszly()) { zamknijKarte(); wczytaj(AKT, true); rysuj(); } }
-  async function miesiac(key) {
-    if (!AKT || key === AKT.j.key) return terazMies();
+  function terazTydz() { prosba++; if (przeszly()) { zamknijKarte(); wczytaj(AKT, true); rysuj(); } }
+  async function tydzienStary(key) {
+    if (!AKT || key === AKT.j.key) return terazTydz();
     const moja = ++prosba;
     if (!STARE.has(key)) { try { STARE.set(key, { j: await pytaj({ key }), t: performance.now() }); } catch (e) { return; } }
     const s = STARE.get(key);
@@ -1389,9 +1391,10 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     if (moja !== prosba || !AKT) return;
     zamknijKarte(); wczytaj(s, true); rysuj();
   }
-  const nastepny = (k) => { const d = new Date(Date.UTC(+k.slice(1, 5), +k.slice(6, 8), 1)); return "m" + d.toISOString().slice(0, 7); };
-  $("szPop").addEventListener("click", () => miesiac(ST.poprzedni));
-  $("szNas").addEventListener("click", () => miesiac(nastepny(ST.key)));
+  // następny po oglądanym: ten, który wskazuje na niego jako poprzedni (do starych tygodni wchodzi się po kolei wstecz)
+  const nastepny = (k) => { const s = [...STARE.values()].find((x) => x.j.poprzedni === k); return s ? s.j.key : AKT.j.key; };
+  $("szPop").addEventListener("click", () => tydzienStary(ST.poprzedni));
+  $("szNas").addEventListener("click", () => tydzienStary(nastepny(ST.key)));
 
   function rysuj() {
     if (!ST) return;
@@ -1439,7 +1442,7 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
     odswiezKonto();
     try {
       const s = sesja(), proba = AKT && AKT.j.sezon.proba;
-      // Token idzie tylko przed startem sezonu: miesiąc próbny widzi jedynie swoje konto.
+      // Token idzie tylko przed startem sezonu: sezon próbny widzi jedynie swoje konto.
       let j = await pytaj(proba && s ? { token: s.token } : {});
       if (!j.start && s && !proba) j = await pytaj({ token: s.token });
       if (j.start) przyjmij(j, false); else schowaj();
@@ -1500,6 +1503,6 @@ if (typeof module !== "undefined") module.exports = ZAROBEK;
 })();
 
 </script>
-<script src="telemark/strona.js?v=f20df40"></script>
+<script src="telemark/strona.js?v=7ddcab9"></script>
 </body>
 </html>
